@@ -21,10 +21,14 @@
     --cas-acc-bg: #e0f2fe;
     --cas-gen: #15803d;
     --cas-gen-bg: #f0fdf4;
+    --cas-dat: #be185d;
+    --cas-dat-bg: #fdf2f8;
     --cas-abl: #7e22ce;
     --cas-abl-bg: #faf5ff;
     --cas-verbe: #9a3412;
     --cas-verbe-bg: #fff7ed;
+    --cas-inv: #64748b;
+    --cas-inv-bg: #f1f5f9;
 
     /* Feedback */
     --ok: #15803d;
@@ -212,7 +216,7 @@ body {
 
 .memo-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 9px;
     margin-bottom: 14px;
 }
@@ -228,7 +232,9 @@ body {
 .cas-card.nom { border-color: var(--cas-nom); background: var(--cas-nom-bg); }
 .cas-card.acc { border-color: var(--cas-acc); background: var(--cas-acc-bg); }
 .cas-card.gen { border-color: var(--cas-gen); background: var(--cas-gen-bg); }
+.cas-card.dat { border-color: var(--cas-dat); background: var(--cas-dat-bg); }
 .cas-card.abl { border-color: var(--cas-abl); background: var(--cas-abl-bg); }
+.cas-card.verbe { border-color: var(--cas-verbe); background: var(--cas-verbe-bg); }
 
 .cas-ending {
     font-family: Georgia, "Times New Roman", serif;
@@ -239,7 +245,9 @@ body {
 .cas-card.nom .cas-ending { color: var(--cas-nom); }
 .cas-card.acc .cas-ending { color: var(--cas-acc); }
 .cas-card.gen .cas-ending { color: var(--cas-gen); }
+.cas-card.dat .cas-ending { color: var(--cas-dat); }
 .cas-card.abl .cas-ending { color: var(--cas-abl); }
+.cas-card.verbe .cas-ending { color: var(--cas-verbe); }
 
 .cas-name {
     font-size: 0.78rem;
@@ -357,9 +365,30 @@ body {
 .legend-dot.nom { border-color: var(--cas-nom); background: var(--cas-nom-bg); color: var(--cas-nom); }
 .legend-dot.acc { border-color: var(--cas-acc); background: var(--cas-acc-bg); color: var(--cas-acc); }
 .legend-dot.gen { border-color: var(--cas-gen); background: var(--cas-gen-bg); color: var(--cas-gen); }
+.legend-dot.dat { border-color: var(--cas-dat); background: var(--cas-dat-bg); color: var(--cas-dat); }
 .legend-dot.abl { border-color: var(--cas-abl); background: var(--cas-abl-bg); color: var(--cas-abl); }
 .legend-dot.verbe { border-color: var(--cas-verbe); background: var(--cas-verbe-bg); color: var(--cas-verbe); }
 .legend-dot.inv { border-color: var(--border); background: var(--primary-light); color: var(--text); }
+
+/* Bandeau de pièges / points de vigilance (Mémo Express) */
+.traps-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px 14px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--gold-light);
+    border: 1px solid #fed7aa;
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-sm);
+    font-size: 0.77rem;
+    color: var(--gold-dark);
+    line-height: 1.4;
+}
+
+.traps-strip span {
+    display: block;
+}
 
 /* =====================================================================
    3. NAVIGATION PAR 4 ONGLETS
@@ -786,9 +815,37 @@ body {
 .gram-pill.nom { border-color: var(--cas-nom); background: var(--cas-nom-bg); color: var(--cas-nom); }
 .gram-pill.acc { border-color: var(--cas-acc); background: var(--cas-acc-bg); color: var(--cas-acc); }
 .gram-pill.gen { border-color: var(--cas-gen); background: var(--cas-gen-bg); color: var(--cas-gen); }
+.gram-pill.dat { border-color: var(--cas-dat); background: var(--cas-dat-bg); color: var(--cas-dat); }
 .gram-pill.abl { border-color: var(--cas-abl); background: var(--cas-abl-bg); color: var(--cas-abl); }
 .gram-pill.verbe { border-color: var(--cas-verbe); background: var(--cas-verbe-bg); color: var(--cas-verbe); }
 .gram-pill.inv { border-color: var(--border); background: var(--primary-light); color: var(--text); }
+
+/* Légende compacte à pastilles rondes (sous le décodage grammatical) */
+.color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 9px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+
+.color-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.color-legend .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 
 .next-row {
     display: flex;
@@ -898,7 +955,7 @@ body {
     .app-header { padding: 13px 15px; }
     .app-main { padding: 12px; }
     .memo-grid { grid-template-columns: repeat(2, 1fr); }
-    .memo-columns, .options-grid { grid-template-columns: 1fr; }
+    .memo-columns, .options-grid, .traps-strip { grid-template-columns: 1fr; }
     .tabs-nav {
         grid-template-columns: repeat(2, 1fr);
         padding: 8px;
