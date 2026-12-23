@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 4e — Jalon 6 : Discours &amp; Fêtes à Rome (Ille, Iste &amp; Futur) — v3</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #ffffff;
+        }
+        .defi-nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .defi-nav-actions a.btn {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Latin 4<sup>e</sup> — Jalon 6&nbsp;: <em>Discours &amp; Fêtes à Rome</em></h1>
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false">
+                        📖 Mémo Express
+                    </button>
+                </div>
+                <div class="header-stats">
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+            <div class="memo-grid" id="memo-keys"></div>
+            <div class="memo-columns">
+                <div class="memo-box">
+                    <h3>Déclinaison complète de <em>ille</em> &amp; <em>iste</em> (m. / f. / n.)</h3>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Cas</th>
+                                <th><em>Ille, illa, illud</em></th>
+                                <th><em>Iste, ista, istud</em></th>
+                            </tr>
+                        </thead>
+                        <tbody id="memo-table-body"></tbody>
+                    </table>
+                    <div class="memo-note">
+                        <strong>Repères grammaticaux&nbsp;:</strong>
+                        <strong><em>ille</em></strong> renvoie à ce qui est éloigné ou célèbre (souvent <strong>mélioratif</strong>).
+                        <strong><em>iste</em></strong> renvoie à la 2<sup>e</sup> personne (ce qui touche l'interlocuteur) et prend <strong>souvent une valeur péjorative</strong> au tribunal.
+                        En latin classique, le complément de temps pendant les fêtes s'exprime à l'ablatif seul (<span class="latin">fēriīs</span>, <span class="latin">istīs diēbus</span>) ou par <span class="latin">per</span> + acc.
+                        Attention à la 4<sup>e</sup> conj. (et 3<sup>e</sup> mixte) qui conserve le <strong>-i-</strong> au futur (<span class="latin">audiam, audiēs, audiet…</span>).
+                    </div>
+                    <div class="decodage-wrap" aria-label="Code couleur du décodage grammatical">
+                        <div class="decodage-pills">
+                            <span class="gram-pill nom"><span class="gp-role">Nominatif (Sujet / Attribut)</span></span>
+                            <span class="gram-pill acc"><span class="gp-role">Accusatif (C.O.D. / ad)</span></span>
+                            <span class="gram-pill gen"><span class="gp-role">Génitif (compl. du nom)</span></span>
+                            <span class="gram-pill dat"><span class="gp-role">Datif (C.O.I.)</span></span>
+                            <span class="gram-pill abl"><span class="gp-role">Ablatif (temps / lieu / cum)</span></span>
+                            <span class="gram-pill verbe"><span class="gp-role">Verbe</span></span>
+                            <span class="gram-pill inv"><span class="gp-role">Invariable</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="memo-box">
+                    <h3>Lexique officiel du Jalon 6 (synchronisé)</h3>
+                    <div class="lexique-scroll" id="memo-lexique">
+                        <div class="lexique-group-title">Noms &amp; noms propres (<span id="count-nouns">0</span>)</div>
+                        <div class="lexique-list" id="memo-lexique-nouns"></div>
+                        <div class="lexique-group-title">Verbes — temps primitifs (<span id="count-verbs">0</span>)</div>
+                        <div class="lexique-list" id="memo-lexique-verbs"></div>
+                        <div class="lexique-group-title">Adjectifs &amp; mots invariables (<span id="count-extra">0</span>)</div>
+                        <div class="lexique-list" id="memo-lexique-extra"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- MODE 1 : QCM GUIDÉ -->
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+                <div class="control-bar">
+                    <span><strong>Mode 1&nbsp;:</strong> QCM combinatoire (futur, accords <em>ille/iste</em>, nuances &amp; civilisation)</span>
+                    <span class="streak-badge" id="qcm-counter">Question n°&nbsp;1</span>
+                </div>
+                <div id="qcm-container"></div>
+            </section>
+
+            <!-- MODE 2 : GYMNASTIQUE DES FORMES -->
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+                <div class="control-bar">
+                    <span><strong>Niveau&nbsp;:</strong></span>
+                    <div class="segmented-control" id="saisie-level-ctrl">
+                        <button type="button" class="seg-btn active" data-level="essentiel">Essentiel (Futur de l'indicatif)</button>
+                        <button type="button" class="seg-btn" data-level="complet">Complet (Futur + 5 cas d'ille &amp; iste)</button>
+                    </div>
+                    <span class="streak-badge" id="saisie-counter">Exercice n°&nbsp;1</span>
+                </div>
+                <div id="saisie-container"></div>
+            </section>
+
+            <!-- MODE 3 : ATELIER VERSION -->
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+                <div class="control-bar">
+                    <span><strong>Difficulté&nbsp;:</strong></span>
+                    <div class="segmented-control" id="version-diff-ctrl">
+                        <button type="button" class="seg-btn" data-diff="simple">Simple (Générateur)</button>
+                        <button type="button" class="seg-btn" data-diff="complet">Complet (Phrases du cours)</button>
+                        <button type="button" class="seg-btn active" data-diff="mixte">Mixte</button>
+                    </div>
+                    <span class="streak-badge" id="version-counter">Phrase n°&nbsp;1</span>
+                </div>
+                <div id="version-container"></div>
+            </section>
+
+            <!-- MODE 4 : DÉFI 10 QUESTIONS -->
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+                <div class="control-bar">
+                    <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM • 3 Formes • 3 Versions <em>(mémo verrouillé)</em></span>
+                    <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           SYNCHRONISATION AVEC LA PAGE D'ACCUEIL DU LIVRET (index.html)
+           ===================================================================== */
+        const LIVRET_STORAGE_KEY = "livret_latin_4e_progression_v1";
+        const LIVRET_JALON_ID = 6;
+        const LIVRET_SEUIL = 8;
+        const LIVRET_TOTAL = 10;
+        const LIVRET_NEXT_FILE = "jalon7.html";
+        const LIVRET_NEXT_TITLE = "L’armée & la conquête de l’Italie";
+        let bestSessionDefiScore = null;
+
+        function markJalonOpened() {
+            try {
+                const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+                const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+                if (!Array.isArray(state.passed)) state.passed = [];
+                if (!state.scores || typeof state.scores !== "object") state.scores = {};
+                state.lastOpened = LIVRET_JALON_ID;
+                localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function syncLivretProgress(score, total = LIVRET_TOTAL) {
+            const normalizedScore = total === 10 ? score : Math.max(0, Math.min(10, Math.round((score / total) * 10)));
+            const passedEarlierInSession = bestSessionDefiScore !== null && bestSessionDefiScore >= LIVRET_SEUIL;
+            if (bestSessionDefiScore === null || normalizedScore > bestSessionDefiScore) {
+                bestSessionDefiScore = normalizedScore;
+            }
+            const passed = normalizedScore >= LIVRET_SEUIL;
+            let alreadyPassed = passedEarlierInSession;
+
+            try {
+                const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+                const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+                if (!Array.isArray(state.passed)) state.passed = [];
+                if (!state.scores || typeof state.scores !== "object") state.scores = {};
+
+                const storedPassed = state.passed.includes(LIVRET_JALON_ID);
+                alreadyPassed = alreadyPassed || storedPassed;
+
+                const prevBest = state.scores[LIVRET_JALON_ID];
+                if (prevBest === undefined || normalizedScore > Number(prevBest)) {
+                    state.scores[LIVRET_JALON_ID] = normalizedScore;
+                }
+                if (passed && !storedPassed) {
+                    state.passed.push(LIVRET_JALON_ID);
+                    state.passed.sort((a, b) => a - b);
+                    if (LIVRET_NEXT_FILE) {
+                        state.lastUnlocked = LIVRET_JALON_ID + 1;
+                    }
+                }
+                state.lastOpened = LIVRET_JALON_ID;
+                localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+
+            const returnUrl = `index.html?defi=${LIVRET_JALON_ID}&score=${bestSessionDefiScore}&total=10`;
+            const homeBtn = document.getElementById("btn-home");
+            if (homeBtn) homeBtn.href = returnUrl;
+
+            return { passed, alreadyPassed, returnUrl, normalizedScore };
+        }
+
+        /* =====================================================================
+           UTILITAIRES SÉCURITÉ, NORMALISATION & HASARD
+           ===================================================================== */
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+        function normalizeFr(str) {
+            return String(str || "")
+                .normalize("NFC")
+                .toLowerCase()
+                .replace(/œ/g, "oe")
+                .replace(/æ/g, "ae")
+                .replace(/[’‘`]/g, "'")
+                .replace(/[-–—]/g, " ")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[.,!?;:«»"()…]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+        function normalizeLatin(str) {
+            return String(str || "")
+                .normalize("NFC")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[.,!?;:«»"()…–—-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+        function uniqueArr(arr) {
+            return [...new Set(arr.filter(Boolean))];
+        }
+        function cap(str) {
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+        }
+
+        /* ShuffleBag : aucune répétition tant que le sac entier n'a pas été parcouru */
+        class ShuffleBag {
+            constructor(items) {
+                this.source = items.slice();
+                this.bag = [];
+                this.lastKey = null;
+            }
+            next(keyFn = x => (x && x.uid ? x.uid : JSON.stringify(x))) {
+                if (this.source.length === 0) return null;
+                if (this.bag.length === 0) {
+                    this.bag = shuffle(this.source);
+                    if (this.bag.length > 1 && keyFn(this.bag[0]) === this.lastKey) {
+                        const swapIdx = 1 + randInt(this.bag.length - 1);
+                        [this.bag[0], this.bag[swapIdx]] = [this.bag[swapIdx], this.bag[0]];
+                    }
+                }
+                const item = this.bag.shift();
+                this.lastKey = keyFn(item);
+                return item;
+            }
+        }
+
+        /* =====================================================================
+           DONNÉES PÉDAGOGIQUES COMPLÈTES & SYNCHRONISÉES (JALON 6 — 4e)
+           ===================================================================== */
+        const CASE_LABELS = { nom: "Nom.", acc: "Acc.", gen: "Gén.", dat: "Dat.", abl: "Abl." };
+        const CASE_FULL = { nom: "Nominatif", acc: "Accusatif", gen: "Génitif", dat: "Datif", abl: "Ablatif" };
+        const GENDER_LABELS = { m: "masc.", f: "fém.", n: "neut." };
+        const NUM_LABELS = { sg: "sg.", pl: "pl." };
+
+        const DEM_FORMS = {
+            ille: {
+                m: { sg: { nom: "ille", acc: "illum", gen: "illius", dat: "illi", abl: "illo" }, pl: { nom: "illi", acc: "illos", gen: "illorum", dat: "illis", abl: "illis" } },
+                f: { sg: { nom: "illa", acc: "illam", gen: "illius", dat: "illi", abl: "illa" }, pl: { nom: "illae", acc: "illas", gen: "illarum", dat: "illis", abl: "illis" } },
+                n: { sg: { nom: "illud", acc: "illud", gen: "illius", dat: "illi", abl: "illo" }, pl: { nom: "illa", acc: "illa", gen: "illorum", dat: "illis", abl: "illis" } }
+            },
+            iste: {
+                m: { sg: { nom: "iste", acc: "istum", gen: "istius", dat: "isti", abl: "isto" }, pl: { nom: "isti", acc: "istos", gen: "istorum", dat: "istis", abl: "istis" } },
+                f: { sg: { nom: "ista", acc: "istam", gen: "istius", dat: "isti", abl: "ista" }, pl: { nom: "istae", acc: "istas", gen: "istarum", dat: "istis", abl: "istis" } },
+                n: { sg: { nom: "istud", acc: "istud", gen: "istius", dat: "isti", abl: "isto" }, pl: { nom: "ista", acc: "ista", gen: "istorum", dat: "istis", abl: "istis" } }
+            }
+        };
+
+        const JALON_DATA = {
+            memo: {
+                cles: [
+                    { type: "verbe", ending: "-BO / -BIS / -BIT", name: "FUTUR 1<sup>re</sup> &amp; 2<sup>e</sup> CONJ.", desc: "<em>-bo, -bis, -bit, -bimus, -bitis, -bunt</em> • Ex.&nbsp;: <strong>laudābit</strong>, <strong>habēbit</strong>, <strong>dabimus</strong>" },
+                    { type: "acc", ending: "-AM / -ES / -ET", name: "FUTUR 3<sup>e</sup> &amp; 4<sup>e</sup> CONJ.", desc: "<em>-(i)am, -(i)ēs, -(i)et, -(i)ēmus, -(i)ētis, -(i)ent</em> • Ex.&nbsp;: <strong>dīcet</strong>, <strong>audient</strong>" },
+                    { type: "nom", ending: "ERO / ERIS / ERIT", name: "ESSE • ILLE / ISTE", desc: "<em>erō, eris, erit, erimus, eritis, erunt</em> • Gén. sg. <strong>-īus</strong> • Dat. sg. <strong>-ī</strong>" }
+                ]
+            },
+
+            declensionTable: [
+                { label: "Nom. sg.", d1: "ille / illa / illud", d2: "iste / ista / istud" },
+                { label: "Acc. sg.", d1: "illum / illam / illud", d2: "istum / istam / istud" },
+                { label: "Gén. sg.", d1: "illīus (3 genres)", d2: "istīus (3 genres)" },
+                { label: "Dat. sg.", d1: "illī (3 genres)", d2: "istī (3 genres)" },
+                { label: "Abl. sg.", d1: "illō / illā / illō", d2: "istō / istā / istō" },
+                { label: "Nom. pl.", d1: "illī / illae / illa", d2: "istī / istae / ista" },
+                { label: "Acc. pl.", d1: "illōs / illās / illa", d2: "istōs / istās / ista" },
+                { label: "Gén. pl.", d1: "illōrum / illārum / illōrum", d2: "istōrum / istārum / istōrum" },
+                { label: "Dat. / Abl. pl.", d1: "illīs (3 genres)", d2: "istīs (3 genres)" }
+            ],
+
+            persLabels: ["1re pers. sg.", "2e pers. sg.", "3e pers. sg.", "1re pers. pl.", "2e pers. pl.", "3e pers. pl."],
+
+            nouns: [
+                {
+                    id: "orator", lemma: "orator", gen: "oratoris", gender: "m", frFem: false, elision: true,
+                    frSg: "orateur", frPl: "orateurs", memoLabel: "l'orateur",
+                    forms: {
+                        sg: { nom: "orator", acc: "oratorem", gen: "oratoris", dat: "oratori", abl: "oratore" },
+                        pl: { nom: "oratores", acc: "oratores", gen: "oratorum", dat: "oratoribus", abl: "oratoribus" }
+                    }
+                },
+                {
+                    id: "civis", lemma: "civis", gen: "civis", gender: "m", frFem: false, elision: false,
+                    frSg: "citoyen", frPl: "citoyens", memoLabel: "le citoyen",
+                    forms: {
+                        sg: { nom: "civis", acc: "civem", gen: "civis", dat: "civi", abl: "cive" },
+                        pl: { nom: "cives", acc: "cives", gen: "civium", dat: "civibus", abl: "civibus" }
+                    }
+                },
+                {
+                    id: "homo", lemma: "homo", gen: "hominis", gender: "m", frFem: false, elision: true,
+                    frSg: "homme", frPl: "hommes", frSgAlt: ["individu"], frPlAlt: ["individus"], memoLabel: "l'homme / l'individu",
+                    forms: {
+                        sg: { nom: "homo", acc: "hominem", gen: "hominis", dat: "homini", abl: "homine" },
+                        pl: { nom: "homines", acc: "homines", gen: "hominum", dat: "hominibus", abl: "hominibus" }
+                    }
+                },
+                {
+                    id: "adversarius", lemma: "adversarius", gen: "adversarii", gender: "m", frFem: false, elision: true,
+                    frSg: "adversaire", frPl: "adversaires", memoLabel: "l'adversaire",
+                    forms: {
+                        sg: { nom: "adversarius", acc: "adversarium", gen: "adversarii", dat: "adversario", abl: "adversario" },
+                        pl: { nom: "adversarii", acc: "adversarios", gen: "adversariorum", dat: "adversariis", abl: "adversariis" }
+                    }
+                },
+                {
+                    id: "dominus", lemma: "dominus", gen: "domini", gender: "m", frFem: false, elision: false,
+                    frSg: "maître", frPl: "maîtres", memoLabel: "le maître",
+                    forms: {
+                        sg: { nom: "dominus", acc: "dominum", gen: "domini", dat: "domino", abl: "domino" },
+                        pl: { nom: "domini", acc: "dominos", gen: "dominorum", dat: "dominis", abl: "dominis" }
+                    }
+                },
+                {
+                    id: "servus", lemma: "servus", gen: "servi", gender: "m", frFem: false, elision: true,
+                    frSg: "esclave", frPl: "esclaves", memoLabel: "l'esclave",
+                    forms: {
+                        sg: { nom: "servus", acc: "servum", gen: "servi", dat: "servo", abl: "servo" },
+                        pl: { nom: "servi", acc: "servos", gen: "servorum", dat: "servis", abl: "servis" }
+                    }
+                },
+                {
+                    id: "deus", lemma: "deus", gen: "dei", gender: "m", frFem: false, elision: false,
+                    frSg: "dieu", frPl: "dieux", memoLabel: "le dieu (pl. dei / di, dat.-abl. deis / dis)",
+                    forms: {
+                        sg: { nom: "deus", acc: "deum", gen: "dei", dat: "deo", abl: "deo" },
+                        pl: { nom: "dei", acc: "deos", gen: "deorum", dat: "deis", abl: "deis" }
+                    }
+                },
+                {
+                    id: "populus", lemma: "populus", gen: "populi", gender: "m", sgOnly: true, frFem: false, elision: false,
+                    frSg: "peuple", frPl: "peuples", memoLabel: "le peuple",
+                    forms: {
+                        sg: { nom: "populus", acc: "populum", gen: "populi", dat: "populo", abl: "populo" }
+                    }
+                },
+                {
+                    id: "oratio", lemma: "oratio", gen: "orationis", gender: "f", frFem: false, elision: false,
+                    frSg: "discours", frPl: "discours", memoLabel: "le discours",
+                    forms: {
+                        sg: { nom: "oratio", acc: "orationem", gen: "orationis", dat: "orationi", abl: "oratione" },
+                        pl: { nom: "orationes", acc: "orationes", gen: "orationum", dat: "orationibus", abl: "orationibus" }
+                    }
+                },
+                {
+                    id: "civitas", lemma: "civitas", gen: "civitatis", gender: "f", frFem: true, elision: false,
+                    frSg: "cité", frPl: "cités", memoLabel: "la cité",
+                    forms: {
+                        sg: { nom: "civitas", acc: "civitatem", gen: "civitatis", dat: "civitati", abl: "civitate" },
+                        pl: { nom: "civitates", acc: "civitates", gen: "civitatum", dat: "civitatibus", abl: "civitatibus" }
+                    }
+                },
+                {
+                    id: "pax", lemma: "pax", gen: "pacis", gender: "f", sgOnly: true, frFem: true, elision: false,
+                    frSg: "paix", frPl: "paix", memoLabel: "la paix",
+                    forms: {
+                        sg: { nom: "pax", acc: "pacem", gen: "pacis", dat: "paci", abl: "pace" }
+                    }
+                },
+                {
+                    id: "libertas", lemma: "libertas", gen: "libertatis", gender: "f", sgOnly: true, frFem: true, elision: false,
+                    frSg: "liberté", frPl: "libertés", memoLabel: "la liberté",
+                    forms: {
+                        sg: { nom: "libertas", acc: "libertatem", gen: "libertatis", dat: "libertati", abl: "libertate" }
+                    }
+                },
+                {
+                    id: "contio", lemma: "contio", gen: "contionis", gender: "f", frFem: true, elision: true,
+                    frSg: "assemblée", frPl: "assemblées", memoLabel: "l'assemblée du peuple",
+                    forms: {
+                        sg: { nom: "contio", acc: "contionem", gen: "contionis", dat: "contioni", abl: "contione" },
+                        pl: { nom: "contiones", acc: "contiones", gen: "contionum", dat: "contionibus", abl: "contionibus" }
+                    }
+                },
+                {
+                    id: "cena", lemma: "cena", gen: "cenae", gender: "f", frFem: false, elision: false,
+                    frSg: "dîner", frPl: "dîners", frSgAlt: ["repas"], frPlAlt: ["repas"], memoLabel: "le dîner",
+                    forms: {
+                        sg: { nom: "cena", acc: "cenam", gen: "cenae", dat: "cenae", abl: "cena" },
+                        pl: { nom: "cenae", acc: "cenas", gen: "cenarum", dat: "cenis", abl: "cenis" }
+                    }
+                },
+                {
+                    id: "feriae", lemma: "feriae", gen: "feriarum", gender: "f", plOnly: true, frFem: true, elision: false,
+                    frSg: "fête", frPl: "fêtes", memoLabel: "les fêtes (f. pl.)",
+                    forms: {
+                        pl: { nom: "feriae", acc: "ferias", gen: "feriarum", dat: "feriis", abl: "feriis" }
+                    }
+                },
+                {
+                    id: "iudicium", lemma: "iudicium", gen: "iudicii", gender: "n", frFem: false, elision: false,
+                    frSg: "procès", frPl: "procès", memoLabel: "le procès",
+                    forms: {
+                        sg: { nom: "iudicium", acc: "iudicium", gen: "iudicii", dat: "iudicio", abl: "iudicio" },
+                        pl: { nom: "iudicia", acc: "iudicia", gen: "iudiciorum", dat: "iudiciis", abl: "iudiciis" }
+                    }
+                },
+                {
+                    id: "convivium", lemma: "convivium", gen: "convivii", gender: "n", frFem: false, elision: false,
+                    frSg: "banquet", frPl: "banquets", memoLabel: "le banquet",
+                    forms: {
+                        sg: { nom: "convivium", acc: "convivium", gen: "convivii", dat: "convivio", abl: "convivio" },
+                        pl: { nom: "convivia", acc: "convivia", gen: "conviviorum", dat: "conviviis", abl: "conviviis" }
+                    }
+                },
+                {
+                    id: "donum", lemma: "donum", gen: "doni", gender: "n", frFem: false, elision: false,
+                    frSg: "cadeau", frPl: "cadeaux", frSgAlt: ["don", "présent"], frPlAlt: ["dons", "présents"], memoLabel: "le cadeau / don",
+                    forms: {
+                        sg: { nom: "donum", acc: "donum", gen: "doni", dat: "dono", abl: "dono" },
+                        pl: { nom: "dona", acc: "dona", gen: "donorum", dat: "donis", abl: "donis" }
+                    }
+                },
+                {
+                    id: "dies", lemma: "dies", gen: "diei", gender: "m", frFem: false, elision: false,
+                    frSg: "jour", frPl: "jours", memoLabel: "le jour",
+                    forms: {
+                        sg: { nom: "dies", acc: "diem", gen: "diei", dat: "diei", abl: "die" },
+                        pl: { nom: "dies", acc: "dies", gen: "dierum", dat: "diebus", abl: "diebus" }
+                    }
+                },
+                {
+                    id: "Forum", lemma: "Forum", gen: "Fori", gender: "n", sgOnly: true, frFem: false, elision: false, skipDem: true,
+                    frSg: "Forum", frPl: "Forums", memoLabel: "le Forum",
+                    forms: {
+                        sg: { nom: "Forum", acc: "Forum", gen: "Fori", dat: "Foro", abl: "Foro" }
+                    }
+                },
+                {
+                    id: "Saturnalia", lemma: "Saturnalia", gen: "Saturnalium", gender: "n", plOnly: true, frFem: true, elision: false, skipDem: true,
+                    frSg: "Saturnales", frPl: "Saturnales", memoLabel: "les Saturnales (n. pl.)",
+                    forms: {
+                        pl: { nom: "Saturnalia", acc: "Saturnalia", gen: "Saturnalium", dat: "Saturnalibus", abl: "Saturnalibus" }
+                    }
+                },
+                {
+                    id: "Cicero", lemma: "Cicero", gen: "Ciceronis", gender: "m", sgOnly: true, frFem: false, elision: false, skipDem: true,
+                    frSg: "Cicéron", frPl: "Cicéron", memoLabel: "Cicéron",
+                    forms: {
+                        sg: { nom: "Cicero", acc: "Ciceronem", gen: "Ciceronis", dat: "Ciceroni", abl: "Cicerone" }
+                    }
+                }
+            ],
+
+            verbs: [
+                {
+                    inf: "laudare", entry: "laudō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "louer",
+                    fut: ["laudabo", "laudabis", "laudabit", "laudabimus", "laudabitis", "laudabunt"],
+                    traps: [["laudem", "laudo", "laudabam"], ["laudes", "laudas", "laudabas"], ["laudet", "laudat", "laudabat"], ["laudemus", "laudamus", "laudabamus"], ["laudetis", "laudatis", "laudabatis"], ["laudent", "laudant", "laudabant"]],
+                    frFut: ["je louerai", "tu loueras", "il/elle louera", "nous louerons", "vous louerez", "ils/elles loueront"]
+                },
+                {
+                    inf: "vocare", entry: "vocō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "appeler",
+                    fut: ["vocabo", "vocabis", "vocabit", "vocabimus", "vocabitis", "vocabunt"],
+                    traps: [["vocem", "voco", "vocabam"], ["voces", "vocas", "vocabas"], ["vocet", "vocat", "vocabat"], ["vocemus", "vocamus", "vocabamus"], ["vocetis", "vocatis", "vocabatis"], ["vocent", "vocant", "vocabant"]],
+                    frFut: ["j'appellerai", "tu appelleras", "il/elle appellera", "nous appellerons", "vous appellerez", "ils/elles appelleront"]
+                },
+                {
+                    inf: "servare", entry: "servō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "sauver",
+                    fut: ["servabo", "servabis", "servabit", "servabimus", "servabitis", "servabunt"],
+                    traps: [["servem", "servo", "servabam"], ["serves", "servas", "servabas"], ["servet", "servat", "servabat"], ["servemus", "servamus", "servabamus"], ["servetis", "servatis", "servabatis"], ["servent", "servant", "servabant"]],
+                    frFut: ["je sauverai", "tu sauveras", "il/elle sauvera", "nous sauverons", "vous sauverez", "ils/elles sauveront"]
+                },
+                {
+                    inf: "dare", entry: "dō, dās, dare, dedī, datum", conj: "1re conj.", sys: "b", frInf: "donner",
+                    fut: ["dabo", "dabis", "dabit", "dabimus", "dabitis", "dabunt"],
+                    traps: [["dem", "do", "dabam"], ["des", "das", "dabas"], ["det", "dat", "dabat"], ["demus", "damus", "dabamus"], ["detis", "datis", "dabatis"], ["dent", "dant", "dabant"]],
+                    frFut: ["je donnerai", "tu donneras", "il/elle donnera", "nous donnerons", "vous donnerez", "ils/elles donneront"]
+                },
+                {
+                    inf: "stare", entry: "stō, stās, stāre, stetī, statum", conj: "1re conj.", sys: "b", frInf: "se tenir",
+                    fut: ["stabo", "stabis", "stabit", "stabimus", "stabitis", "stabunt"],
+                    traps: [["stem", "sto", "stabam"], ["stes", "stas", "stabas"], ["stet", "stat", "stabat"], ["stemus", "stamus", "stabamus"], ["stetis", "statis", "stabatis"], ["stent", "stant", "stabant"]],
+                    frFut: ["je me tiendrai", "tu te tiendras", "il/elle se tiendra", "nous nous tiendrons", "vous vous tiendrez", "ils/elles se tiendront"]
+                },
+                {
+                    inf: "accusare", entry: "accūsō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "accuser",
+                    fut: ["accusabo", "accusabis", "accusabit", "accusabimus", "accusabitis", "accusabunt"],
+                    traps: [["accusem", "accuso", "accusabam"], ["accuses", "accusas", "accusabas"], ["accuset", "accusat", "accusabat"], ["accusemus", "accusamus", "accusabamus"], ["accusetis", "accusatis", "accusabatis"], ["accusent", "accusant", "accusabant"]],
+                    frFut: ["j'accuserai", "tu accuseras", "il/elle accusera", "nous accuserons", "vous accuserez", "ils/elles accuseront"]
+                },
+                {
+                    inf: "cantare", entry: "cantō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "chanter",
+                    fut: ["cantabo", "cantabis", "cantabit", "cantabimus", "cantabitis", "cantabunt"],
+                    traps: [["cantem", "canto", "cantabam"], ["cantes", "cantas", "cantabas"], ["cantet", "cantat", "cantabat"], ["cantemus", "cantamus", "cantabamus"], ["cantetis", "cantatis", "cantabatis"], ["cantent", "cantant", "cantabant"]],
+                    frFut: ["je chanterai", "tu chanteras", "il/elle chantera", "nous chanterons", "vous chanterez", "ils/elles chanteront"]
+                },
+                {
+                    inf: "celebrare", entry: "celebrō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "célébrer",
+                    fut: ["celebrabo", "celebrabis", "celebrabit", "celebrabimus", "celebrabitis", "celebrabunt"],
+                    traps: [["celebrem", "celebro", "celebrabam"], ["celebres", "celebras", "celebrabas"], ["celebret", "celebrat", "celebrabat"], ["celebremus", "celebramus", "celebrabamus"], ["celebretis", "celebratis", "celebrabatis"], ["celebrent", "celebrant", "celebrabant"]],
+                    frFut: ["je célébrerai", "tu célébreras", "il/elle célébrera", "nous célébrerons", "vous célébrerez", "ils/elles célébreront"]
+                },
+                {
+                    inf: "parare", entry: "parō, ās, āre, āvī, ātum", conj: "1re conj.", sys: "b", frInf: "préparer",
+                    fut: ["parabo", "parabis", "parabit", "parabimus", "parabitis", "parabunt"],
+                    traps: [["parem", "paro", "parabam"], ["pares", "paras", "parabas"], ["paret", "parat", "parabat"], ["paremus", "paramus", "parabamus"], ["paretis", "paratis", "parabatis"], ["parent", "parant", "parabant"]],
+                    frFut: ["je préparerai", "tu prépareras", "il/elle préparera", "nous préparerons", "vous préparerez", "ils/elles prépareront"]
+                },
+                {
+                    inf: "habere", entry: "habeō, ēs, ēre, habuī, habitum", conj: "2e conj.", sys: "b", frInf: "avoir / tenir",
+                    fut: ["habebo", "habebis", "habebit", "habebimus", "habebitis", "habebunt"],
+                    traps: [["habeam", "habeo", "habebam"], ["habes", "habeas", "habebas"], ["habet", "habeat", "habebat"], ["habemus", "habeamus", "habebamus"], ["habetis", "habeatis", "habebatis"], ["habent", "habeant", "habebant"]],
+                    frFut: ["j'aurai", "tu auras", "il/elle aura", "nous aurons", "vous aurez", "ils/elles auront"]
+                },
+                {
+                    inf: "timere", entry: "timeō, ēs, ēre, timuī", conj: "2e conj.", sys: "b", frInf: "craindre",
+                    fut: ["timebo", "timebis", "timebit", "timebimus", "timebitis", "timebunt"],
+                    traps: [["timeam", "timeo", "timebam"], ["times", "timeas", "timebas"], ["timet", "timeat", "timebat"], ["timemus", "timeamus", "timebamus"], ["timetis", "timeatis", "timebatis"], ["timent", "timeant", "timebant"]],
+                    frFut: ["je craindrai", "tu craindras", "il/elle craindra", "nous craindrons", "vous craindrez", "ils/elles craindront"]
+                },
+                {
+                    inf: "ridere", entry: "rīdeō, ēs, ēre, rīsī, rīsum", conj: "2e conj.", sys: "b", frInf: "rire",
+                    fut: ["ridebo", "ridebis", "ridebit", "ridebimus", "ridebitis", "ridebunt"],
+                    traps: [["rideam", "rideo", "ridebam"], ["rides", "rideas", "ridebas"], ["ridet", "rideat", "ridebat"], ["ridemus", "rideamus", "ridebamus"], ["ridetis", "rideatis", "ridebatis"], ["rident", "rideant", "ridebant"]],
+                    frFut: ["je rirai", "tu riras", "il/elle rira", "nous rirons", "vous rirez", "ils/elles riront"]
+                },
+                {
+                    inf: "dicere", entry: "dīcō, is, ere, dīxī, dictum", conj: "3e conj.", sys: "e", frInf: "dire",
+                    fut: ["dicam", "dices", "dicet", "dicemus", "dicetis", "dicent"],
+                    traps: [["dicebo", "dico", "dicebam"], ["dicebis", "dicis", "dicebas"], ["dicebit", "dicit", "dicebat"], ["dicebimus", "dicimus", "dicebamus"], ["dicebitis", "dicitis", "dicebatis"], ["dicebunt", "dicunt", "dicebant"]],
+                    frFut: ["je dirai", "tu diras", "il/elle dira", "nous dirons", "vous direz", "ils/elles diront"]
+                },
+                {
+                    inf: "scribere", entry: "scrībō, is, ere, scrīpsī, scrīptum", conj: "3e conj.", sys: "e", frInf: "écrire",
+                    fut: ["scribam", "scribes", "scribet", "scribemus", "scribetis", "scribent"],
+                    traps: [["scribebo", "scribo", "scribebam"], ["scribebis", "scribis", "scribebas"], ["scribebit", "scribit", "scribebat"], ["scribebimus", "scribimus", "scribebamus"], ["scribebitis", "scribitis", "scribebatis"], ["scribebunt", "scribunt", "scribebant"]],
+                    frFut: ["j'écrirai", "tu écriras", "il/elle écrira", "nous écrirons", "vous écrirez", "ils/elles écriront"]
+                },
+                {
+                    inf: "petere", entry: "petō, is, ere, petīvī, petītum", conj: "3e conj.", sys: "e", frInf: "demander",
+                    fut: ["petam", "petes", "petet", "petemus", "petetis", "petent"],
+                    traps: [["petebo", "peto", "petebam"], ["petebis", "petis", "petebas"], ["petebit", "petit", "petebat"], ["petebimus", "petimus", "petebamus"], ["petebitis", "petitis", "petebatis"], ["petebunt", "petunt", "petebant"]],
+                    frFut: ["je demanderai", "tu demanderas", "il/elle demandera", "nous demanderons", "vous demanderez", "ils/elles demanderont"]
+                },
+                {
+                    inf: "audire", entry: "audiō, īs, īre, audīvī, audītum", conj: "4e conj.", sys: "i", frInf: "écouter",
+                    fut: ["audiam", "audies", "audiet", "audiemus", "audietis", "audient"],
+                    traps: [["audibo", "audio", "audiebam"], ["audibis", "audis", "audiebas"], ["audibit", "audit", "audiebat"], ["audibimus", "audimus", "audiebamus"], ["audibitis", "auditis", "audiebatis"], ["audibunt", "audiunt", "audiebant"]],
+                    frFut: ["j'écouterai", "tu écouteras", "il/elle écoutera", "nous écouterons", "vous écouterez", "ils/elles écouteront"]
+                },
+                {
+                    inf: "convenire", entry: "conveniō, īs, īre, convēnī, conventum", conj: "4e conj.", sys: "i", frInf: "se rassembler",
+                    fut: ["conveniam", "convenies", "conveniet", "conveniemus", "convenietis", "convenient"],
+                    traps: [["convenibo", "convenio", "conveniebam"], ["convenibis", "convenis", "conveniebas"], ["convenibit", "convenit", "conveniebat"], ["convenibimus", "convenimus", "conveniebamus"], ["convenibitis", "convenitis", "conveniebatis"], ["convenibunt", "conveniunt", "conveniebant"]],
+                    frFut: ["je me rassemblerai", "tu te rassembleras", "il/elle se rassemblera", "nous nous rassemblerons", "vous vous rassemblerez", "ils/elles se rassembleront"]
+                },
+                {
+                    inf: "venire", entry: "veniō, īs, īre, vēnī, ventum", conj: "4e conj.", sys: "i", frInf: "venir",
+                    fut: ["veniam", "venies", "veniet", "veniemus", "venietis", "venient"],
+                    traps: [["venibo", "venio", "veniebam"], ["venibis", "venis", "veniebas"], ["venibit", "venit", "veniebat"], ["venibimus", "venimus", "veniebamus"], ["venibitis", "venitis", "veniebatis"], ["venibunt", "veniunt", "veniebant"]],
+                    frFut: ["je viendrai", "tu viendras", "il/elle viendra", "nous viendrons", "vous viendrez", "ils/elles viendront"]
+                },
+                {
+                    inf: "esse", entry: "sum, es, esse, fuī", conj: "Auxiliaire", sys: "er", frInf: "être",
+                    fut: ["ero", "eris", "erit", "erimus", "eritis", "erunt"],
+                    traps: [["eram", "sum", "esbo"], ["eras", "es", "eribis"], ["erat", "est", "esset"], ["eramus", "sumus", "esbimus"], ["eratis", "estis", "esbitis"], ["erant", "sunt", "erint"]],
+                    frFut: ["je serai", "tu seras", "il/elle sera", "nous serons", "vous serez", "ils/elles seront"]
+                }
+            ],
+
+            extraMemo: [
+                { latin: "bonus, a, um", fr: "bon", kind: "" },
+                { latin: "clarus, a, um", fr: "célèbre / illustre", kind: "" },
+                { latin: "magnus, a, um", fr: "grand", kind: "" },
+                { latin: "laetus, a, um", fr: "joyeux", kind: "" },
+                { latin: "sacer, sacra, sacrum", fr: "sacré", kind: "" },
+                { latin: "impudens, entis", fr: "effronté / impudent", kind: "" },
+                { latin: "omnis, e", fr: "tout / tous", kind: "" },
+                { latin: "suus, a, um", fr: "son / sa / ses / leur(s)", kind: "" },
+                { latin: "cras", fr: "demain", kind: "inv" },
+                { latin: "mox", fr: "bientôt", kind: "inv" },
+                { latin: "postea", fr: "ensuite", kind: "inv" },
+                { latin: "nam", fr: "car / en effet", kind: "inv" },
+                { latin: "et", fr: "et", kind: "inv" },
+                { latin: "in (+ abl.)", fr: "dans / sur", kind: "inv" },
+                { latin: "ad (+ acc.)", fr: "vers / pour", kind: "inv" },
+                { latin: "cum (+ abl.)", fr: "avec", kind: "inv" }
+            ],
+
+            /* 10 QCM de nuance — 4 options de même cas/genre/nombre */
+            nuanceItems: [
+                {
+                    uid: "nu:cicero",
+                    question: "Cicéron rend hommage à son grand modèle oratoire&nbsp;: quel démonstratif convient dans <span class=\"latin\">[...] orator</span>&nbsp;?",
+                    answer: "ille", options: ["ille", "iste", "hic", "is"],
+                    explanation: "<strong>Ille</strong> porte une valeur <strong>méliorative</strong> («&nbsp;ce célèbre / grand orateur&nbsp;») et exprime l'admiration ou l'éloignement."
+                },
+                {
+                    uid: "nu:adversaire_nom",
+                    question: "Devant le juge, l'orateur désigne un accusé méprisable&nbsp;: quel démonstratif choisit-il dans <span class=\"latin\">[...] homo impudens</span>&nbsp;?",
+                    answer: "iste", options: ["iste", "ille", "hic", "is"],
+                    explanation: "Démonstratif de la 2<sup>e</sup> personne, <strong>iste</strong> prend souvent une nuance <strong>péjorative ou accusatoire</strong> dans les discours judiciaires."
+                },
+                {
+                    uid: "nu:bonus_dominus",
+                    question: "Dans le récit des Saturnales, on admire un bon maître&nbsp;: <span class=\"latin\">[...] dominus bonus cum servis ridebit</span>.",
+                    answer: "ille", options: ["ille", "iste", "hic", "is"],
+                    explanation: "<strong>Ille</strong> valorise le sujet (<em>ille dominus bonus</em> = «&nbsp;ce bon maître&nbsp;»), contrairement à <em>iste</em> qui accuse ou critique."
+                },
+                {
+                    uid: "nu:istum_adv",
+                    question: "Pour attaquer son adversaire au tribunal (acc. masc. sg.), quelle forme l'orateur emploie-t-il dans <span class=\"latin\">[...] adversarium</span>&nbsp;?",
+                    answer: "istum", options: ["istum", "illum", "hunc", "eum"],
+                    explanation: "On emploie <strong>iste</strong> (valeur accusatoire envers l'adversaire) à l'accusatif masc. sg. → <strong>istum</strong>."
+                },
+                {
+                    uid: "nu:illam_orat",
+                    question: "Pour évoquer un célèbre discours resté dans toutes les mémoires (acc. fém. sg.), on dit <span class=\"latin\">[...] orationem</span>&nbsp;:",
+                    answer: "illam", options: ["illam", "istam", "hanc", "eam"],
+                    explanation: "<strong>Ille</strong> exprime la renommée et l'éloignement dans le temps → <strong>illam orationem</strong> («&nbsp;ce fameux discours&nbsp;»)."
+                },
+                {
+                    uid: "nu:istius_hom",
+                    question: "Pour dénoncer avec mépris «&nbsp;les crimes de cet individu-là&nbsp;» (gén. masc. sg.), on écrit <span class=\"latin\">[...] hominis</span>&nbsp;:",
+                    answer: "istius", options: ["istius", "illius", "huius", "eius"],
+                    explanation: "<strong>Iste</strong> (dépréciatif) au génitif singulier identique aux 3 genres donne <strong>istius</strong>."
+                },
+                {
+                    uid: "nu:illi_civi",
+                    question: "Le peuple rend grâce à un citoyen illustre qu'il admire (dat. masc. sg.)&nbsp;: <span class=\"latin\">[...] civi</span>.",
+                    answer: "illi", options: ["illi", "isti", "huic", "ei"],
+                    explanation: "<strong>Ille</strong> (admiratif / mélioratif) au datif singulier donne <strong>illi</strong> (identique aux 3 genres)."
+                },
+                {
+                    uid: "nu:illa_dona",
+                    question: "On évoque avec émerveillement de célèbres présents offerts aux dieux (acc. neut. pl.)&nbsp;: <span class=\"latin\">[...] dona</span>.",
+                    answer: "illa", options: ["illa", "ista", "haec", "ea"],
+                    explanation: "<strong>Ille</strong> (mélioratif / éloigné) à l'accusatif neutre pluriel donne <strong>illa</strong>."
+                },
+                {
+                    uid: "nu:istis_diebus",
+                    question: "L'orateur condamne des jours de désordre qu'il méprise (abl. masc. pl.)&nbsp;: <span class=\"latin\">[...] diebus</span>.",
+                    answer: "istis", options: ["istis", "illis", "his", "eis"],
+                    explanation: "<strong>Iste</strong> (nuance critique / méprisante) à l'ablatif pluriel donne <strong>istis</strong> (identique aux 3 genres)."
+                },
+                {
+                    uid: "nu:istud_iudicium",
+                    question: "Devant la foule, l'orateur s'indigne de «&nbsp;ce procès scandaleux&nbsp;» (nom. neut. sg.)&nbsp;: <span class=\"latin\">[...] iudicium</span>.",
+                    answer: "istud", options: ["istud", "illud", "hoc", "id"],
+                    explanation: "<strong>Iste</strong> (accusatoire) au nominatif neutre singulier donne <strong>istud</strong>."
+                }
+            ],
+
+            /* 12 QCM de civilisation — options équilibrées en longueur */
+            civQuestions: [
+                {
+                    uid: "civ:5_etapes",
+                    question: "Quel est l'ordre exact des <strong>5 étapes d'un discours</strong> dans la rhétorique romaine (<em>Ars Dicendi</em>)&nbsp;?",
+                    options: [
+                        "Inventio, Dispositio, Elocutio, Memoria, Actio",
+                        "Dispositio, Memoria, Inventio, Actio, Elocutio",
+                        "Elocutio, Actio, Inventio, Memoria, Dispositio",
+                        "Inventio, Elocutio, Dispositio, Actio, Memoria"
+                    ],
+                    answer: 0,
+                    explanation: "Un discours romain suit 5 étapes : <strong>Inventio</strong> (arguments), <strong>Dispositio</strong> (plan), <strong>Elocutio</strong> (style), <strong>Memoria</strong> (mémorisation) et <strong>Actio</strong> (voix et gestuelle)."
+                },
+                {
+                    uid: "civ:saturnales",
+                    question: "Quelle pratique caractérise les <strong>Saturnales</strong> (<em>Saturnalia</em>), célébrées en décembre&nbsp;?",
+                    options: [
+                        "Les maîtres servent les esclaves et l'on échange des cadeaux",
+                        "Des jeunes prêtres courent nus autour du mont Palatin",
+                        "Les citoyens élisent les tribuns de la plèbe sur le Forum",
+                        "Les temples restent fermés durant sept jours de jeûne strict"
+                    ],
+                    answer: 0,
+                    explanation: "Aux <strong>Saturnales</strong>, les opérations militaires et les tribunaux sont suspendus, les rôles s'inversent au banquet et l'on s'offre des présents (<em>apophoreta</em>)."
+                },
+                {
+                    uid: "civ:lupercales",
+                    question: "À quelle date et dans quel but célèbre-t-on les <strong>Lupercales</strong> (<em>Lupercalia</em>)&nbsp;?",
+                    options: [
+                        "Le 15 février, pour purifier la cité et favoriser la fertilité",
+                        "En décembre, pour commémorer l'âge d'or du dieu Saturne",
+                        "En juillet, pour renouveler les traités avec les peuples alliés",
+                        "En mars, pour célébrer le retour des légions victorieuses"
+                    ],
+                    answer: 0,
+                    explanation: "Le <strong>15 février</strong>, en l'honneur de Lupercus (associé à Faunus), les <em>Luperci</em> courent autour du Palatin avec des lanières de cuir pour purifier la cité et favoriser la fertilité."
+                },
+                {
+                    uid: "civ:pax_deorum",
+                    question: "Quel objectif religieux principal poursuivent les fêtes publiques (<em>feriae</em>) à Rome&nbsp;?",
+                    options: [
+                        "Préserver la pax deorum et souder la communauté civique",
+                        "Assurer la domination exclusive des sénateurs au tribunal",
+                        "Suspendre définitivement le droit de vote sur le Forum",
+                        "Imposer l'usage du grec lors des cérémonies officielles"
+                    ],
+                    answer: 0,
+                    explanation: "Les <em>feriae</em> maintiennent la <strong>pax deorum</strong> (la paix avec les dieux) et renforcent la cohésion des citoyens."
+                },
+                {
+                    uid: "civ:actio",
+                    question: "Dans l'art oratoire romain, à quoi correspond l'étape appelée <span class=\"latin\">Actio</span>&nbsp;?",
+                    options: [
+                        "À la diction, la voix et la gestuelle devant l'auditoire",
+                        "À la recherche initiale des preuves et des arguments",
+                        "À l'organisation logique du plan en plusieurs parties",
+                        "À la mémorisation mot à mot du discours écrit"
+                    ],
+                    answer: 0,
+                    explanation: "L'<strong>Actio</strong> est la 5<sup>e</sup> et dernière étape : c'est la mise en voix et en gestes du discours face au public."
+                },
+                {
+                    uid: "civ:inventio",
+                    question: "Dans la rhétorique antique, quel est le rôle de la première étape appelée <span class=\"latin\">Inventio</span>&nbsp;?",
+                    options: [
+                        "Trouver les idées, les preuves et les arguments utiles",
+                        "Soigner les figures de style et le rythme des phrases",
+                        "Apprendre le texte par cœur avant l'audience",
+                        "Ordonner l'exorde, la narration et la péroraison"
+                    ],
+                    answer: 0,
+                    explanation: "L'<strong>Inventio</strong> (de <em>invenire</em>, «&nbsp;trouver&nbsp;») consiste à rassembler les arguments et les faits."
+                },
+                {
+                    uid: "civ:elocutio",
+                    question: "Que travaille l'orateur romain lors de l'étape nommée <span class=\"latin\">Elocutio</span>&nbsp;?",
+                    options: [
+                        "Le choix du vocabulaire, du style et des figures",
+                        "La gestuelle des bras et la portée de la voix",
+                        "La mémorisation de l'ordre exact des arguments",
+                        "Le recensement des témoins cités devant le juge"
+                    ],
+                    answer: 0,
+                    explanation: "L'<strong>Elocutio</strong> concerne la mise en forme littéraire : lexique précis, rythme et figures de style."
+                },
+                {
+                    uid: "civ:ille_iste",
+                    question: "Quelle opposition de sens distingue souvent <span class=\"latin\">ille</span> et <span class=\"latin\">iste</span> dans les discours de Cicéron&nbsp;?",
+                    options: [
+                        "ille valorise un modèle ; iste critique un adversaire",
+                        "ille critique un ennemi ; iste désigne une divinité",
+                        "ille s'emploie au pluriel ; iste s'emploie au singulier",
+                        "ille marque un lieu proche ; iste marque un passé lointain"
+                    ],
+                    answer: 0,
+                    explanation: "<strong>Ille</strong> exprime la renommée ou l'admiration («&nbsp;ce célèbre…&nbsp;»), tandis que <strong>iste</strong> (2<sup>e</sup> pers.) sert souvent à accuser ou mépriser un adversaire."
+                },
+                {
+                    uid: "civ:lex_feriae",
+                    question: "Quel mot latin du Jalon 6 signifie <strong>«&nbsp;les fêtes&nbsp;»</strong>&nbsp;?",
+                    options: [
+                        "feriae, feriarum",
+                        "oratio, orationis",
+                        "convivium, convivii",
+                        "iudicium, iudicii"
+                    ],
+                    answer: 0,
+                    explanation: "<strong>feriae, feriarum (f. pl.)</strong> = les fêtes ; <em>oratio</em> = le discours ; <em>convivium</em> = le banquet ; <em>iudicium</em> = le procès."
+                },
+                {
+                    uid: "civ:lex_contio",
+                    question: "Quel nom latin désigne <strong>«&nbsp;l'assemblée du peuple&nbsp;»</strong> réunie pour écouter un orateur&nbsp;?",
+                    options: [
+                        "contio, contionis",
+                        "civitas, civitatis",
+                        "cena, cenae",
+                        "pax, pacis"
+                    ],
+                    answer: 0,
+                    explanation: "<strong>contio, contionis (f.)</strong> signifie «&nbsp;l'assemblée du peuple&nbsp;» (et aussi la harangue prononcée devant elle)."
+                },
+                {
+                    uid: "civ:lex_mox",
+                    question: "Quel adverbe latin du Jalon 6 signifie <strong>«&nbsp;bientôt&nbsp;»</strong>&nbsp;?",
+                    options: [
+                        "mox",
+                        "cras",
+                        "postea",
+                        "nam"
+                    ],
+                    answer: 0,
+                    explanation: "<strong>mox</strong> = bientôt ; <em>cras</em> = demain ; <em>postea</em> = ensuite ; <em>nam</em> = car / en effet."
+                },
+                {
+                    uid: "civ:apophoreta",
+                    question: "Que désigne le terme <span class=\"latin\">apophoreta</span> lors des fêtes des Saturnales&nbsp;?",
+                    options: [
+                        "Les cadeaux que les convives emportent après le banquet",
+                        "Les discours judiciaires prononcés contre un sénateur",
+                        "Les lanières de cuir utilisées durant la course sacrée",
+                        "Les décrets suspendant les travaux sur le Forum"
+                    ],
+                    answer: 0,
+                    explanation: "Les <strong>apophoreta</strong> sont les petits cadeaux échangés ou emportés par les invités lors des banquets des Saturnales."
+                }
+            ],
+
+            /* 8 phrases du cours vérifiées (latin classique, 7 couleurs exactes) */
+            fixedSentences: [
+                {
+                    latin: "Cras Cicero in Foro orationem habebit.",
+                    fr: "Demain, Cicéron prononcera un discours sur le Forum.",
+                    alts: [
+                        "demain ciceron prononcera un discours sur le forum",
+                        "demain ciceron prononcera un discours au forum",
+                        "demain ciceron prononcera un discours dans le forum",
+                        "demain ciceron tiendra un discours sur le forum",
+                        "demain ciceron tiendra un discours au forum",
+                        "demain ciceron tiendra un discours dans le forum",
+                        "demain ciceron fera un discours sur le forum",
+                        "demain ciceron fera un discours au forum",
+                        "ciceron prononcera demain un discours sur le forum",
+                        "ciceron prononcera demain un discours au forum",
+                        "ciceron tiendra demain un discours sur le forum",
+                        "ciceron fera demain un discours sur le forum"
+                    ],
+                    invertedAlts: [],
+                    tokens: [
+                        { display: "Cras", role: "Adverbe (demain)", type: "inv" },
+                        { display: "Cicero", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "in Foro", role: "Abl. n. sg. (Lieu)", type: "abl" },
+                        { display: "orationem", role: "Acc. f. sg. (C.O.D.)", type: "acc" },
+                        { display: "habebit", role: "Futur 3e sg. (habēre)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "cras", sens: "demain" }, { mot: "in Foro", sens: "sur le Forum" }, { mot: "orationem", sens: "un discours" }, { mot: "habebit", sens: "prononcera / tiendra" }]
+                },
+                {
+                    latin: "Iste homo impudens eum audiet et timebit!",
+                    fr: "Cet individu effronté l'écoutera et le craindra !",
+                    alts: [
+                        "cet individu effronte l'ecoutera et le craindra",
+                        "cet homme effronte l'ecoutera et le craindra",
+                        "cet individu impudent l'ecoutera et le craindra",
+                        "cet homme impudent l'ecoutera et le craindra",
+                        "cet individu effronte l'entendra et le craindra",
+                        "cet homme effronte l'entendra et le craindra",
+                        "cet individu impudent l'entendra et le craindra",
+                        "cet homme impudent l'entendra et le craindra",
+                        "cet individu effronte l'ecoutera et aura peur de lui",
+                        "cet homme effronte l'ecoutera et aura peur de lui",
+                        "cet individu impudent l'ecoutera et aura peur de lui",
+                        "cet homme impudent l'ecoutera et aura peur de lui"
+                    ],
+                    invertedAlts: [
+                        "il ecoutera cet individu effronte et le craindra",
+                        "il ecoutera cet homme effronte et le craindra"
+                    ],
+                    tokens: [
+                        { display: "Iste homo impudens", role: "Nom. m. sg. (Sujet, péjoratif)", type: "nom" },
+                        { display: "eum", role: "Pronom acc. m. sg. (C.O.D.)", type: "acc" },
+                        { display: "audiet", role: "Futur 3e sg. (audīre)", type: "verbe" },
+                        { display: "et", role: "Conjonction", type: "inv" },
+                        { display: "timebit", role: "Futur 3e sg. (timēre)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "iste", sens: "cet… (péjoratif)" }, { mot: "impudens", sens: "effronté / impudent" }, { mot: "eum", sens: "le / l'" }, { mot: "audiet", sens: "écoutera" }, { mot: "timebit", sens: "craindra" }]
+                },
+                {
+                    latin: "Ille orator in Foro stabit et istum adversarium accusabit.",
+                    fr: "Ce célèbre orateur se tiendra sur le Forum et accusera cet adversaire méprisable.",
+                    alts: [
+                        "ce celebre orateur se tiendra sur le forum et accusera cet adversaire meprisable",
+                        "ce celebre orateur se tiendra sur le forum et accusera cet adversaire",
+                        "ce celebre orateur se tiendra sur le forum et accusera cet adversaire-la",
+                        "cet illustre orateur se tiendra sur le forum et accusera cet adversaire meprisable",
+                        "cet illustre orateur se tiendra sur le forum et accusera cet adversaire",
+                        "cet illustre orateur se tiendra sur le forum et accusera cet adversaire-la",
+                        "ce grand orateur se tiendra sur le forum et accusera cet adversaire meprisable",
+                        "ce grand orateur se tiendra sur le forum et accusera cet adversaire",
+                        "ce celebre orateur se tiendra au forum et accusera cet adversaire meprisable",
+                        "ce celebre orateur se tiendra au forum et accusera cet adversaire",
+                        "ce celebre orateur se tiendra dans le forum et accusera cet adversaire"
+                    ],
+                    invertedAlts: [
+                        "cet adversaire meprisable accusera ce celebre orateur sur le forum",
+                        "cet adversaire accusera ce celebre orateur sur le forum"
+                    ],
+                    tokens: [
+                        { display: "Ille orator", role: "Nom. m. sg. (Sujet, mélioratif)", type: "nom" },
+                        { display: "in Foro", role: "Abl. n. sg. (Lieu)", type: "abl" },
+                        { display: "stabit", role: "Futur 3e sg. (stāre)", type: "verbe" },
+                        { display: "et", role: "Conjonction", type: "inv" },
+                        { display: "istum adversarium", role: "Acc. m. sg. (C.O.D., péjoratif)", type: "acc" },
+                        { display: "accusabit", role: "Futur 3e sg. (accūsāre)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ille", sens: "ce célèbre" }, { mot: "stabit", sens: "se tiendra" }, { mot: "istum", sens: "cet… (péjoratif)" }, { mot: "accusabit", sens: "accusera" }]
+                },
+                {
+                    latin: "Feriis deos laudabimus et magna dona eis dabimus.",
+                    fr: "Pendant les fêtes, nous louerons les dieux et nous leur donnerons de grands cadeaux.",
+                    alts: [
+                        "pendant les fetes nous louerons les dieux et nous leur donnerons de grands cadeaux",
+                        "pendant les fetes nous louerons les dieux et leur donnerons de grands cadeaux",
+                        "lors des fetes nous louerons les dieux et nous leur donnerons de grands cadeaux",
+                        "lors des fetes nous louerons les dieux et leur donnerons de grands cadeaux",
+                        "durant les fetes nous louerons les dieux et nous leur donnerons de grands cadeaux",
+                        "durant les fetes nous louerons les dieux et leur donnerons de grands cadeaux",
+                        "pendant les fetes nous louerons les dieux et nous leur offrirons de grands cadeaux",
+                        "pendant les fetes nous louerons les dieux et nous leur donnerons de grands dons",
+                        "pendant les fetes nous louerons les dieux et nous leur donnerons de grands presents",
+                        "pendant les fetes nous louerons les dieux et leur offrirons de grands presents",
+                        "nous louerons les dieux pendant les fetes et nous leur donnerons de grands cadeaux"
+                    ],
+                    invertedAlts: [],
+                    tokens: [
+                        { display: "Feriis", role: "Abl. f. pl. (Temps)", type: "abl" },
+                        { display: "deos", role: "Acc. m. pl. (C.O.D.)", type: "acc" },
+                        { display: "laudabimus", role: "Futur 1re pl. (laudāre)", type: "verbe" },
+                        { display: "et", role: "Conjonction", type: "inv" },
+                        { display: "magna dona", role: "Acc. n. pl. (C.O.D.)", type: "acc" },
+                        { display: "eis", role: "Dat. m. pl. (C.O.I. : leur)", type: "dat" },
+                        { display: "dabimus", role: "Futur 1re pl. (dare)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "feriis", sens: "pendant les fêtes" }, { mot: "laudabimus", sens: "nous louerons" }, { mot: "dona", sens: "cadeaux / présents" }, { mot: "eis", sens: "leur (à eux)" }, { mot: "dabimus", sens: "nous donnerons" }]
+                },
+                {
+                    latin: "Cras illum magnum oratorem audiemus.",
+                    fr: "Demain, nous écouterons ce grand orateur.",
+                    alts: [
+                        "demain nous ecouterons ce grand orateur",
+                        "demain nous entendrons ce grand orateur",
+                        "nous ecouterons demain ce grand orateur",
+                        "nous entendrons demain ce grand orateur",
+                        "demain nous ecouterons cet illustre orateur",
+                        "demain nous ecouterons ce celebre orateur",
+                        "nous ecouterons demain cet illustre orateur",
+                        "nous ecouterons demain ce celebre orateur"
+                    ],
+                    invertedAlts: [],
+                    tokens: [
+                        { display: "Cras", role: "Adverbe (demain)", type: "inv" },
+                        { display: "illum magnum oratorem", role: "Acc. m. sg. (C.O.D.)", type: "acc" },
+                        { display: "audiemus", role: "Futur 1re pl. (audīre)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "cras", sens: "demain" }, { mot: "illum", sens: "ce (mélioratif)" }, { mot: "audiemus", sens: "nous écouterons" }]
+                },
+                {
+                    latin: "Ille dominus bonus cum servis ridebit et eis dona dabit.",
+                    fr: "Ce bon maître rira avec ses esclaves et leur donnera des cadeaux.",
+                    alts: [
+                        "ce bon maitre rira avec ses esclaves et leur donnera des cadeaux",
+                        "ce bon maitre rira avec les esclaves et leur donnera des cadeaux",
+                        "ce bon maitre rira avec ses esclaves et leur offrira des cadeaux",
+                        "ce bon maitre rira avec les esclaves et leur offrira des cadeaux",
+                        "ce bon maitre rira avec ses esclaves et leur donnera des dons",
+                        "ce bon maitre rira avec ses esclaves et leur donnera des presents",
+                        "ce bon maitre rira avec ses esclaves et leur offrira des presents"
+                    ],
+                    invertedAlts: [],
+                    tokens: [
+                        { display: "Ille dominus bonus", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "cum servis", role: "Abl. m. pl. (Accompagnement)", type: "abl" },
+                        { display: "ridebit", role: "Futur 3e sg. (rīdēre)", type: "verbe" },
+                        { display: "et", role: "Conjonction", type: "inv" },
+                        { display: "eis", role: "Dat. m. pl. (C.O.I. : leur)", type: "dat" },
+                        { display: "dona", role: "Acc. n. pl. (C.O.D.)", type: "acc" },
+                        { display: "dabit", role: "Futur 3e sg. (dare)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "bonus", sens: "bon" }, { mot: "ridebit", sens: "rira" }, { mot: "eis", sens: "leur (à eux)" }, { mot: "dabit", sens: "donnera" }]
+                },
+                {
+                    latin: "Istis diebus, domini servis suis cenam parabunt.",
+                    fr: "Pendant ces jours-là, les maîtres prépareront le dîner pour leurs esclaves.",
+                    alts: [
+                        "pendant ces jours la les maitres prepareront le diner pour leurs esclaves",
+                        "pendant ces jours la les maitres prepareront un diner pour leurs esclaves",
+                        "pendant ces jours la les maitres prepareront le repas pour leurs esclaves",
+                        "pendant ces jours la les maitres prepareront le repas du soir pour leurs esclaves",
+                        "pendant ces jours la les maitres prepareront le diner a leurs esclaves",
+                        "durant ces jours la les maitres prepareront le diner pour leurs esclaves",
+                        "durant ces jours la les maitres prepareront le repas pour leurs esclaves",
+                        "lors de ces jours la les maitres prepareront le diner pour leurs esclaves",
+                        "les maitres prepareront le diner pour leurs esclaves pendant ces jours la"
+                    ],
+                    invertedAlts: [
+                        "pendant ces jours la les esclaves prepareront le diner pour leurs maitres"
+                    ],
+                    tokens: [
+                        { display: "Istis diebus", role: "Abl. m. pl. (Temps)", type: "abl" },
+                        { display: "domini", role: "Nom. m. pl. (Sujet)", type: "nom" },
+                        { display: "servis suis", role: "Dat. m. pl. (C.O.I.)", type: "dat" },
+                        { display: "cenam", role: "Acc. f. sg. (C.O.D.)", type: "acc" },
+                        { display: "parabunt", role: "Futur 3e pl. (parāre)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "istis diebus", sens: "pendant ces jours-là" }, { mot: "cenam", sens: "le dîner / repas" }, { mot: "parabunt", sens: "prépareront" }]
+                },
+                {
+                    latin: "Omnes cives libertatem celebrabunt et pacem deorum petent.",
+                    fr: "Tous les citoyens célébreront la liberté et demanderont la paix des dieux.",
+                    alts: [
+                        "tous les citoyens celebreront la liberte et demanderont la paix des dieux",
+                        "tous les citoyens feteront la liberte et demanderont la paix des dieux",
+                        "tous les citoyens celebreront la liberte et demanderont la paix aux dieux",
+                        "tous les citoyens feteront la liberte et demanderont la paix aux dieux",
+                        "tous les citoyens celebreront la liberte et reclameront la paix des dieux"
+                    ],
+                    invertedAlts: [],
+                    tokens: [
+                        { display: "Omnes cives", role: "Nom. m. pl. (Sujet)", type: "nom" },
+                        { display: "libertatem", role: "Acc. f. sg. (C.O.D.)", type: "acc" },
+                        { display: "celebrabunt", role: "Futur 3e pl. (celebrāre)", type: "verbe" },
+                        { display: "et", role: "Conjonction", type: "inv" },
+                        { display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" },
+                        { display: "deorum", role: "Gén. m. pl. (Compl. nom)", type: "gen" },
+                        { display: "petent", role: "Futur 3e pl. (petere)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "omnes", sens: "tous" }, { mot: "celebrabunt", sens: "célébreront" }, { mot: "pacem deorum", sens: "la paix des dieux" }, { mot: "petent", sens: "demanderont" }]
+                }
+            ]
+        };
+
+        /* =====================================================================
+           GÉNÉRATEUR COMBINATOIRE D'ACCORDS ILLE / ISTE
+           ===================================================================== */
+        function frDemPhrase(noun, pron, cas, num) {
+            const isPl = num === "pl";
+            const base = isPl ? noun.frPl : noun.frSg;
+            const det = isPl ? "ces" : (noun.frFem ? "cette" : (noun.elision ? "cet" : "ce"));
+            const suff = pron === "iste" ? " (dépréciatif / -là)" : " (célèbre / mélioratif)";
+            if (cas === "acc") return `${det} ${base}${suff} (C.O.D.)`;
+            if (cas === "gen") return `de ${det} ${base}${suff}`;
+            if (cas === "dat") return `à ${det} ${base}${suff}`;
+            if (cas === "abl") return `avec / par / pendant ${det} ${base}${suff}`;
+            return `${det} ${base}${suff}`;
+        }
+
+        function demRuleHint(pron, cas, gender, num) {
+            if (cas === "gen" && num === "sg") return `Génitif singulier de <em>${pron}</em>&nbsp;: terminaison unique pour les 3 genres en <strong>-ius</strong>.`;
+            if (cas === "dat" && num === "sg") return `Datif singulier de <em>${pron}</em>&nbsp;: terminaison unique pour les 3 genres en <strong>-i</strong>.`;
+            if ((cas === "dat" || cas === "abl") && num === "pl") return `Datif / ablatif pluriel de <em>${pron}</em>&nbsp;: terminaison unique pour les 3 genres en <strong>-is</strong>.`;
+            if (cas === "gen" && num === "pl") return gender === "f" ? `Génitif pluriel féminin&nbsp;: désinence en <strong>-arum</strong>.` : `Génitif pluriel masc./neut.&nbsp;: désinence en <strong>-orum</strong>.`;
+            if ((cas === "nom" || cas === "acc") && gender === "n" && num === "sg") return `Neutre singulier (nom./acc.)&nbsp;: forme caractéristique terminée par <strong>-ud</strong>.`;
+            if ((cas === "nom" || cas === "acc") && gender === "n" && num === "pl") return `Neutre pluriel (nom./acc.)&nbsp;: désinence en <strong>-a</strong>.`;
+            if (cas === "nom" && num === "sg") return gender === "m" ? `Nominatif masculin singulier&nbsp;: forme de base du dictionnaire.` : `Nominatif féminin singulier&nbsp;: désinence en <strong>-a</strong>.`;
+            if (cas === "acc" && num === "sg") return gender === "m" ? `Accusatif masculin singulier&nbsp;: désinence en <strong>-um</strong>.` : `Accusatif féminin singulier&nbsp;: désinence en <strong>-am</strong>.`;
+            if (cas === "abl" && num === "sg") return gender === "f" ? `Ablatif féminin singulier&nbsp;: désinence en <strong>-a</strong> (long).` : `Ablatif masc./neut. singulier&nbsp;: désinence en <strong>-o</strong>.`;
+            if (cas === "nom" && num === "pl") return gender === "m" ? `Nominatif masculin pluriel&nbsp;: désinence en <strong>-i</strong>.` : `Nominatif féminin pluriel&nbsp;: désinence en <strong>-ae</strong>.`;
+            if (cas === "acc" && num === "pl") return gender === "m" ? `Accusatif masculin pluriel&nbsp;: désinence en <strong>-os</strong>.` : `Accusatif féminin pluriel&nbsp;: désinence en <strong>-as</strong>.`;
+            return `Vérifie la déclinaison de <em>${pron}</em> au ${CASE_FULL[cas].toLowerCase()} ${NUM_LABELS[num] === "pl." ? "pluriel" : "singulier"}.`;
+        }
+
+        function buildDemAgreements(data) {
+            const list = [];
+            const cases = ["nom", "acc", "gen", "dat", "abl"];
+            for (const n of data.nouns) {
+                if (n.skipDem) continue;
+                const nums = n.plOnly ? ["pl"] : n.sgOnly ? ["sg"] : ["sg", "pl"];
+                for (const pron of ["ille", "iste"]) {
+                    for (const num of nums) {
+                        for (const cas of cases) {
+                            const form = DEM_FORMS[pron][n.gender][num][cas];
+                            const nounForm = n.forms[num][cas];
+                            list.push({
+                                uid: `${pron}:${n.id}:${cas}:${num}`,
+                                pron,
+                                nounId: n.id,
+                                nounLemma: n.lemma,
+                                nounGen: n.gen,
+                                nounForm,
+                                gender: n.gender,
+                                num,
+                                cas,
+                                casLabel: `${CASE_FULL[cas]} ${GENDER_LABELS[n.gender]} ${NUM_LABELS[num]}`,
+                                form,
+                                phrase: `${form} ${nounForm}`,
+                                fr: frDemPhrase(n, pron, cas, num),
+                                hint: demRuleHint(pron, cas, n.gender, num)
+                            });
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
+        /* =====================================================================
+           GÉNÉRATEUR COMBINATOIRE DE PHRASES SIMPLES
+           ===================================================================== */
+        function frNounDem(noun, pron, num) {
+            const isPl = num === "pl";
+            const heads = isPl ? [noun.frPl, ...(noun.frPlAlt || [])] : [noun.frSg, ...(noun.frSgAlt || [])];
+            const det = isPl ? "ces" : (noun.frFem ? "cette" : (noun.elision ? "cet" : "ce"));
+            const adjsIlle = isPl
+                ? (noun.frFem ? ["célèbres", "illustres", "grandes", "fameuses"] : ["célèbres", "illustres", "grands", "fameux"])
+                : (noun.frFem ? ["célèbre", "illustre", "grande", "fameuse"] : ["célèbre", "illustre", "grand", "fameux"]);
+            const res = [];
+            for (const h of heads) {
+                if (pron === "ille") {
+                    for (const a of adjsIlle) res.push(`${det} ${a} ${h}`);
+                    res.push(`${det} ${h}`);
+                } else {
+                    const pej = isPl
+                        ? ["méprisables", "détestables"]
+                        : ["méprisable", "détestable"];
+                    res.push(`${det} ${h}-là`);
+                    for (const p of pej) res.push(`${det} ${h} ${p}`);
+                    res.push(`${det} ${h}`);
+                }
+            }
+            const refHead = heads[0];
+            const ref = pron === "ille"
+                ? `${det} ${adjsIlle[0]} ${refHead}`
+                : `${det} ${refHead} méprisable`;
+            return { ref, variants: uniqueArr(res) };
+        }
+
+        function frNounDef(noun, num) {
+            const isPl = num === "pl";
+            const heads = isPl ? [noun.frPl, ...(noun.frPlAlt || [])] : [noun.frSg, ...(noun.frSgAlt || [])];
+            const det = isPl ? "les " : (noun.elision ? "l'" : (noun.frFem ? "la " : "le "));
+            const variants = heads.map(h => det + h);
+            return { ref: variants[0], variants: uniqueArr(variants) };
+        }
+
+        function frNounIndef(noun, num) {
+            const isPl = num === "pl";
+            const heads = isPl ? [noun.frPl, ...(noun.frPlAlt || [])] : [noun.frSg, ...(noun.frSgAlt || [])];
+            const det = isPl ? "des " : (noun.frFem ? "une " : "un ");
+            const variants = heads.map(h => det + h);
+            return { ref: variants[0], variants: uniqueArr(variants) };
+        }
+
+        function frAdjAgree(adj, frFem, isPl) {
+            if (isPl) return frFem ? adj.fpl : adj.mpl;
+            return frFem ? adj.fsg : adj.msg;
+        }
+
+        function latAdjForm(adj, gender, num) {
+            return adj.forms[gender][num];
+        }
+
+        function buildProceduralVersions(data) {
+            const byId = Object.fromEntries(data.nouns.map(n => [n.id, n]));
+            const out = [];
+
+            const advList = [
+                { lat: "", fr: "", alts: [""], vocab: [] },
+                { lat: "Cras", fr: "Demain, ", alts: ["demain"], vocab: [{ mot: "cras", sens: "demain" }] },
+                { lat: "Mox", fr: "Bientôt, ", alts: ["bientôt"], vocab: [{ mot: "mox", sens: "bientôt" }] }
+            ];
+
+            const transFrames = [
+                { vInf: "laudare", fut: ["laudabit", "laudabunt"], frV: [["louera"], ["loueront"]], subjs: ["orator", "civis", "populus", "dominus"], objs: ["oratio", "civitas", "pax", "libertas", "deus"], objDef: true, prefPron: "ille" },
+                { vInf: "servare", fut: ["servabit", "servabunt"], frV: [["sauvera", "gardera", "protégera"], ["sauveront", "garderont", "protégeront"]], subjs: ["orator", "civis", "populus", "deus"], objs: ["civitas", "libertas", "pax"], objDef: true, prefPron: "ille" },
+                { vInf: "accusare", fut: ["accusabit", "accusabunt"], frV: [["accusera"], ["accuseront"]], subjs: ["orator", "civis", "populus"], objs: ["adversarius", "homo"], objDef: true, prefPron: "iste", objPron: "iste" },
+                { vInf: "audire", fut: ["audiet", "audient"], frV: [["écoutera", "entendra"], ["écouteront", "entendront"]], subjs: ["civis", "populus", "servus", "adversarius"], objs: ["orator", "oratio"], objDef: true, prefPron: "ille" },
+                { vInf: "timere", fut: ["timebit", "timebunt"], frV: [["craindra"], ["craindront"]], subjs: ["adversarius", "homo", "servus"], objs: ["orator", "iudicium", "deus"], objDef: true, prefPron: "iste" },
+                { vInf: "celebrare", fut: ["celebrabit", "celebrabunt"], frV: [["célébrera", "fêtera"], ["célébreront", "fêteront"]], subjs: ["populus", "civis", "dominus", "servus"], objs: ["feriae", "libertas", "pax"], objDef: true, prefPron: "ille" },
+                { vInf: "petere", fut: ["petet", "petent"], frV: [["demandera", "réclamera"], ["demanderont", "réclameront"]], subjs: ["civis", "populus", "orator"], objs: ["pax", "libertas", "donum"], objDef: true, prefPron: "ille" },
+                { vInf: "parare", fut: ["parabit", "parabunt"], frV: [["préparera"], ["prépareront"]], subjs: ["dominus", "servus"], objs: ["cena", "convivium", "donum"], objDef: false, prefPron: "ille" },
+                { vInf: "vocare", fut: ["vocabit", "vocabunt"], frV: [["appellera"], ["appelleront"]], subjs: ["orator", "dominus"], objs: ["civis", "servus"], objDef: true, prefPron: "ille" }
+            ];
+
+            // Type 1 : Phrases transitives avec Ille / Iste (Sujet + C.O.D. + Futur)
+            for (const f of transFrames) {
+                for (const sId of f.subjs) {
+                    for (const oId of f.objs) {
+                        if (sId === oId) continue;
+                        const s = byId[sId];
+                        const o = byId[oId];
+                        const sNum = s.plOnly ? "pl" : s.sgOnly ? "sg" : (sId === "civis" || sId === "servus" ? "pl" : "sg");
+                        const oNum = o.plOnly ? "pl" : o.sgOnly ? "sg" : (oId === "donum" ? "pl" : "sg");
+                        const adv = advList[(sId.length + oId.length + f.vInf.length) % advList.length];
+
+                        const sPron = f.objPron ? "ille" : f.prefPron;
+                        const sDemLat = DEM_FORMS[sPron][s.gender][sNum].nom;
+                        const sLat = `${sDemLat} ${s.forms[sNum].nom}`;
+                        const sFr = frNounDem(s, sPron, sNum);
+
+                        let oLat, oFr, oVocab = [];
+                        if (f.objPron) {
+                            const oDemLat = DEM_FORMS[f.objPron][o.gender][oNum].acc;
+                            oLat = `${oDemLat} ${o.forms[oNum].acc}`;
+                            oFr = frNounDem(o, f.objPron, oNum);
+                            oVocab.push({ mot: oDemLat, sens: f.objPron === "iste" ? "cet… (péjoratif)" : "ce célèbre" });
+                        } else {
+                            oLat = o.forms[oNum].acc;
+                            oFr = f.objDef ? frNounDef(o, oNum) : frNounIndef(o, oNum);
+                            if (f.objDef === false) {
+                                const defAlt = frNounDef(o, oNum);
+                                oFr.variants = uniqueArr([...oFr.variants, ...defAlt.variants]);
+                            }
+                        }
+
+                        const vLat = sNum === "pl" ? f.fut[1] : f.fut[0];
+                        const vVars = sNum === "pl" ? f.frV[1] : f.frV[0];
+                        const lat = `${adv.lat ? adv.lat + " " : ""}${sLat} ${oLat} ${vLat}.`;
+                        const frRef = `${adv.fr}${adv.fr ? sFr.ref : cap(sFr.ref)} ${vVars[0]} ${oFr.ref}.`;
+
+                        const alts = [];
+                        for (const sv of sFr.variants) {
+                            for (const vv of vVars) {
+                                for (const ov of oFr.variants) {
+                                    if (adv.lat) {
+                                        alts.push(`${adv.alts[0]} ${sv} ${vv} ${ov}`);
+                                        alts.push(`${sv} ${vv} ${adv.alts[0]} ${ov}`);
+                                    } else {
+                                        alts.push(`${sv} ${vv} ${ov}`);
+                                    }
+                                }
+                            }
+                        }
+                        const invertedAlts = [];
+                        for (const ov of oFr.variants.slice(0, 3)) {
+                            for (const vv of vVars.slice(0, 2)) {
+                                for (const sv of sFr.variants.slice(0, 3)) {
+                                    invertedAlts.push(`${ov} ${vv} ${sv}`);
+                                    if (adv.lat) invertedAlts.push(`${adv.alts[0]} ${ov} ${vv} ${sv}`);
+                                }
+                            }
+                        }
+
+                        const tokens = [];
+                        if (adv.lat) tokens.push({ display: adv.lat, role: `Adverbe (${adv.alts[0]})`, type: "inv" });
+                        tokens.push({ display: sLat, role: `Nom. ${GENDER_LABELS[s.gender]} ${NUM_LABELS[sNum]} (Sujet, ${sPron === "iste" ? "péjoratif" : "mélioratif"})`, type: "nom" });
+                        tokens.push({ display: oLat, role: `Acc. ${GENDER_LABELS[o.gender]} ${NUM_LABELS[oNum]} (C.O.D.)`, type: "acc" });
+                        tokens.push({ display: vLat, role: `Futur ${sNum === "pl" ? "3e pl." : "3e sg."} (${f.vInf})`, type: "verbe" });
+
+                        out.push({
+                            uid: `proc:${lat}`,
+                            latin: lat,
+                            fr: frRef,
+                            alts: uniqueArr(alts),
+                            invertedAlts: uniqueArr(invertedAlts),
+                            tokens,
+                            vocab: [
+                                ...adv.vocab,
+                                { mot: sDemLat, sens: sPron === "iste" ? "cet… (péjoratif)" : "ce célèbre" },
+                                { mot: s.forms[sNum].nom, sens: sFr.ref.split(" ").slice(-1)[0] },
+                                ...oVocab,
+                                { mot: oLat, sens: oFr.ref },
+                                { mot: vLat, sens: vVars[0] }
+                            ]
+                        });
+                    }
+                }
+            }
+
+            // Type 2 : Phrases attributives avec esse au futur
+            const adjs = [
+                { forms: { m: { sg: "clarus", pl: "clari" }, f: { sg: "clara", pl: "clarae" }, n: { sg: "clarum", pl: "clara" } }, msg: "célèbre", fsg: "célèbre", mpl: "célèbres", fpl: "célèbres", alts: ["illustre", "illustres", "fameux", "fameuse", "fameuses"], compat: ["orator", "civis", "civitas", "oratio"], pron: "ille" },
+                { forms: { m: { sg: "bonus", pl: "boni" }, f: { sg: "bona", pl: "bonae" }, n: { sg: "bonum", pl: "bona" } }, msg: "bon", fsg: "bonne", mpl: "bons", fpl: "bonnes", alts: [], compat: ["dominus", "orator", "civis", "oratio", "cena", "donum"], pron: "ille" },
+                { forms: { m: { sg: "laetus", pl: "laeti" }, f: { sg: "laeta", pl: "laetae" }, n: { sg: "laetum", pl: "laeta" } }, msg: "joyeux", fsg: "joyeuse", mpl: "joyeux", fpl: "joyeuses", alts: ["heureux", "heureuse", "heureuses", "content", "contente", "contents", "contentes"], compat: ["servus", "dominus", "civis", "populus"], pron: "ille" },
+                { forms: { m: { sg: "magnus", pl: "magni" }, f: { sg: "magna", pl: "magnae" }, n: { sg: "magnum", pl: "magna" } }, msg: "grand", fsg: "grande", mpl: "grands", fpl: "grandes", alts: ["important", "importante", "importants", "importantes"], compat: ["oratio", "pax", "libertas", "convivium", "feriae", "donum"], pron: "ille" },
+                { forms: { m: { sg: "impudens", pl: "impudentes" }, f: { sg: "impudens", pl: "impudentes" }, n: { sg: "impudens", pl: "impudentia" } }, msg: "effronté", fsg: "effrontée", mpl: "effrontés", fpl: "effrontées", alts: ["impudent", "impudente", "impudents", "impudentes"], compat: ["homo", "adversarius"], pron: "iste" }
+            ];
+
+            for (const adj of adjs) {
+                for (const nId of adj.compat) {
+                    const n = byId[nId];
+                    const nums = n.plOnly ? ["pl"] : n.sgOnly ? ["sg"] : ["sg", "pl"];
+                    for (const num of nums) {
+                        const isPl = num === "pl";
+                        const dem = DEM_FORMS[adj.pron][n.gender][num].nom;
+                        const sLat = `${dem} ${n.forms[num].nom}`;
+                        const aLat = latAdjForm(adj, n.gender, num);
+                        const vLat = isPl ? "erunt" : "erit";
+                        const lat = `${sLat} ${aLat} ${vLat}.`;
+
+                        const sFr = frNounDem(n, adj.pron, num);
+                        const sDef = frNounDef(n, num);
+                        const aFr = frAdjAgree(adj, n.frFem, isPl);
+                        const frVerb = isPl ? "seront" : "sera";
+                        const frRef = `${cap(sFr.ref)} ${frVerb} ${aFr}.`;
+
+                        const adjAlts = uniqueArr([aFr, ...adj.alts]);
+                        const alts = [];
+                        for (const sv of uniqueArr([...sFr.variants, ...sDef.variants])) {
+                            for (const av of adjAlts) {
+                                alts.push(`${sv} ${frVerb} ${av}`);
+                            }
+                        }
+
+                        out.push({
+                            uid: `proc:${lat}`,
+                            latin: lat,
+                            fr: frRef,
+                            alts: uniqueArr(alts),
+                            invertedAlts: [],
+                            tokens: [
+                                { display: sLat, role: `Nom. ${GENDER_LABELS[n.gender]} ${NUM_LABELS[num]} (Sujet)`, type: "nom" },
+                                { display: aLat, role: `Attribut nom. ${GENDER_LABELS[n.gender]} ${NUM_LABELS[num]}`, type: "nom" },
+                                { display: vLat, role: `Futur ${isPl ? "3e pl." : "3e sg."} (esse)`, type: "verbe" }
+                            ],
+                            vocab: [
+                                { mot: dem, sens: adj.pron === "iste" ? "cet… (péjoratif)" : "ce célèbre" },
+                                { mot: n.forms[num].nom, sens: sDef.ref },
+                                { mot: aLat, sens: aFr },
+                                { mot: vLat, sens: frVerb }
+                            ]
+                        });
+                    }
+                }
+            }
+
+            // Type 3 : Phrases de temps / lieu (ablatif classique)
+            const sceneSpecs = [
+                { lat: "Mox Saturnalia venient.", fr: "Bientôt, les Saturnales viendront.", alts: ["bientot les saturnales viendront", "bientot les saturnales arriveront", "les saturnales viendront bientot", "les saturnales arriveront bientot"], tokens: [{ display: "Mox", role: "Adverbe (bientôt)", type: "inv" }, { display: "Saturnalia", role: "Nom. n. pl. (Sujet)", type: "nom" }, { display: "venient", role: "Futur 3e pl. (venīre)", type: "verbe" }], vocab: [{ mot: "mox", sens: "bientôt" }, { mot: "Saturnalia", sens: "les Saturnales" }, { mot: "venient", sens: "viendront" }] },
+                { lat: "Servi in convivio cantabunt et laeti erunt.", fr: "Les esclaves chanteront pendant le banquet et seront joyeux.", alts: ["les esclaves chanteront pendant le banquet et seront joyeux", "les esclaves chanteront au banquet et seront joyeux", "les esclaves chanteront dans le banquet et seront joyeux", "les esclaves chanteront lors du banquet et seront joyeux", "les esclaves chanteront durant le banquet et seront joyeux", "les esclaves chanteront pendant le banquet et seront heureux", "les esclaves chanteront au banquet et seront heureux", "les esclaves chanteront pendant le banquet et seront contents"], tokens: [{ display: "Servi", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "in convivio", role: "Abl. n. sg. (Lieu / Temps)", type: "abl" }, { display: "cantabunt", role: "Futur 3e pl. (cantāre)", type: "verbe" }, { display: "et", role: "Conjonction", type: "inv" }, { display: "laeti", role: "Attribut nom. m. pl.", type: "nom" }, { display: "erunt", role: "Futur 3e pl. (esse)", type: "verbe" }], vocab: [{ mot: "in convivio", sens: "pendant le banquet" }, { mot: "cantabunt", sens: "chanteront" }, { mot: "laeti", sens: "joyeux" }, { mot: "erunt", sens: "seront" }] },
+                { lat: "Populus ad sacras ferias conveniet et deos laudabit.", fr: "Le peuple se rassemblera pour les fêtes sacrées et louera les dieux.", alts: ["le peuple se rassemblera pour les fetes sacrees et louera les dieux", "le peuple se reunira pour les fetes sacrees et louera les dieux", "le peuple se rassemblera aux fetes sacrees et louera les dieux", "le peuple se reunira aux fetes sacrees et louera les dieux"], tokens: [{ display: "Populus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "ad sacras ferias", role: "Acc. f. pl. (But)", type: "acc" }, { display: "conveniet", role: "Futur 3e sg. (convenīre)", type: "verbe" }, { display: "et", role: "Conjonction", type: "inv" }, { display: "deos", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "laudabit", role: "Futur 3e sg. (laudāre)", type: "verbe" }], vocab: [{ mot: "sacras ferias", sens: "les fêtes sacrées" }, { mot: "conveniet", sens: "se rassemblera" }, { mot: "laudabit", sens: "louera" }] },
+                { lat: "Cras contio in Foro conveniet et oratorem audiet.", fr: "Demain, l'assemblée du peuple se rassemblera sur le Forum et écoutera l'orateur.", alts: ["demain l'assemblee du peuple se rassemblera sur le forum et ecoutera l'orateur", "demain l'assemblee se rassemblera sur le forum et ecoutera l'orateur", "demain l'assemblee se reunira sur le forum et ecoutera l'orateur", "demain l'assemblee du peuple se reunira au forum et ecoutera l'orateur", "demain l'assemblee se rassemblera au forum et entendra l'orateur"], tokens: [{ display: "Cras", role: "Adverbe (demain)", type: "inv" }, { display: "contio", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "in Foro", role: "Abl. n. sg. (Lieu)", type: "abl" }, { display: "conveniet", role: "Futur 3e sg. (convenīre)", type: "verbe" }, { display: "et", role: "Conjonction", type: "inv" }, { display: "oratorem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "audiet", role: "Futur 3e sg. (audīre)", type: "verbe" }], vocab: [{ mot: "contio", sens: "l'assemblée du peuple" }, { mot: "in Foro", sens: "sur le Forum" }, { mot: "conveniet", sens: "se rassemblera" }, { mot: "audiet", sens: "écoutera" }] }
+            ];
+            for (const s of sceneSpecs) {
+                out.push({ uid: `proc:${s.latin}`, invertedAlts: [], ...s });
+            }
+
+            return out;
+        }
+
+        /* =====================================================================
+           MOTEUR COMBINATOIRE ISOLÉ (V3)
+           ===================================================================== */
+        class ProceduralEngine4eJ6 {
+            constructor(data) {
+                this.data = data;
+                this.demAll = buildDemAgreements(data);
+                this.procVersions = buildProceduralVersions(data);
+
+                const futSlots = [];
+                data.verbs.forEach(v => {
+                    for (let p = 0; p < 6; p++) futSlots.push({ v, p });
+                });
+
+                this.qcmTypeBag = new ShuffleBag(["futur_form", "futur_form", "futur_recog", "futur_recog", "dem_accord", "dem_accord", "dem_nuance", "civ"]);
+                this.futFormBag = new ShuffleBag(futSlots);
+                this.futRecogBag = new ShuffleBag(futSlots);
+                this.demQcmBag = new ShuffleBag(this.demAll);
+                this.nuanceBag = new ShuffleBag(data.nuanceItems);
+                this.civBag = new ShuffleBag(data.civQuestions);
+
+                this.saisieFutBag = new ShuffleBag(futSlots);
+                this.saisieDemBag = new ShuffleBag(this.demAll);
+                this.saisieMixBag = new ShuffleBag(["fut", "dem", "dem"]);
+
+                this.verSimpleBag = new ShuffleBag(this.procVersions);
+                this.verCompletBag = new ShuffleBag(data.fixedSentences);
+                this.verMixBag = new ShuffleBag([...this.procVersions, ...data.fixedSentences]);
+            }
+
+            buildFuturDistractors(verb, pIdx) {
+                const correct = verb.fut[pIdx];
+                const chosen = [];
+                shuffle(verb.traps[pIdx]).forEach(t => {
+                    if (chosen.length < 2 && t !== correct && !chosen.includes(t)) chosen.push(t);
+                });
+                shuffle(verb.fut.filter((f, idx) => idx !== pIdx && f !== correct)).forEach(f => {
+                    if (chosen.length < 3 && !chosen.includes(f)) chosen.push(f);
+                });
+                return chosen.slice(0, 3);
+            }
+
+            nextQcm() {
+                const type = this.qcmTypeBag.next(x => x);
+
+                if (type === "civ") {
+                    const c = this.civBag.next(x => x.uid);
+                    const correctText = c.options[c.answer];
+                    const opts = shuffle(c.options);
+                    return {
+                        uid: `qcm:${c.uid}`,
+                        tag: "Civilisation • Rhétorique & Fêtes à Rome",
+                        question: c.question,
+                        options: opts,
+                        answer: opts.indexOf(correctText),
+                        explanation: c.explanation
+                    };
+                }
+
+                if (type === "dem_nuance") {
+                    const n = this.nuanceBag.next(x => x.uid);
+                    const opts = shuffle(n.options);
+                    return {
+                        uid: `qcm:${n.uid}`,
+                        tag: "Nuance • ille / iste / hic / is",
+                        question: n.question,
+                        options: opts,
+                        answer: opts.indexOf(n.answer),
+                        explanation: n.explanation
+                    };
+                }
+
+                if (type === "dem_accord") {
+                    const item = this.demQcmBag.next(x => x.uid);
+                    const pool = item.pron === "ille"
+                        ? ["ille", "illa", "illud", "illum", "illam", "illius", "illi", "illo", "illae", "illos", "illas", "illorum", "illarum", "illis"]
+                        : ["iste", "ista", "istud", "istum", "istam", "istius", "isti", "isto", "istae", "istos", "istas", "istorum", "istarum", "istis"];
+                    const distractors = shuffle(pool.filter(x => x !== item.form)).slice(0, 3);
+                    const options = shuffle([item.form, ...distractors]);
+                    return {
+                        uid: `qcm:dem:${item.uid}`,
+                        tag: `Accord de ${item.pron} • ${item.casLabel}`,
+                        question: `Quelle forme de <em>${item.pron}</em> complète <span class="latin">[...] ${item.nounForm}</span> (${item.casLabel})&nbsp;?`,
+                        options,
+                        answer: options.indexOf(item.form),
+                        explanation: `<span class="latin">${item.phrase}</span> (${item.fr}). ${item.hint}`
+                    };
+                }
+
+                if (type === "futur_form") {
+                    const { v, p } = this.futFormBag.next(x => `${x.v.inf}:${x.p}`);
+                    const correct = v.fut[p];
+                    const distractors = this.buildFuturDistractors(v, p);
+                    const options = shuffle([correct, ...distractors]);
+                    const sysLabel = v.sys === "b" ? "en <strong>-b-</strong>" : v.sys === "i" ? "en <strong>-ia- / -ie-</strong>" : v.sys === "e" ? "en <strong>-a- / -e-</strong>" : "sur le radical <strong>er-</strong>";
+                    return {
+                        uid: `qcm:fut:${v.inf}:${p}`,
+                        tag: `Futur de l'indicatif • ${v.conj}`,
+                        question: `Quel est le futur de <span class="latin">${v.inf}</span> (${v.frInf}) à la <strong>${this.data.persLabels[p]}</strong>&nbsp;?`,
+                        options,
+                        answer: options.indexOf(correct),
+                        explanation: `<span class="latin">${v.inf}</span> (${v.conj}) forme son futur ${sysLabel}&nbsp;: <strong>${correct}</strong> («&nbsp;${v.frFut[p]}&nbsp;»).`
+                    };
+                }
+
+                const { v, p } = this.futRecogBag.next(x => `${x.v.inf}:${x.p}`);
+                const form = v.fut[p];
+                const correct = `${v.frFut[p]} (${this.data.persLabels[p]})`;
+                const otherIdx = shuffle([0, 1, 2, 3, 4, 5].filter(i => i !== p)).slice(0, 3);
+                const distractors = otherIdx.map(i => `${v.frFut[i]} (${this.data.persLabels[i]})`);
+                const options = shuffle([correct, ...distractors]);
+                return {
+                    uid: `qcm:rec:${v.inf}:${p}`,
+                    tag: "Reconnaître un verbe au futur",
+                    question: `Comment traduire <span class="latin">${form}</span> (<em>${v.inf}</em>)&nbsp;?`,
+                    options,
+                    answer: options.indexOf(correct),
+                    explanation: `<span class="latin">${form}</span> est le futur de <em>${v.inf}</em> (${v.conj}) à la ${this.data.persLabels[p]}&nbsp;: <strong>${v.frFut[p]}</strong>.`
+                };
+            }
+
+            nextSaisie(level = "essentiel") {
+                const kind = level === "complet" ? this.saisieMixBag.next(x => x) : "fut";
+
+                if (kind === "dem") {
+                    const item = this.saisieDemBag.next(x => x.uid);
+                    return {
+                        uid: `saisie:dem:${item.uid}`,
+                        tag: `Déclinaison de ${item.pron} • ${item.casLabel}`,
+                        prompt: `Écris la forme de <em>${item.pron}</em> accordée avec <span class="latin">${item.nounForm}</span> (<em>${item.nounLemma}, ${item.nounGen}</em>) au <strong>${item.casLabel}</strong> (groupe complet accepté)&nbsp;:`,
+                        expected: item.phrase,
+                        accepted: [item.phrase, item.form],
+                        hint: item.hint,
+                        explanation: `Au ${item.casLabel}, on obtient <span class="latin">${item.phrase}</span> (${item.fr}).`
+                    };
+                }
+
+                const { v, p } = this.saisieFutBag.next(x => `${x.v.inf}:${x.p}`);
+                const expected = v.fut[p];
+                const persLabel = this.data.persLabels[p];
+                const hint = v.sys === "b"
+                    ? `${v.conj}&nbsp;: futur en <strong>-bo, -bis, -bit, -bimus, -bitis, -bunt</strong>.`
+                    : v.sys === "i"
+                        ? `${v.conj}&nbsp;: garde le <strong>-i-</strong> → <strong>-iam, -ies, -iet, -iemus, -ietis, -ient</strong>.`
+                        : v.sys === "e"
+                            ? `${v.conj}&nbsp;: futur en <strong>-am, -es, -et, -emus, -etis, -ent</strong> (sans <em>-b-</em>).`
+                            : `Auxiliaire <em>esse</em>&nbsp;: futur <strong>ero, eris, erit, erimus, eritis, erunt</strong>.`;
+                return {
+                    uid: `saisie:fut:${v.inf}:${p}`,
+                    tag: `Futur de l'indicatif • ${v.conj}`,
+                    prompt: `Conjugue <span class="latin">${v.inf}</span> (${v.frInf}) au <strong>futur de l'indicatif</strong> à la <strong>${persLabel}</strong>&nbsp;:`,
+                    expected,
+                    accepted: [expected],
+                    hint,
+                    explanation: `<span class="latin">${v.inf}</span> (${persLabel}) → <span class="latin">${expected}</span> («&nbsp;${v.frFut[p]}&nbsp;»).`
+                };
+            }
+
+            nextVersion(difficulty = "mixte") {
+                const bag = difficulty === "simple"
+                    ? this.verSimpleBag
+                    : difficulty === "complet"
+                        ? this.verCompletBag
+                        : this.verMixBag;
+                const item = bag.next(x => x.latin);
+                return {
+                    uid: `ver:${item.latin}`,
+                    latin: item.latin,
+                    reference: item.fr,
+                    tokens: item.tokens,
+                    validNormalized: new Set(item.alts.map(normalizeFr)),
+                    invertedNormalized: new Set((item.invertedAlts || []).map(normalizeFr)),
+                    vocab: item.vocab
+                };
+            }
+
+            evaluateVersion(sentenceObj, userRaw) {
+                const norm = normalizeFr(userRaw);
+                if (sentenceObj.validNormalized.has(norm)) return { status: "ok" };
+                if (sentenceObj.invertedNormalized && sentenceObj.invertedNormalized.has(norm)) return { status: "inversion" };
+                return { status: "err" };
+            }
+        }
+
+        /* =====================================================================
+           ÉTAT GLOBAL (DEUX MOTEURS ISOLÉS)
+           ===================================================================== */
+        const engine = new ProceduralEngine4eJ6(JALON_DATA);
+        const defiEngine = new ProceduralEngine4eJ6(JALON_DATA);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+        let defiInitialized = false;
+        let defiInProgress = false;
+
+        function recordResult(isCorrect) {
+            if (isCorrect) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function updateMemoLock() {
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            const shouldLock = activeTab === "defi" && defiInProgress;
+            if (shouldLock) {
+                panel.classList.remove("open");
+                btn.disabled = true;
+                btn.setAttribute("aria-expanded", "false");
+                btn.innerHTML = "🔒 Mémo verrouillé";
+                btn.title = "Le Mémo Express est verrouillé pendant le Défi 10 Questions.";
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = "📖 Mémo Express";
+                btn.title = "Afficher ou masquer le mémo grammatical";
+            }
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function focusActiveInput() {
+            if (activeTab === "saisie") {
+                const el = document.getElementById("saisie-input");
+                if (el && !el.disabled) el.focus();
+            } else if (activeTab === "version") {
+                const el = document.getElementById("version-input");
+                if (el && !el.disabled) el.focus();
+            } else if (activeTab === "defi") {
+                const el = document.getElementById("defi-input");
+                if (el && !el.disabled) el.focus();
+            }
+        }
+
+        /* =====================================================================
+           INITIALISATION MÉMO EXPRESS (100 % SYNCHRONISÉ) & ONGLETS
+           ===================================================================== */
+        function initMemo() {
+            document.getElementById("memo-keys").innerHTML = JALON_DATA.memo.cles.map(c => `
+                <div class="cas-card ${c.type}">
+                    <div class="cas-ending">${c.ending}</div>
+                    <div class="cas-name">${c.name}</div>
+                    <div class="cas-desc">${c.desc}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("memo-table-body").innerHTML = JALON_DATA.declensionTable.map(d => `
+                <tr>
+                    <td><strong>${d.label}</strong></td>
+                    <td class="latin">${d.d1}</td>
+                    <td class="latin">${d.d2}</td>
+                </tr>
+            `).join("");
+
+            document.getElementById("count-nouns").textContent = JALON_DATA.nouns.length;
+            document.getElementById("count-verbs").textContent = JALON_DATA.verbs.length;
+            document.getElementById("count-extra").textContent = JALON_DATA.extraMemo.length;
+
+            document.getElementById("memo-lexique-nouns").innerHTML = JALON_DATA.nouns
+                .map(n => `<span class="lexique-pill"><span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender}.)&nbsp;: ${n.memoLabel}</span>`)
+                .join("");
+
+            document.getElementById("memo-lexique-verbs").innerHTML = JALON_DATA.verbs
+                .map(v => `<span class="lexique-pill verb"><span class="latin">${v.entry}</span>&nbsp;: ${v.frInf}</span>`)
+                .join("");
+
+            document.getElementById("memo-lexique-extra").innerHTML = JALON_DATA.extraMemo
+                .map(x => `<span class="lexique-pill ${x.kind}"><span class="latin">${x.latin}</span>&nbsp;: ${x.fr}</span>`)
+                .join("");
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                if (btn.disabled) return;
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                    if (activeTab === "defi" && !defiInitialized) {
+                        defiInitialized = true;
+                        startDefi();
+                    }
+                    updateMemoLock();
+                    focusActiveInput();
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : QCM GUIDÉ (COMBINATOIRE, 5 TYPES)
+           ===================================================================== */
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm();
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, idx) => `<button type="button" class="option-btn" data-idx="${idx}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const optBtns = container.querySelectorAll(".option-btn");
+            const feedback = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            optBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const chosen = Number(btn.dataset.idx);
+                    const isOk = chosen === item.answer;
+                    recordResult(isOk);
+
+                    optBtns.forEach((b, i) => {
+                        b.disabled = true;
+                        if (i === item.answer) b.classList.add("correct");
+                        else if (i === chosen && !isOk) b.classList.add("wrong");
+                    });
+
+                    feedback.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    feedback.innerHTML = `
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait…"}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE)
+           ===================================================================== */
+        let saisieLevel = "essentiel";
+        let saisieCount = 0;
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieLevel = btn.dataset.level;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    saisieCount = 0;
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieCount++;
+            saisieAnswered = false;
+            document.getElementById("saisie-counter").innerHTML = `Exercice n°&nbsp;${saisieCount}`;
+            const item = engine.nextSaisie(saisieLevel);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape la forme latine ici…" autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const nextBtn = document.getElementById("saisie-next");
+            const feedback = document.getElementById("saisie-feedback");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.toggle("visible");
+                if (!input.disabled) input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (saisieAnswered) return;
+                const raw = input.value.trim();
+                if (!raw) { input.focus(); return; }
+                saisieAnswered = true;
+                const norm = normalizeLatin(raw);
+                const acceptedNorm = item.accepted.map(normalizeLatin);
+                const isOk = acceptedNorm.includes(norm);
+                recordResult(isOk);
+
+                input.disabled = true;
+                checkBtn.disabled = true;
+                feedback.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                feedback.innerHTML = isOk
+                    ? `<div class="feedback-title">✅ Optime&nbsp;! Bonne réponse.</div><div>${item.explanation}</div>`
+                    : `<div class="feedback-title">❌ Réponse attendue&nbsp;: <span class="latin">${item.expected}</span></div><div>${item.explanation}</div>`;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : ATELIER VERSION (LATIN → FRANÇAIS)
+           ===================================================================== */
+        let versionDiff = "mixte";
+        let versionCount = 0;
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-diff-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionDiff = btn.dataset.diff;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    versionCount = 0;
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionCount++;
+            versionAnswered = false;
+            document.getElementById("version-counter").innerHTML = `Phrase n°&nbsp;${versionCount}`;
+            const item = engine.nextVersion(versionDiff);
+            const container = document.getElementById("version-container");
+
+            const vocabHTML = shuffle(item.vocab)
+                .map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`)
+                .join("&nbsp;•&nbsp;");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version latine • Latin → Français</span>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Traduis cette phrase en français…" autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre)&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const nextBtn = document.getElementById("version-next");
+            const feedback = document.getElementById("version-feedback");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.toggle("visible");
+                if (!input.disabled) input.focus();
+            });
+
+            checkBtn.addEventListener("click", () => {
+                if (versionAnswered) return;
+                const raw = input.value.trim();
+                if (!raw) { input.focus(); return; }
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, raw);
+                const isOk = res.status === "ok";
+                recordResult(isOk);
+
+                input.disabled = true;
+                checkBtn.disabled = true;
+
+                if (res.status === "ok") {
+                    feedback.className = "feedback-box visible ok";
+                    feedback.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Excellente traduction.</div>
+                        <div>Traduction de référence&nbsp;: <em>«&nbsp;${item.reference}&nbsp;»</em>.</div>
+                        ${renderDecodageHTML(item.tokens)}
+                    `;
+                } else if (res.status === "inversion") {
+                    feedback.className = "feedback-box visible warn";
+                    feedback.innerHTML = `
+                        <div class="feedback-title">⚠️ Attention à l'inversion&nbsp;!</div>
+                        <div>Tu as inversé le <strong>Sujet (Nominatif)</strong> et le <strong>C.O.D. (Accusatif)</strong>. Traduction attendue&nbsp;: <em>«&nbsp;${item.reference}&nbsp;»</em>.</div>
+                        ${renderDecodageHTML(item.tokens)}
+                    `;
+                } else {
+                    feedback.className = "feedback-box visible err";
+                    feedback.innerHTML = `
+                        <div class="feedback-title">❌ Traduction à revoir…</div>
+                        <div>Traduction attendue&nbsp;: <em>«&nbsp;${item.reference}&nbsp;»</em>.</div>
+                        ${renderDecodageHTML(item.tokens)}
+                    `;
+                }
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            });
+
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : DÉFI 10 QUESTIONS (ISOLÉ, SANS MÉMO, ANTI-XSS)
+           ===================================================================== */
+        let defiState = null;
+
+        function startDefi() {
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push({ kind: "qcm", data: defiEngine.nextQcm() });
+            for (let i = 0; i < 3; i++) list.push({ kind: "saisie", data: defiEngine.nextSaisie(i === 2 ? "complet" : "essentiel") });
+            for (let i = 0; i < 3; i++) list.push({ kind: "version", data: defiEngine.nextVersion("mixte") });
+
+            defiState = { list, idx: 0, score: 0, errors: [] };
+            defiInProgress = true;
+            updateMemoLock();
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            if (!defiState) return;
+            if (defiState.idx >= defiState.list.length) {
+                defiInProgress = false;
+                updateMemoLock();
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            const total = defiState.list.length;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const entry = defiState.list[defiState.idx];
+            const item = entry.data;
+            const container = document.getElementById("defi-container");
+
+            if (entry.kind === "qcm") {
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • ${item.tag}</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, idx) => `<button type="button" class="option-btn" data-idx="${idx}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+
+                container.querySelectorAll(".option-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const chosen = Number(btn.dataset.idx);
+                        const isOk = chosen === item.answer;
+                        recordResult(isOk);
+                        if (isOk) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: escapeHtml(item.options[chosen]),
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+                return;
+            }
+
+            if (entry.kind === "saisie") {
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • ${item.tag}</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape la forme latine ici…" autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const isOk = item.accepted.map(normalizeLatin).includes(normalizeLatin(raw));
+                    recordResult(isOk);
+                    if (isOk) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: escapeHtml(raw),
+                        solution: `<span class="latin">${item.expected}</span>`,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Défi • Version latine</span>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="defi-input" placeholder="Traduis cette phrase en français…" autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                    </div>
+                </div>
+            `;
+            const input = document.getElementById("defi-input");
+            document.getElementById("defi-submit").addEventListener("click", () => {
+                const raw = input.value.trim();
+                if (!raw) { input.focus(); return; }
+                const res = defiEngine.evaluateVersion(item, raw);
+                const isOk = res.status === "ok";
+                recordResult(isOk);
+                if (isOk) defiState.score++;
+                else defiState.errors.push({
+                    question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                    userAnswer: escapeHtml(raw),
+                    solution: item.reference,
+                    explanation: res.status === "inversion"
+                        ? "Piège du français&nbsp;: tu as inversé le Sujet (Nominatif) et le C.O.D. (Accusatif)."
+                        : "Repère le cas de chaque groupe nominal, la terminaison du futur (<em>-b-</em> vs <em>-(i)e-</em> vs <em>er-</em>) et la nuance <em>ille / iste</em>.",
+                    tokens: item.tokens
+                });
+                defiState.idx++;
+                renderDefiQuestion();
+            });
+            if (activeTab === "defi") input.focus();
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            const total = defiState.list.length || LIVRET_TOTAL;
+            const livretStatus = syncLivretProgress(score, total);
+            const nextTitleSafe = LIVRET_NEXT_TITLE ? escapeHtml(LIVRET_NEXT_TITLE) : "";
+
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Apprenti Orateur";
+            let msg = "Bon entraînement&nbsp;! Relis tes erreurs et leurs pastilles de décodage ci-dessous, puis retente le défi.";
+            if (score >= 9) {
+                honor = "Cicéron du Forum 🏆";
+                msg = "Optime&nbsp;! Tu maîtrises <em>ille / iste</em>, le futur de l'indicatif et la rhétorique romaine.";
+            } else if (score >= 7) {
+                honor = "Orateur Confirmé ⭐";
+                msg = "Bene&nbsp;! Très beau score, encore un léger effort pour atteindre le sans-faute.";
+            }
+
+            let unlockHTML = "";
+            if (livretStatus.passed) {
+                const unlockVerb = livretStatus.alreadyPassed ? "reste débloqué" : "est désormais débloqué";
+                unlockHTML = `
+                    <div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>🔓 Défi validé (${score}&nbsp;/&nbsp;${total})&nbsp;!</strong> Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${nextTitleSafe}</strong> ${unlockVerb}.
+                    </div>
+                `;
+            } else if (livretStatus.alreadyPassed) {
+                unlockHTML = `
+                    <div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>✅ Jalon déjà validé&nbsp;:</strong> le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${nextTitleSafe}</strong> reste accessible. Tu peux relancer un défi si tu souhaites améliorer ton score.
+                    </div>
+                `;
+            } else {
+                unlockHTML = `
+                    <div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>🔒 Jalon suivant encore verrouillé&nbsp;:</strong> il faut obtenir au moins <strong>${LIVRET_SEUIL}&nbsp;/&nbsp;10</strong> au défi final pour débloquer le <strong>Jalon ${LIVRET_JALON_ID + 1} (${nextTitleSafe})</strong>.
+                    </div>
+                `;
+            }
+
+            const nextBtnHTML = (LIVRET_NEXT_FILE && (livretStatus.passed || livretStatus.alreadyPassed))
+                ? `<a href="${LIVRET_NEXT_FILE}" class="btn btn-primary">Jalon ${LIVRET_JALON_ID + 1}&nbsp;: ${nextTitleSafe} ➜</a>`
+                : "";
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                                ${err.tokens ? renderDecodageHTML(err.tokens) : ""}
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary" aria-live="polite">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:540px; margin:0 auto 14px auto;">${msg}</p>
+                    ${unlockHTML}
+                    <div class="defi-nav-actions">
+                        <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                        <a href="${livretStatus.returnUrl}" class="btn btn-gold">← Retour à l’accueil</a>
+                        ${nextBtnHTML}
+                    </div>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           GESTION GLOBALE DE LA TOUCHE ENTRÉE
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const restartBtn = document.getElementById("defi-restart");
+                const submitBtn = document.getElementById("defi-submit");
+                if (restartBtn) {
+                    e.preventDefault();
+                    restartBtn.click();
+                } else if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT DE L'APPLICATION (DÉFI INITIALISÉ À LA DEMANDE)
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            markJalonOpened();
+            initMemo();
+            initTabs();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            updateMemoLock();
+        });
+    </script>
+</body>
+</html>

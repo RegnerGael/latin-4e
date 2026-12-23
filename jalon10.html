@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 4e — Jalon 10 : Jules César et la fin de la République (IPSE &amp; Réseau des Pronoms)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <h1>Latin 4<sup>e</sup> — Jalon 10&nbsp;: <em>Jules César</em></h1>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false" aria-controls="memo-panel">
+                        📖 Mémo Express
+                    </button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+            <div class="memo-grid" id="memo-keys"></div>
+            <div class="memo-columns">
+                <div class="memo-box">
+                    <h3>Déclinaison d'<em>ipse, ipsa, ipsum</em> («&nbsp;lui-même, en personne&nbsp;»)</h3>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Cas</th>
+                                <th>Masculin</th>
+                                <th>Féminin</th>
+                                <th>Neutre</th>
+                            </tr>
+                        </thead>
+                        <tbody id="memo-table-body"></tbody>
+                    </table>
+                    <div class="memo-note" aria-label="Légende du code couleur grammatical">
+                        <strong>Code couleur du décodage&nbsp;:</strong>
+                        Nominatif (Sujet/Attr.) • Accusatif (COD/Lieu) • Génitif (CDN) • Datif (COI) • Ablatif / Locatif (CC) • Verbe • Mot outil
+                    </div>
+                </div>
+                <div class="memo-box">
+                    <h3>Lexique, réseau des pronoms &amp; dates clés (Jalon 10)</h3>
+                    <div class="lexique-scroll">
+                        <div class="lexique-list" id="memo-lexique"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" id="tab-qcm" data-mode="qcm" role="tab" aria-selected="true" aria-controls="panel-qcm">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-saisie" data-mode="saisie" role="tab" aria-selected="false" aria-controls="panel-saisie">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-version" data-mode="version" role="tab" aria-selected="false" aria-controls="panel-version">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-defi" data-mode="defi" role="tab" aria-selected="false" aria-controls="panel-defi">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- MODE 1 : QCM GUIDÉ (INFINI) -->
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel" aria-labelledby="tab-qcm">
+                <div class="control-bar">
+                    <span><strong>Mode 1&nbsp;:</strong> QCM Combinatoire (<em>ipse</em> tous cas/genres, réseau des pronoms, distinctions fines, lexique &amp; César)</span>
+                    <span class="streak-badge" id="qcm-counter">Question n°&nbsp;1</span>
+                </div>
+                <div id="qcm-container"></div>
+            </section>
+
+            <!-- MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, INFINI) -->
+            <section id="panel-saisie" class="mode-panel" role="tabpanel" aria-labelledby="tab-saisie">
+                <div class="control-bar">
+                    <span><strong>Niveau&nbsp;:</strong></span>
+                    <div class="segmented-control" id="saisie-level-ctrl">
+                        <button type="button" class="seg-btn active" data-level="essentiel">Essentiel (Accords d'IPSE &amp; Lexique)</button>
+                        <button type="button" class="seg-btn" data-level="complet">Complet (Substitutions &amp; Thème)</button>
+                    </div>
+                </div>
+                <div id="saisie-container"></div>
+            </section>
+
+            <!-- MODE 3 : ATELIER VERSION (SAISIE LIBRE, INFINI) -->
+            <section id="panel-version" class="mode-panel" role="tabpanel" aria-labelledby="tab-version">
+                <div class="control-bar">
+                    <span><strong>Difficulté&nbsp;:</strong></span>
+                    <div class="segmented-control" id="version-diff-ctrl">
+                        <button type="button" class="seg-btn" data-diff="simple">Simple (Phrases courtes)</button>
+                        <button type="button" class="seg-btn" data-diff="complet">Complet (César &amp; Suétone)</button>
+                        <button type="button" class="seg-btn active" data-diff="mixte">Mixte</button>
+                    </div>
+                </div>
+                <div id="version-container"></div>
+            </section>
+
+            <!-- MODE 4 : DÉFI 10 QUESTIONS -->
+            <section id="panel-defi" class="mode-panel" role="tabpanel" aria-labelledby="tab-defi">
+                <div class="control-bar">
+                    <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM • 3 Manipulations • 3 Versions</span>
+                    <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. DONNÉES PÉDAGOGIQUES CENTRALISÉES — JALON 10 (LATIN 4e)
+           ===================================================================== */
+        const JALON_DATA = {
+            id: "jalon10_4e_v2",
+            titre: "Jalon 10 : Jules César et la fin de la République — IPSE & Réseau des Pronoms",
+
+            memo: {
+                cles: [
+                    {
+                        accent: "",
+                        title: "IPSE, IPSA, IPSUM",
+                        sub: "PRONOM DE RENFORCEMENT",
+                        desc: "Insiste sur le nom («&nbsp;<strong>lui-même, elle-même, en personne</strong>&nbsp;»). Gén. sg. <strong>ipsius</strong>, Dat. sg. <strong>ipsi</strong>. Ne pas confondre avec le réfléchi <em>se</em>."
+                    },
+                    {
+                        accent: "accent-gold",
+                        title: "HIC / ILLE / IS",
+                        sub: "DÉMONSTRATIFS & ANAPHORIQUE",
+                        desc: "<strong>hic</strong> = celui-ci (proche) • <strong>ille</strong> = celui-là (éloigné / célèbre) • <strong>is</strong> = ce / il, elle, le (rappel)."
+                    },
+                    {
+                        accent: "accent-slate",
+                        title: "IDEM / IPSE / QUI",
+                        sub: "IDENTITÉ, RENFORCEMENT, RELATIF",
+                        desc: "<strong>idem</strong> = le même (identité) • <strong>ipse</strong> = lui-même (insistance) • <strong>qui, quae, quod</strong> = qui, que, dont (relative)."
+                    }
+                ]
+            },
+
+            ipseTable: [
+                { cas: "Nom. sg.", m: "ipse", f: "ipsa", n: "ipsum" },
+                { cas: "Acc. sg.", m: "ipsum", f: "ipsam", n: "ipsum" },
+                { cas: "Gén. sg.", m: "ipsius", f: "ipsius", n: "ipsius" },
+                { cas: "Dat. sg.", m: "ipsi", f: "ipsi", n: "ipsi" },
+                { cas: "Abl. sg.", m: "ipso", f: "ipsa", n: "ipso" },
+                { cas: "Nom. pl.", m: "ipsi", f: "ipsae", n: "ipsa" },
+                { cas: "Acc. pl.", m: "ipsos", f: "ipsas", n: "ipsa" },
+                { cas: "Gén. pl.", m: "ipsorum", f: "ipsarum", n: "ipsorum" },
+                { cas: "Dat./Abl. pl.", m: "ipsis", f: "ipsis", n: "ipsis" }
+            ],
+
+            /* Paradigme structuré pour le générateur combinatoire */
+            ipseForms: {
+                nom_sg: { m: "ipse",    f: "ipsa",    n: "ipsum" },
+                acc_sg: { m: "ipsum",   f: "ipsam",   n: "ipsum" },
+                gen_sg: { m: "ipsius",  f: "ipsius",  n: "ipsius" },
+                dat_sg: { m: "ipsi",    f: "ipsi",    n: "ipsi" },
+                abl_sg: { m: "ipso",    f: "ipsa",    n: "ipso" },
+                nom_pl: { m: "ipsi",    f: "ipsae",   n: "ipsa" },
+                acc_pl: { m: "ipsos",   f: "ipsas",   n: "ipsa" },
+                gen_pl: { m: "ipsorum", f: "ipsarum", n: "ipsorum" },
+                dat_pl: { m: "ipsis",   f: "ipsis",   n: "ipsis" },
+                abl_pl: { m: "ipsis",   f: "ipsis",   n: "ipsis" }
+            },
+
+            caseMeta: {
+                nom_sg: { label: "nominatif singulier", role: "sujet",           hint: "Repère le sujet du verbe (nominatif singulier)." },
+                acc_sg: { label: "accusatif singulier", role: "C.O.D.",          hint: "Le nom est C.O.D. du verbe (accusatif singulier)." },
+                gen_sg: { label: "génitif singulier",   role: "complément du nom", hint: "Complément du nom (génitif singulier) : rappelle-toi la désinence pronominale en <strong>-ius</strong>, identique aux trois genres." },
+                dat_sg: { label: "datif singulier",     role: "C.O.I.",          hint: "Complément d'objet indirect (datif singulier) : rappelle-toi la désinence pronominale en <strong>-i</strong>, identique aux trois genres." },
+                abl_sg: { label: "ablatif singulier",   role: "complément prépositionnel", hint: "Après <em>cum</em>, <em>de</em> ou <em>in</em> (sans mouvement), le nom est à l'ablatif singulier." },
+                nom_pl: { label: "nominatif pluriel",   role: "sujet pluriel",   hint: "Le nom est sujet au pluriel (nominatif pluriel)." },
+                acc_pl: { label: "accusatif pluriel",   role: "C.O.D. pluriel",  hint: "Le nom est C.O.D. au pluriel (accusatif pluriel)." },
+                gen_pl: { label: "génitif pluriel",     role: "complément du nom pluriel", hint: "Complément du nom au pluriel (génitif pluriel : <strong>-orum / -arum</strong>)." },
+                dat_pl: { label: "datif pluriel",       role: "C.O.I. pluriel",  hint: "Complément d'objet indirect au pluriel (datif pluriel : désinence commune aux trois genres)." },
+                abl_pl: { label: "ablatif pluriel",     role: "complément prépositionnel pluriel", hint: "Après <em>cum</em> ou <em>de</em>, le nom est à l'ablatif pluriel (désinence commune aux trois genres)." }
+            },
+
+            genderLabels: {
+                m: { short: "m.", full: "masculin" },
+                f: { short: "f.", full: "féminin" },
+                n: { short: "n.", full: "neutre" }
+            },
+
+            /* Lexique officiel unifié (Mémo + QCM + Saisie Essentiel) */
+            vocabulaire: [
+                { latin: "dictator, dictatoris (m.)", fr: "le dictateur", askInSaisie: true, expected: "dictator", accepted: ["dictator", "dictator dictatoris"], hint: "Masculin 3<sup>e</sup> décl. : <em>dict..., dictatoris (m.)</em>." },
+                { latin: "imperium, imperii (n.)", fr: "le pouvoir suprême, le commandement", askInSaisie: true, expected: "imperium", accepted: ["imperium", "imperium imperii"], hint: "Neutre 2<sup>e</sup> décl. : <em>imper..., imperii (n.)</em>." },
+                { latin: "legio, legionis (f.)", fr: "la légion", askInSaisie: true, expected: "legio", accepted: ["legio", "legio legionis"], hint: "Féminin 3<sup>e</sup> décl. : <em>leg..., legionis (f.)</em>." },
+                { latin: "senator, senatoris (m.)", fr: "le sénateur", askInSaisie: true, expected: "senator", accepted: ["senator", "senator senatoris"], hint: "Masculin 3<sup>e</sup> décl. : <em>sen..., senatoris (m.)</em>." },
+                { latin: "caedes, caedis (f.)", fr: "le meurtre, le massacre", askInSaisie: true, expected: "caedes", accepted: ["caedes", "caedes caedis"], hint: "Féminin 3<sup>e</sup> décl. : <em>caed..., caedis (f.)</em>." },
+                { latin: "copiae, copiarum (f. pl.)", fr: "les troupes", askInSaisie: true, expected: "copiae", accepted: ["copiae", "copiae copiarum"], hint: "Féminin pluriel 1<sup>re</sup> décl. (au singulier <em>copia</em> = l'abondance)." },
+                { latin: "cuncti, ae, a (pl.)", fr: "tous ensemble", askInSaisie: true, expected: "cuncti", accepted: ["cuncti", "cuncti ae a"], hint: "Adjectif pluriel : <em>cunc..., ae, a</em>." },
+                { latin: "imperare (+ dat., 1)", fr: "commander, ordonner (à quelqu'un)", askInSaisie: true, promptFr: "commander, ordonner (infinitif)", expected: "imperare", accepted: ["imperare", "impero"], hint: "Verbe de la 1<sup>re</sup> conjugaison (+ datif), de la famille d'<em>imperium</em>." },
+                { latin: "solus, sola, solum", fr: "seul", askInSaisie: true, promptFr: "seul (nom. masc. sg.)", expected: "solus", accepted: ["solus", "solus sola solum"], hint: "Adjectif pronominal : <em>sol..., sola, solum</em>." },
+                { latin: "ipse, ipsa, ipsum", fr: "lui-même, elle-même, en personne", askInSaisie: false },
+                { latin: "is, ea, id", fr: "ce, cette / il, elle, le, la", askInSaisie: false },
+                { latin: "hic, haec, hoc", fr: "ce...-ci, celui-ci", askInSaisie: false },
+                { latin: "ille, illa, illud", fr: "ce...-là, celui-là", askInSaisie: false },
+                { latin: "idem, eadem, idem", fr: "le même, la même", askInSaisie: false }
+            ],
+
+            reperes: [
+                { latin: "-60", fr: "1er Triumvirat (César, Pompée, Crassus)" },
+                { latin: "-58 / -51 (-50)", fr: "Guerre des Gaules (conquête -58/-51, pacification -50 — De Bello Gallico)" },
+                { latin: "-52", fr: "Alésia (reddition de Vercingétorix)" },
+                { latin: "-49", fr: "Rubicon (Alea iacta est)" },
+                { latin: "-48", fr: "Pharsale (défaite de Pompée)" },
+                { latin: "15 mars -44", fr: "Ides de Mars (Brutus & Cassius)" }
+            ],
+
+            /* =================================================================
+               BASE NOMINALE & CADRES SYNTAXIQUES POUR LE GÉNÉRATEUR COMBINATOIRE
+               ================================================================= */
+            combinatorialNouns: [
+                // Masculins
+                {
+                    id: "miles", g: "m", tags: ["person", "military"],
+                    forms: { nom_sg: "miles", acc_sg: "militem", gen_sg: "militis", dat_sg: "militi", abl_sg: "milite", nom_pl: "milites", acc_pl: "milites", gen_pl: "militum", dat_pl: "militibus", abl_pl: "militibus" },
+                    fr: { sg: "le soldat", deSg: "du soldat", aSg: "au soldat", pl: "les soldats", dePl: "des soldats", aPl: "aux soldats", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "senator", g: "m", tags: ["person", "politics"],
+                    forms: { nom_sg: "senator", acc_sg: "senatorem", gen_sg: "senatoris", dat_sg: "senatori", abl_sg: "senatore", nom_pl: "senatores", acc_pl: "senatores", gen_pl: "senatorum", dat_pl: "senatoribus", abl_pl: "senatoribus" },
+                    fr: { sg: "le sénateur", deSg: "du sénateur", aSg: "au sénateur", pl: "les sénateurs", dePl: "des sénateurs", aPl: "aux sénateurs", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "dictator", g: "m", tags: ["person", "leader", "politics"],
+                    forms: { nom_sg: "dictator", acc_sg: "dictatorem", gen_sg: "dictatoris", dat_sg: "dictatori", abl_sg: "dictatore", nom_pl: "dictatores", acc_pl: "dictatores", gen_pl: "dictatorum", dat_pl: "dictatoribus", abl_pl: "dictatoribus" },
+                    fr: { sg: "le dictateur", deSg: "du dictateur", aSg: "au dictateur", pl: "les dictateurs", dePl: "des dictateurs", aPl: "aux dictateurs", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "dux", g: "m", tags: ["person", "leader", "military"],
+                    forms: { nom_sg: "dux", acc_sg: "ducem", gen_sg: "ducis", dat_sg: "duci", abl_sg: "duce", nom_pl: "duces", acc_pl: "duces", gen_pl: "ducum", dat_pl: "ducibus", abl_pl: "ducibus" },
+                    fr: { sg: "le chef", deSg: "du chef", aSg: "au chef", pl: "les chefs", dePl: "des chefs", aPl: "aux chefs", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "civis", g: "m", tags: ["person", "politics"],
+                    forms: { nom_sg: "civis", acc_sg: "civem", gen_sg: "civis", dat_sg: "civi", abl_sg: "cive", nom_pl: "cives", acc_pl: "cives", gen_pl: "civium", dat_pl: "civibus", abl_pl: "civibus" },
+                    fr: { sg: "le citoyen", deSg: "du citoyen", aSg: "au citoyen", pl: "les citoyens", dePl: "des citoyens", aPl: "aux citoyens", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "imperator", g: "m", tags: ["person", "leader", "military"],
+                    forms: { nom_sg: "imperator", acc_sg: "imperatorem", gen_sg: "imperatoris", dat_sg: "imperatori", abl_sg: "imperatore", nom_pl: "imperatores", acc_pl: "imperatores", gen_pl: "imperatorum", dat_pl: "imperatoribus", abl_pl: "imperatoribus" },
+                    fr: { sg: "le général", deSg: "du général", aSg: "au général", pl: "les généraux", dePl: "des généraux", aPl: "aux généraux", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "caesar", g: "m", sgOnly: true, tags: ["person", "leader", "military"],
+                    forms: { nom_sg: "Caesar", acc_sg: "Caesarem", gen_sg: "Caesaris", dat_sg: "Caesari", abl_sg: "Caesare" },
+                    fr: { sg: "César", deSg: "de César", aSg: "à César", reflSg: "lui-même", fAdj: false }
+                },
+                // Féminins
+                {
+                    id: "legio", g: "f", tags: ["group", "military"],
+                    forms: { nom_sg: "legio", acc_sg: "legionem", gen_sg: "legionis", dat_sg: "legioni", abl_sg: "legione", nom_pl: "legiones", acc_pl: "legiones", gen_pl: "legionum", dat_pl: "legionibus", abl_pl: "legionibus" },
+                    fr: { sg: "la légion", deSg: "de la légion", aSg: "à la légion", pl: "les légions", dePl: "des légions", aPl: "aux légions", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "urbs", g: "f", tags: ["place"],
+                    forms: { nom_sg: "urbs", acc_sg: "urbem", gen_sg: "urbis", dat_sg: "urbi", abl_sg: "urbe", nom_pl: "urbes", acc_pl: "urbes", gen_pl: "urbium", dat_pl: "urbibus", abl_pl: "urbibus" },
+                    fr: { sg: "la ville", deSg: "de la ville", aSg: "à la ville", pl: "les villes", dePl: "des villes", aPl: "aux villes", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "lex", g: "f", tags: ["abstract", "politics"],
+                    forms: { nom_sg: "lex", acc_sg: "legem", gen_sg: "legis", dat_sg: "legi", abl_sg: "lege", nom_pl: "leges", acc_pl: "leges", gen_pl: "legum", dat_pl: "legibus", abl_pl: "legibus" },
+                    fr: { sg: "la loi", deSg: "de la loi", aSg: "à la loi", pl: "les lois", dePl: "des lois", aPl: "aux lois", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "regina", g: "f", tags: ["person", "leader"],
+                    forms: { nom_sg: "regina", acc_sg: "reginam", gen_sg: "reginae", dat_sg: "reginae", abl_sg: "regina", nom_pl: "reginae", acc_pl: "reginas", gen_pl: "reginarum", dat_pl: "reginis", abl_pl: "reginis" },
+                    fr: { sg: "la reine", deSg: "de la reine", aSg: "à la reine", pl: "les reines", dePl: "des reines", aPl: "aux reines", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "femina", g: "f", tags: ["person"],
+                    forms: { nom_sg: "femina", acc_sg: "feminam", gen_sg: "feminae", dat_sg: "feminae", abl_sg: "femina", nom_pl: "feminae", acc_pl: "feminas", gen_pl: "feminarum", dat_pl: "feminis", abl_pl: "feminis" },
+                    fr: { sg: "la femme", deSg: "de la femme", aSg: "à la femme", pl: "les femmes", dePl: "des femmes", aPl: "aux femmes", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "victoria", g: "f", tags: ["abstract", "military"],
+                    forms: { nom_sg: "victoria", acc_sg: "victoriam", gen_sg: "victoriae", dat_sg: "victoriae", abl_sg: "victoria", nom_pl: "victoriae", acc_pl: "victorias", gen_pl: "victoriarum", dat_pl: "victoriis", abl_pl: "victoriis" },
+                    fr: { sg: "la victoire", deSg: "de la victoire", aSg: "à la victoire", pl: "les victoires", dePl: "des victoires", aPl: "aux victoires", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                // Neutres
+                {
+                    id: "imperium", g: "n", sgOnly: true, tags: ["abstract", "politics"],
+                    forms: { nom_sg: "imperium", acc_sg: "imperium", gen_sg: "imperii", dat_sg: "imperio", abl_sg: "imperio" },
+                    fr: { sg: "le pouvoir suprême", deSg: "du pouvoir suprême", aSg: "au pouvoir suprême", reflSg: "lui-même", fAdj: false }
+                },
+                {
+                    id: "bellum", g: "n", tags: ["event", "military"],
+                    forms: { nom_sg: "bellum", acc_sg: "bellum", gen_sg: "belli", dat_sg: "bello", abl_sg: "bello", nom_pl: "bella", acc_pl: "bella", gen_pl: "bellorum", dat_pl: "bellis", abl_pl: "bellis" },
+                    fr: { sg: "la guerre", deSg: "de la guerre", aSg: "à la guerre", pl: "les guerres", dePl: "des guerres", aPl: "aux guerres", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "verbum", g: "n", tags: ["speech"],
+                    forms: { nom_sg: "verbum", acc_sg: "verbum", gen_sg: "verbi", dat_sg: "verbo", abl_sg: "verbo", nom_pl: "verba", acc_pl: "verba", gen_pl: "verborum", dat_pl: "verbis", abl_pl: "verbis" },
+                    fr: { sg: "la parole", deSg: "de la parole", aSg: "à la parole", pl: "les paroles", dePl: "des paroles", aPl: "aux paroles", reflSg: "elle-même", reflPl: "elles-mêmes", fAdj: true }
+                },
+                {
+                    id: "proelium", g: "n", tags: ["event", "military"],
+                    forms: { nom_sg: "proelium", acc_sg: "proelium", gen_sg: "proelii", dat_sg: "proelio", abl_sg: "proelio", nom_pl: "proelia", acc_pl: "proelia", gen_pl: "proeliorum", dat_pl: "proeliis", abl_pl: "proeliis" },
+                    fr: { sg: "le combat", deSg: "du combat", aSg: "au combat", pl: "les combats", dePl: "des combats", aPl: "aux combats", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "consilium", g: "n", tags: ["abstract", "speech"],
+                    forms: { nom_sg: "consilium", acc_sg: "consilium", gen_sg: "consilii", dat_sg: "consilio", abl_sg: "consilio", nom_pl: "consilia", acc_pl: "consilia", gen_pl: "consiliorum", dat_pl: "consiliis", abl_pl: "consiliis" },
+                    fr: { sg: "le projet", deSg: "du projet", aSg: "au projet", pl: "les projets", dePl: "des projets", aPl: "aux projets", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                },
+                {
+                    id: "flumen", g: "n", tags: ["place"],
+                    forms: { nom_sg: "flumen", acc_sg: "flumen", gen_sg: "fluminis", dat_sg: "flumini", abl_sg: "flumine", nom_pl: "flumina", acc_pl: "flumina", gen_pl: "fluminum", dat_pl: "fluminibus", abl_pl: "fluminibus" },
+                    fr: { sg: "le fleuve", deSg: "du fleuve", aSg: "au fleuve", pl: "les fleuves", dePl: "des fleuves", aPl: "aux fleuves", reflSg: "lui-même", reflPl: "eux-mêmes", fAdj: false }
+                }
+            ],
+
+            /* Cadres syntaxiques pour chaque (cas, nombre) — 100 % grammatical & idiomatique */
+            combinatorialFrames: [
+                // NOMINATIF SINGULIER
+                {
+                    id: "nom_sg_loquitur", caseKey: "nom_sg", reqTags: ["person"],
+                    build: (n, slot, form) => ({
+                        before: "", after: " in foro loquitur.",
+                        fr: `${cap(n.fr.sg)} ${n.fr.reflSg} parle sur le forum.`
+                    })
+                },
+                {
+                    id: "nom_sg_adest", caseKey: "nom_sg", reqTags: ["person"],
+                    build: (n) => ({
+                        before: "", after: " adest.",
+                        fr: `${cap(n.fr.sg)} ${n.fr.reflSg} est présent${n.fr.fAdj ? "e" : ""}.`
+                    })
+                },
+                {
+                    id: "nom_sg_pugnat", caseKey: "nom_sg", reqTags: ["military"],
+                    excludeIds: ["bellum", "proelium", "victoria"],
+                    build: (n) => ({
+                        before: "", after: " fortiter pugnat.",
+                        fr: `${cap(n.fr.sg)} ${n.fr.reflSg} combat courageusement.`
+                    })
+                },
+                {
+                    id: "nom_sg_place", caseKey: "nom_sg", reqTags: ["place"],
+                    build: (n) => ({
+                        before: "", after: ` ${n.g === "f" ? "magna" : "magnum"} est.`,
+                        fr: `${cap(n.fr.sg)} ${n.fr.reflSg} est grand${n.fr.fAdj ? "e" : ""}.`
+                    })
+                },
+                {
+                    id: "nom_sg_movet", caseKey: "nom_sg", reqTags: ["abstract", "event", "speech"],
+                    build: (n) => ({
+                        before: "", after: " senatum movet.",
+                        fr: `${cap(n.fr.sg)} ${n.fr.reflSg} émeut le Sénat.`
+                    })
+                },
+
+                // ACCUSATIF SINGULIER
+                {
+                    id: "acc_sg_laudat", caseKey: "acc_sg", reqTags: ["person", "group", "abstract", "speech"],
+                    excludeIds: ["imperium"],
+                    build: (n) => ({
+                        before: "Populus Romanus ", after: " laudat.",
+                        fr: `Le peuple romain loue ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "acc_sg_videt", caseKey: "acc_sg", reqTags: ["place", "person", "group"],
+                    excludeIds: ["caesar"],
+                    build: (n) => ({
+                        before: "Caesar ", after: " videt.",
+                        fr: `César voit ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "acc_sg_timet", caseKey: "acc_sg", reqTags: ["event", "abstract"],
+                    excludeIds: ["victoria", "consilium"],
+                    build: (n) => ({
+                        before: "Senatores ", after: " timent.",
+                        fr: `Les sénateurs craignent ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "acc_sg_servare", caseKey: "acc_sg", reqTags: ["place", "abstract"],
+                    excludeIds: ["flumen", "victoria", "consilium"],
+                    build: (n) => ({
+                        before: "Cives ", after: " servare cupiunt.",
+                        fr: `Les citoyens veulent sauver ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+
+                // GÉNITIF SINGULIER
+                {
+                    id: "gen_sg_verba", caseKey: "gen_sg", reqTags: ["person"],
+                    build: (n) => ({
+                        before: "Verba ", after: " audivimus.",
+                        fr: `Nous avons entendu les paroles ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "gen_sg_consilia", caseKey: "gen_sg", reqTags: ["person", "group"],
+                    build: (n) => ({
+                        before: "Consilia ", after: " cognovimus.",
+                        fr: `Nous avons connu les projets ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "gen_sg_vim", caseKey: "gen_sg", reqTags: ["abstract", "speech", "group"],
+                    build: (n) => ({
+                        before: "Vim ", after: " intellegimus.",
+                        fr: `Nous comprenons la force ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "gen_sg_finem", caseKey: "gen_sg", reqTags: ["event"],
+                    build: (n) => ({
+                        before: "Finem ", after: " exspectamus.",
+                        fr: `Nous attendons la fin ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "gen_sg_place", caseKey: "gen_sg", reqTags: ["place"],
+                    build: (n) => ({
+                        before: n.id === "urbs" ? "Portas " : "Ripam ",
+                        after: " videmus.",
+                        fr: `Nous voyons ${n.id === "urbs" ? "les portes" : "la rive"} ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+
+                // DATIF SINGULIER
+                {
+                    id: "dat_sg_respondit", caseKey: "dat_sg", reqTags: ["person"],
+                    build: (n) => ({
+                        before: "Nuntius ", after: " respondit.",
+                        fr: `Le messager répondit ${n.fr.aSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "dat_sg_imperat", caseKey: "dat_sg", reqTags: ["group", "military"],
+                    excludeIds: ["caesar", "bellum", "proelium", "victoria", "imperator"],
+                    build: (n) => ({
+                        before: "Caesar ", after: " imperat.",
+                        fr: `César commande ${n.fr.aSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "dat_sg_favent", caseKey: "dat_sg", reqTags: ["abstract", "place", "speech"],
+                    excludeIds: ["flumen", "verbum"],
+                    build: (n) => ({
+                        before: "Cives ", after: " favent.",
+                        fr: `Les citoyens sont favorables ${n.fr.aSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "dat_sg_parant", caseKey: "dat_sg", reqTags: ["event"],
+                    build: (n) => ({
+                        before: "Milites ", after: " se parant.",
+                        fr: `Les soldats se préparent ${n.fr.aSg} ${n.fr.reflSg}.`
+                    })
+                },
+
+                // ABLATIF SINGULIER
+                {
+                    id: "abl_sg_cum", caseKey: "abl_sg", reqTags: ["person", "group"],
+                    build: (n) => ({
+                        before: "Legati cum ", after: " venerunt.",
+                        fr: `Les ambassadeurs vinrent avec ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "abl_sg_de", caseKey: "abl_sg", reqTags: ["abstract", "event", "speech", "place"],
+                    build: (n) => ({
+                        before: "De ", after: " senatores disputant.",
+                        fr: `Les sénateurs débattent ${n.fr.deSg} ${n.fr.reflSg}.`
+                    })
+                },
+                {
+                    id: "abl_sg_in_urbe", caseKey: "abl_sg", reqTags: ["place"],
+                    excludeIds: ["flumen"],
+                    build: (n) => ({
+                        before: "In ", after: " milites manent.",
+                        fr: `Les soldats restent dans ${n.fr.sg} ${n.fr.reflSg}.`
+                    })
+                },
+
+                // NOMINATIF PLURIEL
+                {
+                    id: "nom_pl_convenerunt", caseKey: "nom_pl", reqTags: ["person"],
+                    build: (n) => ({
+                        before: "", after: " in foro convenerunt.",
+                        fr: `${cap(n.fr.pl)} ${n.fr.reflPl} se rassemblèrent sur le forum.`
+                    })
+                },
+                {
+                    id: "nom_pl_pugnant", caseKey: "nom_pl", reqTags: ["group", "military"],
+                    excludeIds: ["bellum", "proelium", "victoria"],
+                    build: (n) => ({
+                        before: "", after: " fortiter pugnant.",
+                        fr: `${cap(n.fr.pl)} ${n.fr.reflPl} combattent courageusement.`
+                    })
+                },
+                {
+                    id: "nom_pl_place", caseKey: "nom_pl", reqTags: ["place"],
+                    build: (n) => ({
+                        before: "", after: ` ${n.g === "f" ? "magnae" : "magna"} sunt.`,
+                        fr: `${cap(n.fr.pl)} ${n.fr.reflPl} sont grand${n.fr.fAdj ? "e" : ""}s.`
+                    })
+                },
+                {
+                    id: "nom_pl_movent", caseKey: "nom_pl", reqTags: ["abstract", "event", "speech"],
+                    build: (n) => ({
+                        before: "", after: " senatum movent.",
+                        fr: `${cap(n.fr.pl)} ${n.fr.reflPl} émeuvent le Sénat.`
+                    })
+                },
+
+                // ACCUSATIF PLURIEL
+                {
+                    id: "acc_pl_vocat", caseKey: "acc_pl", reqTags: ["person", "group"],
+                    excludeIds: ["regina", "femina"],
+                    build: (n) => ({
+                        before: "Tuba ", after: " vocat.",
+                        fr: `La trompette appelle ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "acc_pl_laudat", caseKey: "acc_pl", reqTags: ["person", "group", "abstract"],
+                    build: (n) => ({
+                        before: "Populus ", after: " laudat.",
+                        fr: `Le peuple loue ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "acc_pl_audivimus", caseKey: "acc_pl", reqTags: ["speech"],
+                    build: (n) => ({
+                        before: "Senatores ", after: " audiverunt.",
+                        fr: `Les sénateurs entendirent ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "acc_pl_vidit", caseKey: "acc_pl", reqTags: ["place"],
+                    build: (n) => ({
+                        before: "Caesar ", after: " vidit.",
+                        fr: `César vit ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "acc_pl_timet", caseKey: "acc_pl", reqTags: ["event"],
+                    build: (n) => ({
+                        before: "Populus ", after: " timet.",
+                        fr: `Le peuple craint ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+
+                // GÉNITIF PLURIEL
+                {
+                    id: "gen_pl_fortitudo", caseKey: "gen_pl", reqTags: ["person", "group"],
+                    build: (n) => ({
+                        before: "Fortitudinem ", after: " laudamus.",
+                        fr: `Nous louons le courage ${n.fr.dePl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "gen_pl_verba", caseKey: "gen_pl", reqTags: ["person"],
+                    build: (n) => ({
+                        before: "Verba ", after: " audivimus.",
+                        fr: `Nous avons entendu les paroles ${n.fr.dePl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "gen_pl_vim", caseKey: "gen_pl", reqTags: ["abstract", "speech"],
+                    build: (n) => ({
+                        before: "Vim ", after: " intellegimus.",
+                        fr: `Nous comprenons la force ${n.fr.dePl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "gen_pl_numerum", caseKey: "gen_pl", reqTags: ["place", "event", "group"],
+                    build: (n) => ({
+                        before: "Numerum ", after: " cognovimus.",
+                        fr: `Nous connaissons le nombre ${n.fr.dePl} ${n.fr.reflPl}.`
+                    })
+                },
+
+                // DATIF PLURIEL
+                {
+                    id: "dat_pl_respondit", caseKey: "dat_pl", reqTags: ["person"],
+                    excludeIds: ["dictator"],
+                    build: (n) => ({
+                        before: "Dictator ", after: " respondit.",
+                        fr: `Le dictateur répondit ${n.fr.aPl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "dat_pl_imperat", caseKey: "dat_pl", reqTags: ["group", "military"],
+                    excludeIds: ["bellum", "proelium", "victoria", "imperator"],
+                    build: (n) => ({
+                        before: "Caesar ", after: " imperat.",
+                        fr: `César commande ${n.fr.aPl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "dat_pl_favent", caseKey: "dat_pl", reqTags: ["abstract", "place"],
+                    excludeIds: ["flumen"],
+                    build: (n) => ({
+                        before: "Romani ", after: " favent.",
+                        fr: `Les Romains sont favorables ${n.fr.aPl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "dat_pl_parant", caseKey: "dat_pl", reqTags: ["event"],
+                    build: (n) => ({
+                        before: "Legiones ", after: " se parant.",
+                        fr: `Les légions se préparent ${n.fr.aPl} ${n.fr.reflPl}.`
+                    })
+                },
+
+                // ABLATIF PLURIEL
+                {
+                    id: "abl_pl_cum", caseKey: "abl_pl", reqTags: ["person", "group"],
+                    build: (n) => ({
+                        before: "Legatus cum ", after: " venit.",
+                        fr: `Le légat vint avec ${n.fr.pl} ${n.fr.reflPl}.`
+                    })
+                },
+                {
+                    id: "abl_pl_de", caseKey: "abl_pl", reqTags: ["abstract", "event", "speech", "place"],
+                    build: (n) => ({
+                        before: "De ", after: " cives loquuntur.",
+                        fr: `Les citoyens parlent ${n.fr.dePl} ${n.fr.reflPl}.`
+                    })
+                }
+            ],
+
+            /* Réseau des 6 pronoms majeurs */
+            pronounNetwork: [
+                { form: "hic, haec, hoc", category: "Démonstratif proche (« ce...-ci, celui-ci »)", nuance: "Désigne ce qui est proche du locuteur." },
+                { form: "ille, illa, illud", category: "Démonstratif éloigné ou de notoriété (« ce...-là, celui-là »)", nuance: "Désigne ce qui est distant ou célèbre." },
+                { form: "is, ea, id", category: "Pronom anaphorique / de rappel (« ce, cette / il, elle, le »)", nuance: "Reprend un mot déjà cité dans le texte." },
+                { form: "idem, eadem, idem", category: "Pronom d'identité (« le même, la même »)", nuance: "Marque l'identité stricte." },
+                { form: "ipse, ipsa, ipsum", category: "Pronom de renforcement (« lui-même, en personne »)", nuance: "Insiste sur la personne ou la chose même." },
+                { form: "qui, quae, quod", category: "Pronom relatif (« qui, que, dont, lequel »)", nuance: "Introduit une proposition subordonnée relative." }
+            ],
+
+            /* Identification fine & analyse du réseau des pronoms (corrigée !) */
+            pronounAnalysisItems: [
+                {
+                    uid: "pa:hic_dux",
+                    question: "Quelle est la nature exacte du pronom souligné dans&nbsp;: <span class=\"latin\"><span class=\"u-word\">Hic</span> dux clarus est.</span>",
+                    answer: "Démonstratif proche (« ce chef-ci »)",
+                    options: [
+                        "Démonstratif proche (« ce chef-ci »)",
+                        "Démonstratif d'éloignement (« ce chef-là »)",
+                        "Pronom de renforcement (« lui-même »)",
+                        "Pronom d'identité (« le même »)"
+                    ],
+                    explanation: "<strong>Hic, haec, hoc</strong> est le démonstratif de la proximité : « <em>Ce</em> chef<em>-ci</em> est célèbre »."
+                },
+                {
+                    uid: "pa:caesar_ipse",
+                    question: "Quelle est la nature exacte du pronom souligné dans&nbsp;: <span class=\"latin\">Caesar <span class=\"u-word\">ipse</span> adest.</span>",
+                    answer: "Pronom de renforcement (« lui-même / en personne »)",
+                    options: [
+                        "Pronom de renforcement (« lui-même / en personne »)",
+                        "Pronom réfléchi (« se / soi-même »)",
+                        "Pronom d'identité (« le même »)",
+                        "Pronom anaphorique (« il »)"
+                    ],
+                    explanation: "<strong>ipse</strong> est le pronom de renforcement : « César <em>lui-même / en personne</em> est présent »."
+                },
+                {
+                    uid: "pa:eundem_virum",
+                    question: "Quelle est la nature exacte du pronom souligné dans&nbsp;: <span class=\"latin\">Vidimus <span class=\"u-word\">eundem</span> virum.</span>",
+                    answer: "Pronom d'identité (« le même »)",
+                    options: [
+                        "Pronom d'identité (« le même »)",
+                        "Pronom de renforcement (« lui-même »)",
+                        "Démonstratif proche (« celui-ci »)",
+                        "Pronom relatif (« que »)"
+                    ],
+                    explanation: "<strong>eundem</strong> (acc. masc. sg. d'<em>idem, eadem, idem</em>) marque l'identité : « Nous avons vu <em>le même</em> homme »."
+                },
+                {
+                    uid: "pa:iidem_cives",
+                    question: "Quelle est la valeur du pronom souligné dans&nbsp;: <span class=\"latin\"><span class=\"u-word\">Iidem</span> cives in urbe manent.</span>",
+                    answer: "Pronom-adjectif d'identité (« Les mêmes citoyens »)",
+                    options: [
+                        "Pronom-adjectif d'identité (« Les mêmes citoyens »)",
+                        "Pronom de renforcement (« Les citoyens eux-mêmes »)",
+                        "Démonstratif d'éloignement (« Ces citoyens-là »)",
+                        "Pronom relatif (« Les citoyens qui »)"
+                    ],
+                    explanation: "<strong>Iidem</strong> (nom. masc. pl. d'<em>idem, eadem, idem</em>) exprime l'identité : « <em>Les mêmes</em> citoyens restent dans la ville »."
+                },
+                {
+                    uid: "pa:ille_vir",
+                    question: "Quelle est la valeur du pronom souligné dans&nbsp;: <span class=\"latin\"><span class=\"u-word\">Ille</span> vir patriam servavit.</span>",
+                    answer: "Démonstratif d'éloignement ou de notoriété (« Cet homme-là / cet homme célèbre »)",
+                    options: [
+                        "Démonstratif d'éloignement ou de notoriété (« Cet homme-là / cet homme célèbre »)",
+                        "Démonstratif proche (« Cet homme-ci »)",
+                        "Pronom de renforcement (« L'homme lui-même »)",
+                        "Pronom d'identité (« Le même homme »)"
+                    ],
+                    explanation: "<strong>Ille, illa, illud</strong> désigne ce qui est éloigné ou célèbre : « <em>Cet</em> homme<em>-là</em> / <em>cet</em> homme <em>illustre</em> a sauvé la patrie »."
+                },
+                {
+                    uid: "pa:quos",
+                    question: "Quelle est la nature du pronom souligné dans&nbsp;: <span class=\"latin\">Senatores <span class=\"u-word\">quos</span> Caesar timebat eum interfecerunt.</span>",
+                    answer: "Pronom relatif (« que », acc. masc. pl.)",
+                    options: [
+                        "Pronom relatif (« que », acc. masc. pl.)",
+                        "Pronom anaphorique (« eux »)",
+                        "Pronom de renforcement (« eux-mêmes »)",
+                        "Démonstratif proche (« ceux-ci »)"
+                    ],
+                    explanation: "<strong>quos</strong> (acc. masc. pl. de <em>qui, quae, quod</em>) est un pronom relatif, C.O.D. de <em>timebat</em> : « Les sénateurs <em>que</em> César craignait... »."
+                },
+                {
+                    uid: "pa:eum",
+                    question: "Quelle est la nature du pronom souligné dans&nbsp;: <span class=\"latin\">Senatores quos Caesar timebat <span class=\"u-word\">eum</span> interfecerunt.</span>",
+                    answer: "Pronom anaphorique / de rappel (« le », acc. masc. sg. de is, ea, id)",
+                    options: [
+                        "Pronom anaphorique / de rappel (« le », acc. masc. sg. de is, ea, id)",
+                        "Pronom d'identité (« le même »)",
+                        "Pronom de renforcement (« lui-même »)",
+                        "Pronom relatif (« que »)"
+                    ],
+                    explanation: "<strong>eum</strong> (acc. masc. sg. d'<em>is, ea, id</em>) reprend César déjà cité : « ...<em>l'</em>ont tué »."
+                },
+                {
+                    uid: "pa:ipse_vs_se",
+                    question: "Dans <span class=\"latin\">Caesar <span class=\"u-word\">ipse</span> <span class=\"u-word\">se</span> defendit</span>, comment distingue-t-on <span class=\"latin\">ipse</span> de <span class=\"latin\">se</span>&nbsp;?",
+                    answer: "ipse = renforcement (« lui-même ») et se = réfléchi (« se / soi-même »)",
+                    options: [
+                        "ipse = renforcement (« lui-même ») et se = réfléchi (« se / soi-même »)",
+                        "ipse = réfléchi (« se ») et se = renforcement (« en personne »)",
+                        "ipse = identité (« le même ») et se = démonstratif (« celui-ci »)",
+                        "Les deux mots ont exactement la même nature et sont interchangeables"
+                    ],
+                    explanation: "Ne jamais confondre <strong>ipse</strong> (renforcement : « César <em>lui-même</em>... ») et <strong>se</strong> (pronom réfléchi : « ...<em>se</em> défendit »)."
+                },
+                {
+                    uid: "pa:hic_vs_ille",
+                    question: "Comment traduire l'opposition <span class=\"latin\"><span class=\"u-word\">Hic</span> miles fortis est, <span class=\"u-word\">ille</span> timidus est</span>&nbsp;?",
+                    answer: "« Ce soldat-ci est brave, ce soldat-là est craintif. »",
+                    options: [
+                        "« Ce soldat-ci est brave, ce soldat-là est craintif. »",
+                        "« Ce soldat-là est brave, ce soldat-ci est craintif. »",
+                        "« Le même soldat est brave, lui-même est craintif. »",
+                        "« Un soldat est brave, qui est craintif. »"
+                    ],
+                    explanation: "<strong>Hic</strong> désigne le plus proche (« celui-ci ») et <strong>ille</strong> le plus éloigné (« celui-là »)."
+                },
+                {
+                    uid: "pa:ipsius_eius",
+                    question: "Quelle est la différence de sens entre <span class=\"latin\">verba <span class=\"u-word\">eius</span></span> et <span class=\"latin\">verba <span class=\"u-word\">ipsius</span></span>&nbsp;?",
+                    answer: "eius = « ses paroles » (simple rappel) ; ipsius = « les paroles de lui-même / en personne » (insistance)",
+                    options: [
+                        "eius = « ses paroles » (simple rappel) ; ipsius = « les paroles de lui-même / en personne » (insistance)",
+                        "eius = « les mêmes paroles » ; ipsius = « ces paroles-là »",
+                        "eius = « ses paroles » au masculin ; ipsius = au féminin uniquement",
+                        "Les deux expressions sont de stricts synonymes sans nuance"
+                    ],
+                    explanation: "<strong>eius</strong> (gén. sg. d'<em>is</em>) assure un simple rappel ; <strong>ipsius</strong> (gén. sg. d'<em>ipse</em>) ajoute une forte insistance."
+                }
+            ],
+
+            /* Thèmes du cours (Français → Latin avec ordre des mots souple) */
+            themeItems: [
+                {
+                    uid: "th:general",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Le général lui-même encourage les soldats.</strong>&nbsp;» (aide&nbsp;: <em>imperator / dux, ipse, milites, confirmat / hortatur</em>)",
+                    expected: "Imperator ipse milites confirmat.",
+                    tokenSets: [
+                        [["imperator", "dux"], ["ipse"], ["milites"], ["confirmat", "hortatur"]]
+                    ],
+                    hint: "Sujet renforcé : <em>Imperator ipse</em> + C.O.D. <em>milites</em> + verbe <em>confirmat</em> (ou <em>hortatur</em>). L'ordre des mots latins est souple.",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Imperator ipse milites confirmat / hortatur.</span>"
+                },
+                {
+                    uid: "th:senateurs_la",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Ces sénateurs-là redoutaient le pouvoir du dictateur.</strong>&nbsp;» (aide&nbsp;: <em>ille, senatores, imperium, dictatoris, timebant</em>)",
+                    expected: "Illi senatores imperium dictatoris timebant.",
+                    tokenSets: [
+                        [["illi"], ["senatores"], ["imperium"], ["dictatoris"], ["timebant", "metuebant"]]
+                    ],
+                    hint: "« Ces ...-là » (démonstratif éloigné nom. masc. pl.) = <strong>Illi</strong> + <em>senatores imperium dictatoris timebant</em>.",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Illi senatores imperium dictatoris timebant.</span>"
+                },
+                {
+                    uid: "th:caesar_vicit",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>César lui-même a vaincu les ennemis.</strong>&nbsp;» (aide&nbsp;: <em>Caesar, ipse, hostes, vicit / superavit</em>)",
+                    expected: "Caesar ipse hostes vicit.",
+                    tokenSets: [
+                        [["caesar"], ["ipse"], ["hostes"], ["vicit", "superavit"]]
+                    ],
+                    hint: "<em>Caesar ipse</em> + C.O.D. <em>hostes</em> + parfait <em>vicit</em> (ou <em>superavit</em>).",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Caesar ipse hostes vicit / superavit.</span>"
+                },
+                {
+                    uid: "th:illos_senatores",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>J'ai vu ces sénateurs-là.</strong>&nbsp;» (aide&nbsp;: <em>ille, senatores, vidi</em>)",
+                    expected: "Illos senatores vidi.",
+                    tokenSets: [
+                        [["illos"], ["senatores"], ["vidi"]],
+                        [["ego"], ["illos"], ["senatores"], ["vidi"]]
+                    ],
+                    hint: "« Ces ...-là » à l'accusatif masculin pluriel = <strong>Illos</strong> + <em>senatores vidi</em>.",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Illos senatores vidi.</span>"
+                },
+                {
+                    uid: "th:legion_elle_meme",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>César loue la légion elle-même.</strong>&nbsp;» (aide&nbsp;: <em>Caesar, legio (f.), ipse, laudat</em>)",
+                    expected: "Caesar legionem ipsam laudat.",
+                    tokenSets: [
+                        [["caesar"], ["legionem"], ["ipsam"], ["laudat"]]
+                    ],
+                    hint: "<em>legio, legionis</em> est féminin → C.O.D. à l'accusatif féminin singulier : <strong>legionem ipsam</strong>.",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Caesar legionem ipsam laudat.</span>"
+                },
+                {
+                    uid: "th:memes_soldats",
+                    tag: "Thème du cours • Français → Latin",
+                    prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Les mêmes citoyens défendent la ville.</strong>&nbsp;» (aide&nbsp;: <em>idem, cives, urbem, defendunt</em>)",
+                    expected: "Iidem cives urbem defendunt.",
+                    tokenSets: [
+                        [["iidem", "eidem"], ["cives"], ["urbem"], ["defendunt"]]
+                    ],
+                    hint: "« Les mêmes » (nom. masc. pl. d'<em>idem</em>) = <strong>Iidem</strong> + <em>cives urbem defendunt</em>.",
+                    explanation: "Traduction officielle&nbsp;: <span class=\"latin\">Iidem cives urbem defendunt.</span>"
+                }
+            ],
+
+            /* Civilisation : Jules César, Guerre des Gaules, Guerre Civile & Ides de Mars */
+            civQuestions: [
+                {
+                    uid: "civ:triumvirat",
+                    question: "En <strong>-60</strong>, avec quels deux hommes Jules César forme-t-il l'alliance politique secrète du <strong>Premier Triumvirat</strong>&nbsp;?",
+                    options: [
+                        "Pompée le Grand et Crassus le riche",
+                        "Brutus et Cassius",
+                        "Octave Auguste et Marc Antoine",
+                        "Cicéron et Caton l'Ancien"
+                    ],
+                    answer: 0,
+                    explanation: "En <strong>-60</strong>, <strong>César, Pompée et Crassus</strong> concluent le <strong>Premier Triumvirat</strong> pour contrôler la vie politique romaine."
+                },
+                {
+                    uid: "civ:populares",
+                    question: "Issu de la noble <em>gens Iulia</em>, sur quel parti politique Jules César s'appuie-t-il pour gravir le <em>cursus honorum</em>&nbsp;?",
+                    options: [
+                        "Le parti des <em>populares</em>",
+                        "La faction des <em>optimates</em> sénatoriaux",
+                        "La ligue carthaginoise des <em>Poeni</em>",
+                        "L'assemblée des rois étrusques"
+                    ],
+                    answer: 0,
+                    explanation: "Malgré ses origines patriciennes (<em>gens Iulia</em>), César s'appuie sur le parti des <strong><em>populares</em></strong> pour son ascension politique."
+                },
+                {
+                    uid: "civ:guerre_gaules",
+                    question: "Quelles sont les dates de la <strong>Guerre des Gaules</strong> et le titre de l'œuvre dans laquelle César raconte ses campagnes&nbsp;?",
+                    options: [
+                        "De -58 à -51 (pacification -50) — <em>De Bello Gallico</em>",
+                        "De -218 à -202 — <em>De Amicitia</em>",
+                        "De -49 à -44 — <em>Ab Urbe Condita</em>",
+                        "De -60 à -52 — <em>Vie des douze Césars</em>"
+                    ],
+                    answer: 0,
+                    explanation: "Proconsul en Gaule dès <strong>-58</strong> (conquête jusqu'en <strong>-51</strong>, pacification en <strong>-50</strong>), César immortalise ses campagnes dans ses commentaires : <strong><em>De Bello Gallico</em></strong>."
+                },
+                {
+                    uid: "civ:alesia",
+                    question: "Quel chef gaulois arverne est vaincu par César lors du siège d'<strong>Alésia en -52</strong> grâce à une double ligne de fortifications&nbsp;?",
+                    options: [
+                        "Vercingétorix",
+                        "Hannibal Barca",
+                        "Spartacus",
+                        "Tarquin le Superbe"
+                    ],
+                    answer: 0,
+                    explanation: "À <strong>Alésia (-52)</strong>, César encercle <strong>Vercingétorix</strong> par une double fortification (<em>contravallation</em> et <em>circumvallation</em>)."
+                },
+                {
+                    uid: "civ:rubicon",
+                    question: "Quel acte déclenche la <strong>Guerre Civile en -49</strong> et quelle formule célèbre César prononce-t-il alors&nbsp;?",
+                    options: [
+                        "Le franchissement du Rubicon — « <em>Alea iacta est</em> » (Le sort en est jeté)",
+                        "La prise d'Alésia — « <em>Odi et amo</em> » (Je hais et j'aime)",
+                        "Le vote du Triumvirat — « <em>Alter ipse</em> » (Un autre soi-même)",
+                        "La bataille de Pharsale — « <em>Carthago delenda est</em> »"
+                    ],
+                    answer: 0,
+                    explanation: "En franchissant le <strong>Rubicon en -49</strong> avec ses légions, César défie le Sénat et déclare : <em>« <strong>Alea iacta est</strong> »</em> (« Le sort en est jeté »)."
+                },
+                {
+                    uid: "civ:pharsale",
+                    question: "Lors de quelle bataille de <strong>-48</strong> Jules César bat-il son ancien allié <strong>Pompée</strong> pendant la Guerre Civile&nbsp;?",
+                    options: [
+                        "La bataille de Pharsale (-48)",
+                        "La bataille de Zama (-202)",
+                        "La bataille de Cannes (-216)",
+                        "Le siège de Véies (-396)"
+                    ],
+                    answer: 0,
+                    explanation: "César défait Pompée à la bataille de <strong>Pharsale en -48</strong>, devenant le maître incontesté de Rome."
+                },
+                {
+                    uid: "civ:dictator",
+                    question: "Quel titre exceptionnel reçu début <strong>-44</strong> fait craindre aux sénateurs le retour déguisé de la monarchie&nbsp;?",
+                    options: [
+                        "Dictateur à vie (<em>dictator perpetuo</em>)",
+                        "Tribun de la plèbe annuel",
+                        "Proconsul de Sicile",
+                        "Grand Pontife des Gaules"
+                    ],
+                    answer: 0,
+                    explanation: "Nommé <strong>dictateur à vie (<em>dictator perpetuo</em>)</strong> début -44 (après avoir aussi réformé le calendrier julien), César apparaît comme un tyran aux yeux des sénateurs républicains."
+                },
+                {
+                    uid: "civ:ides",
+                    question: "Que se passe-t-il le <strong>15 mars -44</strong> (les <strong>Ides de Mars</strong>) et quelle en est la conséquence historique&nbsp;?",
+                    options: [
+                        "Brutus et Cassius assassinent César au Sénat, ce qui entraîne de nouvelles guerres civiles puis l'Empire sous Auguste",
+                        "César dissout le Sénat et restaure pacifiquement la République traditionnelle",
+                        "Pompée reprend Rome et exile César en Gaule",
+                        "Vercingétorix signe la paix avec le Sénat romain"
+                    ],
+                    answer: 0,
+                    explanation: "Aux <strong>Ides de Mars (-44)</strong>, <strong>Brutus</strong> et <strong>Cassius</strong> assassinent César (23 coups de dague). Loin de sauver la République, cet acte mène au Principat d'<strong>Octave Auguste (-27)</strong>."
+                }
+            ],
+
+            /* =================================================================
+               ATELIER VERSION : PHRASES SIMPLES & PATRIMONIALES (CORRIGÉES)
+               Chaque phrase possède :
+               - patterns : expressions à choix [a|b|c] compilées en RegExp
+               - samples : quelques traductions types pour la distance d'édition
+               - keyChecks : vérifications grammaticales ciblées pour le mode « Presque ! »
+               - tokens : décodage MOT PAR MOT avec code couleur par cas
+               ================================================================= */
+            simpleTemplates: [
+                {
+                    latin: "Caesar ipse adest.",
+                    fr: "César lui-même est présent.",
+                    patterns: [
+                        "cesar [lui meme|en personne] est [present|la]",
+                        "cesar est [present|la] [lui meme|en personne]"
+                    ],
+                    samples: ["cesar lui meme est present", "cesar en personne est present", "cesar est present lui meme"],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "Pense à traduire le pronom de renforcement <em>ipse</em> (« lui-même » ou « en personne »)." },
+                        { re: /\b(present|la)\b/, msg: "<em>adest</em> signifie « est présent / est là »." }
+                    ],
+                    tokens: [
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même / en personne)", type: "nom" },
+                        { display: "adest", role: "Présent 3e sg. (est présent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ipse", sens: "lui-même, en personne" }, { mot: "adest", sens: "est présent" }]
+                },
+                {
+                    latin: "Senatores ipsam urbem servare cupiunt.",
+                    fr: "Les sénateurs veulent sauver la ville elle-même.",
+                    patterns: [
+                        "les senateurs [veulent|desirent|souhaitent] [sauver|preserver|proteger] la ville [elle meme|en personne]"
+                    ],
+                    samples: ["les senateurs veulent sauver la ville elle meme", "les senateurs desirent sauver la ville elle meme"],
+                    keyChecks: [
+                        { re: /\b(elle meme|en personne)\b/, msg: "N'oublie pas de traduire <em>ipsam</em> (« elle-même »)." },
+                        { re: /\b(sauver|preserver|proteger)\b/, msg: "<em>servare</em> signifie « sauver / préserver »." }
+                    ],
+                    tokens: [
+                        { display: "Senatores", role: "Nom. m. pl. (Sujet)", type: "nom" },
+                        { display: "ipsam", role: "Acc. f. sg. (elle-même)", type: "acc" },
+                        { display: "urbem", role: "Acc. f. sg. (COD : la ville)", type: "acc" },
+                        { display: "servare", role: "Infinitif présent (sauver)", type: "verbe" },
+                        { display: "cupiunt", role: "Présent 3e pl. (veulent / désirent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ipsam", sens: "elle-même" }, { mot: "servare", sens: "sauver" }, { mot: "cupiunt", sens: "veulent / désirent" }]
+                },
+                {
+                    latin: "Rex ipse veniet.",
+                    fr: "Le roi lui-même viendra.",
+                    patterns: [
+                        "le roi [lui meme|en personne] [viendra|arrivera]",
+                        "le roi [viendra|arrivera] [lui meme|en personne]"
+                    ],
+                    samples: ["le roi lui meme viendra", "le roi en personne viendra", "le roi viendra lui meme"],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "N'oublie pas de rendre <em>ipse</em> (« lui-même / en personne »)." },
+                        { re: /\b(viendra|arrivera)\b/, msg: "Attention au temps : <em>veniet</em> est au <strong>futur</strong> (« viendra »)." }
+                    ],
+                    tokens: [
+                        { display: "Rex", role: "Nom. m. sg. (Sujet : le roi)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même / en personne)", type: "nom" },
+                        { display: "veniet", role: "Futur 3e sg. (viendra)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ipse", sens: "lui-même / en personne" }, { mot: "veniet", sens: "viendra (futur)" }]
+                },
+                {
+                    latin: "Eosdem milites vidi.",
+                    fr: "J'ai vu les mêmes soldats.",
+                    patterns: [
+                        "[j ai vu|je vis] les memes soldats"
+                    ],
+                    samples: ["j ai vu les memes soldats", "je vis les memes soldats"],
+                    keyChecks: [
+                        { re: /\bmemes\b/, msg: "Attention : <em>eosdem</em> vient d'<em>idem</em> (« les <strong>mêmes</strong> »), et non d'<em>ipse</em>." }
+                    ],
+                    tokens: [
+                        { display: "Eosdem", role: "Acc. m. pl. d'idem (les mêmes)", type: "acc" },
+                        { display: "milites", role: "Acc. m. pl. (COD : soldats)", type: "acc" },
+                        { display: "vidi", role: "Parfait 1re sg. (j'ai vu / je vis)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "eosdem", sens: "les mêmes (acc. m. pl.)" }, { mot: "vidi", sens: "j'ai vu" }]
+                },
+                {
+                    latin: "Ille senator legem defendit.",
+                    fr: "Ce sénateur-là défend la loi.",
+                    patterns: [
+                        "[ce senateur la|cet illustre senateur|ce celebre senateur|ce fameux senateur] [defend|defendit|a defendu] la loi"
+                    ],
+                    samples: ["ce senateur la defend la loi", "ce senateur la a defendu la loi", "cet illustre senateur defend la loi"],
+                    keyChecks: [
+                        { re: /\b(senateur la|illustre|celebre|fameux)\b/, msg: "Marque bien le démonstratif d'éloignement/notoriété <em>ille</em> (« ce sénateur<strong>-là</strong> » ou « cet illustre sénateur »)." }
+                    ],
+                    tokens: [
+                        { display: "Ille", role: "Nom. m. sg. dém. éloigné (ce...-là)", type: "nom" },
+                        { display: "senator", role: "Nom. m. sg. (Sujet : sénateur)", type: "nom" },
+                        { display: "legem", role: "Acc. f. sg. (COD : la loi)", type: "acc" },
+                        { display: "defendit", role: "Présent ou Parfait 3e sg. (défend / défendit)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ille", sens: "ce...-là, celui-là" }, { mot: "legem", sens: "la loi" }, { mot: "defendit", sens: "défend / défendit" }]
+                },
+                {
+                    latin: "Caesar ipse ad flumen Rubiconem venit.",
+                    fr: "César lui-même vint au fleuve Rubicon.",
+                    patterns: [
+                        "cesar [lui meme|en personne] [vint|est venu|vient|arriva|est arrive|arrive] [au fleuve|au fleuve du|au|jusqu au|jusqu au fleuve|vers le fleuve|vers le] rubicon",
+                        "cesar [vint|est venu|vient|arriva|est arrive|arrive] [lui meme|en personne] [au fleuve|au fleuve du|au|jusqu au|vers le fleuve] rubicon"
+                    ],
+                    samples: ["cesar lui meme vint au fleuve rubicon", "cesar lui meme est venu au fleuve rubicon", "cesar lui meme vient au fleuve rubicon"],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "N'oublie pas de traduire <em>ipse</em> (« lui-même / en personne »)." },
+                        { re: /\brubicon\b/, msg: "Vérifie le nom du fleuve (le <em>Rubicon</em>)." }
+                    ],
+                    tokens: [
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même)", type: "nom" },
+                        { display: "ad flumen", role: "Prép. + acc. n. sg. (au fleuve)", type: "acc" },
+                        { display: "Rubiconem", role: "Acc. m. sg. (apposition : Rubicon)", type: "acc" },
+                        { display: "venit", role: "Parfait (vēnit : vint) ou Présent (věnit : vient)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ipse", sens: "lui-même / en personne" }, { mot: "flumen", sens: "le fleuve" }, { mot: "venit", sens: "vint / est venu (ou vient)" }]
+                },
+                {
+                    latin: "Eosdem milites in proelio vidimus.",
+                    fr: "Nous avons vu les mêmes soldats dans la bataille.",
+                    patterns: [
+                        "[nous avons vu|nous vimes] les memes soldats [dans la bataille|dans le combat|au combat|pendant la bataille|pendant le combat|lors de la bataille|lors du combat]",
+                        "[dans la bataille|dans le combat|au combat] [nous avons vu|nous vimes] les memes soldats"
+                    ],
+                    samples: ["nous avons vu les memes soldats dans la bataille", "nous avons vu les memes soldats dans le combat"],
+                    keyChecks: [
+                        { re: /\bmemes\b/, msg: "Pense à traduire <em>eosdem</em> (« les <strong>mêmes</strong> »)." },
+                        { re: /\b(bataille|combat)\b/, msg: "<em>in proelio</em> signifie « dans le combat / dans la bataille »." }
+                    ],
+                    tokens: [
+                        { display: "Eosdem", role: "Acc. m. pl. d'idem (les mêmes)", type: "acc" },
+                        { display: "milites", role: "Acc. m. pl. (COD : soldats)", type: "acc" },
+                        { display: "in proelio", role: "Prép. + abl. n. sg. (dans la bataille)", type: "abl" },
+                        { display: "vidimus", role: "Parfait 1re pl. (nous avons vu)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "eosdem", sens: "les mêmes" }, { mot: "in proelio", sens: "dans la bataille / le combat" }, { mot: "vidimus", sens: "nous avons vu" }]
+                },
+                {
+                    latin: "Senatores quos Caesar timebat eum interfecerunt.",
+                    fr: "Les sénateurs que César craignait l'ont tué.",
+                    patterns: [
+                        "les senateurs que cesar [craignait|redoutait] [l ont tue|le tuerent|l ont assassine|l assassinerent]"
+                    ],
+                    samples: ["les senateurs que cesar craignait l ont tue", "les senateurs que cesar redoutait le tuerent"],
+                    keyChecks: [
+                        { re: /\bque\b/, msg: "<em>quos</em> est un pronom relatif C.O.D. (« <strong>que</strong> »)." },
+                        { re: /\b(l ont|le tuerent|l assassinerent)\b/, msg: "N'oublie pas l'anaphorique <em>eum</em> (« <strong>l'</strong> / <strong>le</strong> »)." }
+                    ],
+                    tokens: [
+                        { display: "Senatores", role: "Nom. m. pl. (Sujet principal)", type: "nom" },
+                        { display: "quos", role: "Relatif acc. m. pl. (COD : que)", type: "acc" },
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet de la relative)", type: "nom" },
+                        { display: "timebat", role: "Imparfait 3e sg. (craignait)", type: "verbe" },
+                        { display: "eum", role: "Anaphorique acc. m. sg. (le / l')", type: "acc" },
+                        { display: "interfecerunt", role: "Parfait 3e pl. (ont tué / tuèrent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "quos", sens: "que (relatif)" }, { mot: "eum", sens: "le (anaphorique)" }, { mot: "interfecerunt", sens: "ont tué / tuèrent" }]
+                },
+                {
+                    latin: "Hic miles fortis est, ille timidus est.",
+                    fr: "Ce soldat-ci est brave, celui-là est craintif.",
+                    patterns: [
+                        "ce soldat ci est [brave|courageux|fort|vaillant] [ce soldat la|celui la] est [craintif|peureux|timide|lache]"
+                    ],
+                    samples: ["ce soldat ci est brave celui la est craintif", "ce soldat ci est courageux ce soldat la est craintif"],
+                    keyChecks: [
+                        { re: /\bci\b/, msg: "Marque la proximité de <em>hic</em> (« ce soldat<strong>-ci</strong> »)." },
+                        { re: /\bla\b/, msg: "Marque l'éloignement d'<em>ille</em> (« celui<strong>-là</strong> / ce soldat<strong>-là</strong> »)." }
+                    ],
+                    tokens: [
+                        { display: "Hic", role: "Nom. m. sg. dém. proche (ce...-ci)", type: "nom" },
+                        { display: "miles", role: "Nom. m. sg. (Sujet : soldat)", type: "nom" },
+                        { display: "fortis", role: "Nom. m. sg. (Attribut : brave)", type: "nom" },
+                        { display: "est", role: "Présent 3e sg. (est)", type: "verbe" },
+                        { display: "ille", role: "Nom. m. sg. dém. éloigné (celui-là)", type: "nom" },
+                        { display: "timidus", role: "Nom. m. sg. (Attribut : craintif)", type: "nom" },
+                        { display: "est", role: "Présent 3e sg. (est)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "hic", sens: "ce...-ci, celui-ci" }, { mot: "ille", sens: "ce...-là, celui-là" }, { mot: "timidus", sens: "craintif / peureux" }]
+                },
+                {
+                    latin: "Romani eundem ducem sequuntur.",
+                    fr: "Les Romains suivent le même chef.",
+                    patterns: [
+                        "les romains suivent le meme [chef|general|commandant]"
+                    ],
+                    samples: ["les romains suivent le meme chef", "les romains suivent le meme general"],
+                    keyChecks: [
+                        { re: /\bmeme\b/, msg: "<em>eundem</em> (acc. m. sg. d'<em>idem</em>) signifie « le <strong>même</strong> »." }
+                    ],
+                    tokens: [
+                        { display: "Romani", role: "Nom. m. pl. (Sujet : les Romains)", type: "nom" },
+                        { display: "eundem", role: "Acc. m. sg. d'idem (le même)", type: "acc" },
+                        { display: "ducem", role: "Acc. m. sg. (COD : chef)", type: "acc" },
+                        { display: "sequuntur", role: "Déponent présent 3e pl. (suivent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "eundem", sens: "le même (acc. m. sg.)" }, { mot: "sequuntur", sens: "suivent" }]
+                },
+                {
+                    latin: "Femina ipsa loquitur.",
+                    fr: "La femme parle elle-même.",
+                    patterns: [
+                        "la femme [elle meme|en personne] parle",
+                        "la femme parle [elle meme|en personne]"
+                    ],
+                    samples: ["la femme parle elle meme", "la femme elle meme parle", "la femme parle en personne"],
+                    keyChecks: [
+                        { re: /\b(elle meme|en personne)\b/, msg: "N'oublie pas de traduire <em>ipsa</em> (« elle-même / en personne »)." }
+                    ],
+                    tokens: [
+                        { display: "Femina", role: "Nom. f. sg. (Sujet : la femme)", type: "nom" },
+                        { display: "ipsa", role: "Nom. f. sg. (elle-même / en personne)", type: "nom" },
+                        { display: "loquitur", role: "Déponent présent 3e sg. (parle)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ipsa", sens: "elle-même / en personne" }, { mot: "loquitur", sens: "parle" }]
+                }
+            ],
+
+            /* Versions patrimoniales complètes (César De Bello Gallico & Suétone — corrigées !) */
+            fixedSentences: [
+                {
+                    latin: "Caesar ipse in Galliam contendit quod novum bellum timebat.",
+                    fr: "César lui-même se rendit en hâte en Gaule parce qu'il craignait une nouvelle guerre.",
+                    patterns: [
+                        "cesar [lui meme|en personne] [se rendit en hate|se rendit|se dirigea|se hata|s est rendu en hate|s est rendu|alla|marcha] [en gaule|vers la gaule] [parce qu il|car il|du fait qu il|puisqu il] [craignait|redoutait] une nouvelle guerre"
+                    ],
+                    samples: [
+                        "cesar lui meme se rendit en hate en gaule parce qu il craignait une nouvelle guerre",
+                        "cesar lui meme se rendit en gaule parce qu il redoutait une nouvelle guerre"
+                    ],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "Pense à traduire <em>ipse</em> (« lui-même / en personne »)." },
+                        { re: /\b(parce|car|du fait|puisqu)\b/, msg: "<em>quod</em> introduit ici la cause (« parce que / du fait que »)." }
+                    ],
+                    tokens: [
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même)", type: "nom" },
+                        { display: "in Galliam", role: "Prép. + acc. f. sg. (en Gaule)", type: "acc" },
+                        { display: "contendit", role: "Parfait 3e sg. (se rendit en hâte)", type: "verbe" },
+                        { display: "quod", role: "Conjonction causale (parce que)", type: "inv" },
+                        { display: "novum bellum", role: "Acc. n. sg. (COD : une nouvelle guerre)", type: "acc" },
+                        { display: "timebat", role: "Imparfait 3e sg. (craignait)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "contendit", sens: "se rendit en hâte / se dirigea" }, { mot: "quod", sens: "parce que / du fait que" }]
+                },
+                {
+                    latin: "Galli, quorum dux Vercingetorix erat, cunctos cives ad arma vocabant.",
+                    fr: "Les Gaulois, dont le chef était Vercingétorix, appelaient tous les citoyens aux armes.",
+                    patterns: [
+                        "les gaulois dont [le chef etait vercingetorix|vercingetorix etait le chef] appelaient [tous les citoyens|tous les citoyens ensemble] aux armes"
+                    ],
+                    samples: [
+                        "les gaulois dont le chef etait vercingetorix appelaient tous les citoyens aux armes",
+                        "les gaulois dont vercingetorix etait le chef appelaient tous les citoyens aux armes"
+                    ],
+                    keyChecks: [
+                        { re: /\bdont\b/, msg: "<em>quorum</em> (génitif pluriel du relatif <em>qui</em>) se traduit par « <strong>dont</strong> »." },
+                        { re: /\btous\b/, msg: "<em>cunctos</em> signifie « tous (ensemble) »." }
+                    ],
+                    tokens: [
+                        { display: "Galli", role: "Nom. m. pl. (Sujet principal)", type: "nom" },
+                        { display: "quorum", role: "Relatif gén. m. pl. (dont)", type: "gen" },
+                        { display: "dux", role: "Nom. m. sg. (Sujet/Attr. : le chef)", type: "nom" },
+                        { display: "Vercingetorix", role: "Nom. m. sg. (Vercingétorix)", type: "nom" },
+                        { display: "erat", role: "Imparfait 3e sg. (était)", type: "verbe" },
+                        { display: "cunctos cives", role: "Acc. m. pl. (COD : tous les citoyens)", type: "acc" },
+                        { display: "ad arma", role: "Prép. + acc. n. pl. (aux armes)", type: "acc" },
+                        { display: "vocabant", role: "Imparfait 3e pl. (appelaient)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "quorum", sens: "dont (gén. pl. relatif)" }, { mot: "cunctos", sens: "tous (ensemble)" }, { mot: "vocabant", sens: "appelaient" }]
+                },
+                {
+                    latin: "Ipse imperator in prima acie pugnavit et milites suos confirmavit.",
+                    fr: "Le général en personne combattit au premier rang et encouragea ses soldats.",
+                    patterns: [
+                        "[le general|le general en chef|le commandant] [en personne|lui meme] [combattit|a combattu] [au premier rang|dans la premiere ligne|en premiere ligne] et [encouragea|a encourage|rassura|a rassure|exhorta] ses soldats"
+                    ],
+                    samples: [
+                        "le general en personne combattit au premier rang et encouragea ses soldats",
+                        "le general lui meme a combattu dans la premiere ligne et a encourage ses soldats"
+                    ],
+                    keyChecks: [
+                        { re: /\b(en personne|lui meme)\b/, msg: "Pense à traduire <em>Ipse</em> (« en personne / lui-même »)." },
+                        { re: /\b(premier rang|premiere ligne)\b/, msg: "<em>in prima acie</em> signifie « au premier rang / dans la première ligne »." }
+                    ],
+                    tokens: [
+                        { display: "Ipse", role: "Nom. m. sg. (en personne / lui-même)", type: "nom" },
+                        { display: "imperator", role: "Nom. m. sg. (Sujet : le général)", type: "nom" },
+                        { display: "in prima acie", role: "Prép. + abl. f. sg. (au premier rang)", type: "abl" },
+                        { display: "pugnavit", role: "Parfait 3e sg. (combattit)", type: "verbe" },
+                        { display: "et", role: "Conjonction de coordination (et)", type: "inv" },
+                        { display: "milites suos", role: "Acc. m. pl. (COD : ses soldats)", type: "acc" },
+                        { display: "confirmavit", role: "Parfait 3e sg. (encouragea)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "in prima acie", sens: "au premier rang / dans la première ligne" }, { mot: "confirmavit", sens: "encouragea" }]
+                },
+                {
+                    latin: "Postquam hostes superati sunt, Vercingetorix ipse arma ad pedes Caesaris proiecit.",
+                    fr: "Après que les ennemis eurent été vaincus, Vercingétorix lui-même jeta ses armes aux pieds de César.",
+                    patterns: [
+                        "apres que les ennemis [eurent ete vaincus|ont ete vaincus|furent vaincus|eurent ete battus|furent battus|ont ete battus] vercingetorix [lui meme|en personne] [jeta|a jete|deposa|a depose] [ses|les] armes [aux pieds|devant les pieds] de cesar"
+                    ],
+                    samples: [
+                        "apres que les ennemis eurent ete vaincus vercingetorix lui meme jeta ses armes aux pieds de cesar",
+                        "apres que les ennemis furent vaincus vercingetorix en personne jeta ses armes aux pieds de cesar"
+                    ],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "N'oublie pas de traduire <em>ipse</em> (« lui-même / en personne »)." },
+                        { re: /\b(vaincus|battus)\b/, msg: "<em>superati sunt</em> est un parfait passif (« eurent été / furent vaincus »)." }
+                    ],
+                    tokens: [
+                        { display: "Postquam", role: "Conjonction temporelle (après que)", type: "inv" },
+                        { display: "hostes", role: "Nom. m. pl. (Sujet : les ennemis)", type: "nom" },
+                        { display: "superati sunt", role: "Parfait passif 3e pl. (furent vaincus)", type: "verbe" },
+                        { display: "Vercingetorix", role: "Nom. m. sg. (Sujet principal)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même)", type: "nom" },
+                        { display: "arma", role: "Acc. n. pl. (COD : ses armes)", type: "acc" },
+                        { display: "ad pedes", role: "Prép. + acc. m. pl. (aux pieds)", type: "acc" },
+                        { display: "Caesaris", role: "Gén. m. sg. (CDN : de César)", type: "gen" },
+                        { display: "proiecit", role: "Parfait 3e sg. (jeta)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "superati sunt", sens: "eurent été / furent vaincus" }, { mot: "arma proiecit", sens: "jeta ses armes" }]
+                },
+                {
+                    latin: "Ita Caesar totam Galliam imperio Romano subiecit.",
+                    fr: "Ainsi César soumit toute la Gaule au pouvoir romain.",
+                    patterns: [
+                        "ainsi cesar [soumit|a soumis] toute la gaule [au pouvoir|au pouvoir supreme|au commandement|a l empire|a la domination] [romain|romaine]"
+                    ],
+                    samples: [
+                        "ainsi cesar soumit toute la gaule au pouvoir romain",
+                        "ainsi cesar a soumis toute la gaule a l empire romain"
+                    ],
+                    keyChecks: [
+                        { re: /\b(pouvoir|commandement|empire|domination)\b/, msg: "<em>imperio Romano</em> (datif) signifie « au pouvoir romain / à l'empire romain »." },
+                        { re: /\b(soumit|soumis)\b/, msg: "<em>subiecit</em> signifie « soumit / a soumis »." }
+                    ],
+                    tokens: [
+                        { display: "Ita", role: "Adverbe (Ainsi)", type: "inv" },
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "totam Galliam", role: "Acc. f. sg. (COD : toute la Gaule)", type: "acc" },
+                        { display: "imperio Romano", role: "Dat. n. sg. (COI : au pouvoir romain)", type: "dat" },
+                        { display: "subiecit", role: "Parfait 3e sg. (soumit)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "imperium", sens: "le pouvoir suprême, le commandement" }, { mot: "subiecit", sens: "soumit" }]
+                },
+                {
+                    latin: "Cum Caesar ad flumen Rubiconem pervenisset, paululum constitit.",
+                    fr: "Lorsque César fut arrivé au fleuve Rubicon, il s'arrêta un court instant.",
+                    patterns: [
+                        "[lorsque|quand|comme] cesar [fut arrive|etait arrive|est arrive|arriva|parvint] [au fleuve|au fleuve du|au|jusqu au|jusqu au fleuve] rubicon il [s arreta|s est arrete] [un court instant|un instant|un peu|un moment|un court moment|brievement]"
+                    ],
+                    samples: [
+                        "lorsque cesar fut arrive au fleuve rubicon il s arreta un court instant",
+                        "quand cesar arriva au fleuve rubicon il s arreta un peu"
+                    ],
+                    keyChecks: [
+                        { re: /\b(lorsque|quand|comme)\b/, msg: "<em>Cum</em> + subjonctif exprime ici le temps (« lorsque / quand »)." },
+                        { re: /\b(arreta|arrete)\b/, msg: "<em>constitit</em> signifie « s'arrêta »." }
+                    ],
+                    tokens: [
+                        { display: "Cum", role: "Conjonction temporelle (lorsque / quand)", type: "inv" },
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "ad flumen", role: "Prép. + acc. n. sg. (au fleuve)", type: "acc" },
+                        { display: "Rubiconem", role: "Acc. m. sg. (apposition : Rubicon)", type: "acc" },
+                        { display: "pervenisset", role: "Subj. PQP 3e sg. (fut arrivé)", type: "verbe" },
+                        { display: "paululum", role: "Adverbe (un court instant / un peu)", type: "inv" },
+                        { display: "constitit", role: "Parfait 3e sg. (s'arrêta)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "paululum constitit", sens: "s'arrêta un court instant" }, { mot: "pervenisset", sens: "fut arrivé" }]
+                },
+                {
+                    latin: "Inimici Caesaris Romae imperium eius evertere cupiebant.",
+                    fr: "Les ennemis de César à Rome désiraient renverser son pouvoir.",
+                    patterns: [
+                        "les ennemis de cesar a rome [desiraient|voulaient|souhaitaient] [renverser|detruire|abattre] son [pouvoir|pouvoir supreme|commandement]",
+                        "a rome les ennemis de cesar [desiraient|voulaient|souhaitaient] [renverser|detruire|abattre] son [pouvoir|pouvoir supreme|commandement]"
+                    ],
+                    samples: [
+                        "les ennemis de cesar a rome desiraient renverser son pouvoir",
+                        "les ennemis de cesar a rome voulaient detruire son pouvoir"
+                    ],
+                    keyChecks: [
+                        { re: /\ba rome\b/, msg: "<em>Romae</em> est au locatif (« à Rome »)." },
+                        { re: /\bson\b/, msg: "<em>eius</em> (gén. sg. d'<em>is</em>) se traduit ici par « <strong>son</strong> »." }
+                    ],
+                    tokens: [
+                        { display: "Inimici", role: "Nom. m. pl. (Sujet : les ennemis)", type: "nom" },
+                        { display: "Caesaris", role: "Gén. m. sg. (CDN : de César)", type: "gen" },
+                        { display: "Romae", role: "Locatif (CC lieu : à Rome)", type: "abl" },
+                        { display: "imperium", role: "Acc. n. sg. (COD : pouvoir)", type: "acc" },
+                        { display: "eius", role: "Anaphorique gén. m. sg. (son / de lui)", type: "gen" },
+                        { display: "evertere", role: "Infinitif présent (renverser / détruire)", type: "verbe" },
+                        { display: "cupiebant", role: "Imparfait 3e pl. (désiraient / voulaient)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "eius", sens: "de lui / son (gén. de is)" }, { mot: "evertere", sens: "renverser / détruire" }, { mot: "cupiebant", sens: "désiraient / voulaient" }]
+                },
+                {
+                    latin: "Postquam copiae flumen transierunt, Caesar ipse Romam contendit.",
+                    fr: "Après que les troupes eurent franchi le fleuve, César lui-même se rendit en hâte à Rome.",
+                    patterns: [
+                        "apres que les [troupes|armees] [eurent franchi|ont franchi|franchirent|eurent traverse|ont traverse|traverserent] le fleuve cesar [lui meme|en personne] [se rendit en hate a|se rendit a|s est rendu en hate a|s est rendu a|marcha sur|se dirigea vers|alla a] rome"
+                    ],
+                    samples: [
+                        "apres que les troupes eurent franchi le fleuve cesar lui meme se rendit en hate a rome",
+                        "apres que les troupes franchirent le fleuve cesar en personne se rendit a rome"
+                    ],
+                    keyChecks: [
+                        { re: /\b(lui meme|en personne)\b/, msg: "Pense à traduire <em>ipse</em> (« lui-même / en personne »)." },
+                        { re: /\b(troupes|armees)\b/, msg: "Au pluriel, <em>copiae</em> signifie « les <strong>troupes</strong> »." }
+                    ],
+                    tokens: [
+                        { display: "Postquam", role: "Conjonction temporelle (après que)", type: "inv" },
+                        { display: "copiae", role: "Nom. f. pl. (Sujet : les troupes)", type: "nom" },
+                        { display: "flumen", role: "Acc. n. sg. (COD : le fleuve)", type: "acc" },
+                        { display: "transierunt", role: "Parfait 3e pl. (eurent franchi)", type: "verbe" },
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet principal)", type: "nom" },
+                        { display: "ipse", role: "Nom. m. sg. (lui-même)", type: "nom" },
+                        { display: "Romam", role: "Acc. de lieu (à / vers Rome)", type: "acc" },
+                        { display: "contendit", role: "Parfait 3e sg. (se rendit en hâte)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "copiae", sens: "les troupes (pl.)" }, { mot: "transierunt", sens: "eurent franchi / traversèrent" }, { mot: "Romam contendit", sens: "se rendit en hâte à Rome" }]
+                },
+                {
+                    latin: "Pompeius et senatores, qui adventum eius timebant, ex urbe fugerunt.",
+                    fr: "Pompée et les sénateurs, qui craignaient son arrivée, s'enfuirent de la ville.",
+                    patterns: [
+                        "pompee et les senateurs qui [craignaient|redoutaient] son arrivee [s enfuirent de la ville|se sont enfuis de la ville|fuirent de la ville|fuirent la ville|ont fui la ville]"
+                    ],
+                    samples: [
+                        "pompee et les senateurs qui craignaient son arrivee s enfuirent de la ville",
+                        "pompee et les senateurs qui redoutaient son arrivee fuirent la ville"
+                    ],
+                    keyChecks: [
+                        { re: /\bqui\b/, msg: "<em>qui</em> introduit la proposition relative (« qui craignaient... »)." },
+                        { re: /\bson arrivee\b/, msg: "<em>adventum eius</em> signifie « son arrivée »." }
+                    ],
+                    tokens: [
+                        { display: "Pompeius", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "et", role: "Conjonction (et)", type: "inv" },
+                        { display: "senatores", role: "Nom. m. pl. (Sujet)", type: "nom" },
+                        { display: "qui", role: "Relatif nom. m. pl. (qui)", type: "nom" },
+                        { display: "adventum", role: "Acc. m. sg. (COD : l'arrivée)", type: "acc" },
+                        { display: "eius", role: "Anaphorique gén. m. sg. (son / de lui)", type: "gen" },
+                        { display: "timebant", role: "Imparfait 3e pl. (craignaient)", type: "verbe" },
+                        { display: "ex urbe", role: "Prép. + abl. f. sg. (de la ville)", type: "abl" },
+                        { display: "fugerunt", role: "Parfait 3e pl. (s'enfuirent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "adventum eius", sens: "son arrivée" }, { mot: "ex urbe fugerunt", sens: "s'enfuirent de la ville" }]
+                },
+                {
+                    latin: "Ita Caesar sine pugna Romae dominus factus est, quod civibus gratus erat.",
+                    fr: "Ainsi César devint maître de Rome sans combat, parce qu'il était cher aux citoyens.",
+                    patterns: [
+                        "ainsi cesar [devint|est devenu] [le maitre|maitre] [de|a] rome sans [combat|bataille] [parce qu il|car il|du fait qu il|puisqu il] [etait agreable|etait cher|etait aime|plaisait] aux citoyens",
+                        "ainsi cesar sans [combat|bataille] [devint|est devenu] [le maitre|maitre] [de|a] rome [parce qu il|car il|du fait qu il|puisqu il] [etait agreable|etait cher|etait aime|plaisait] aux citoyens"
+                    ],
+                    samples: [
+                        "ainsi cesar devint maitre de rome sans combat parce qu il etait cher aux citoyens",
+                        "ainsi cesar devint le maitre a rome sans combat parce qu il etait agreable aux citoyens"
+                    ],
+                    keyChecks: [
+                        { re: /\b(maitre)\b/, msg: "<em>dominus factus est</em> signifie « devint maître »." },
+                        { re: /\b(parce|car|du fait|puisqu)\b/, msg: "<em>quod</em> exprime ici la cause (« parce que / du fait que »)." }
+                    ],
+                    tokens: [
+                        { display: "Ita", role: "Adverbe (Ainsi)", type: "inv" },
+                        { display: "Caesar", role: "Nom. m. sg. (Sujet)", type: "nom" },
+                        { display: "sine pugna", role: "Prép. + abl. f. sg. (sans combat)", type: "abl" },
+                        { display: "Romae", role: "Gén. / Locatif (de Rome / à Rome)", type: "gen" },
+                        { display: "dominus", role: "Nom. m. sg. (Attribut : maître)", type: "nom" },
+                        { display: "factus est", role: "Parfait passif 3e sg. (devint)", type: "verbe" },
+                        { display: "quod", role: "Conjonction causale (parce que)", type: "inv" },
+                        { display: "civibus", role: "Dat. m. pl. (aux citoyens)", type: "dat" },
+                        { display: "gratus", role: "Nom. m. sg. (Attribut : cher / agréable)", type: "nom" },
+                        { display: "erat", role: "Imparfait 3e sg. (était)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "dominus factus est", sens: "devint maître" }, { mot: "quod", sens: "parce que / du fait que" }, { mot: "gratus (+ dat.)", sens: "agréable / cher à" }]
+                }
+            ]
+        };
+
+        /* =====================================================================
+           2. UTILITAIRES TEXTUELS, NORMALISATION & CORRECTEUR SOUPLE
+           ===================================================================== */
+        function cap(str) {
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+        }
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        /* Normalisation française souple (apostrophes -> espaces, ligatures, accents, ponctuation) */
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/œ/g, "oe")
+                .replace(/æ/g, "ae")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’'`]/g, " ")
+                .replace(/[.,!?;:«»"()–—-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/j/g, "i")
+                .replace(/[,;!?.«»":()–—-]/g, " ")
+                .replace(/[āēīōūăĕĭŏŭ]/g, m => ({ā:"a",ē:"e",ī:"i",ō:"o",ū:"u",ă:"a",ĕ:"e",ĭ:"i",ŏ:"o",ŭ:"u"}[m]))
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        /* Compilation d'un gabarit "[a|b] mot [c|d]" en RegExp tolérante */
+        function compilePatternToRegex(pattern) {
+            const normPat = pattern.replace(/\[([^\]]+)\]/g, (_, group) => {
+                const alts = group.split("|").map(opt => normalizeFr(opt).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+                return `(?:${alts.join("|")})`;
+            });
+            // Normalise les parties hors groupes déjà remplacés
+            const cleaned = normPat
+                .replace(/[,;!?.«»"–—-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            return new RegExp(`^${cleaned}$`);
+        }
+
+        /* Distance de Levenshtein (pour tolérer les petites coquilles françaises) */
+        function levenshtein(a, b) {
+            if (a === b) return 0;
+            if (!a.length) return b.length;
+            if (!b.length) return a.length;
+            const prev = new Array(b.length + 1);
+            const curr = new Array(b.length + 1);
+            for (let j = 0; j <= b.length; j++) prev[j] = j;
+            for (let i = 1; i <= a.length; i++) {
+                curr[0] = i;
+                for (let j = 1; j <= b.length; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+                }
+                for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+            }
+            return prev[b.length];
+        }
+
+        /* Similarité lexicale (mots significatifs communs) */
+        const FR_STOPWORDS = new Set(["le", "la", "les", "un", "une", "des", "du", "de", "d", "l", "a", "au", "aux", "en", "et", "est", "sont", "que", "qu", "il", "ils", "elle", "elles", "se", "s", "ce", "cet", "cette", "ces"]);
+        function wordOverlapScore(a, b) {
+            const wa = a.split(" ").filter(w => w.length > 1 && !FR_STOPWORDS.has(w));
+            const wb = b.split(" ").filter(w => w.length > 1 && !FR_STOPWORDS.has(w));
+            if (!wb.length) return 0;
+            let matched = 0;
+            for (const w of wb) {
+                if (wa.some(x => x === w || (w.length >= 4 && levenshtein(x, w) <= 1))) matched++;
+            }
+            return matched / wb.length;
+        }
+
+        /* Sac mélangé sans répétition jusqu'à épuisement complet du pool */
+        class ShuffleBag {
+            constructor(items) {
+                this.source = items.slice();
+                this.bag = [];
+                this.lastKey = null;
+            }
+            next(keyFn = x => x) {
+                if (this.bag.length === 0) {
+                    this.bag = shuffle(this.source);
+                    if (this.bag.length > 1 && this.lastKey !== null && keyFn(this.bag[this.bag.length - 1]) === this.lastKey) {
+                        [this.bag[0], this.bag[this.bag.length - 1]] = [this.bag[this.bag.length - 1], this.bag[0]];
+                    }
+                }
+                const picked = this.bag.pop();
+                this.lastKey = keyFn(picked);
+                return picked;
+            }
+        }
+
+        /* =====================================================================
+           3. MOTEUR COMBINATOIRE & ÉVALUATEURS (LATIN 4e — JALON 10)
+           ===================================================================== */
+        class ProceduralEngine4eJ10 {
+            constructor(data) {
+                this.data = data;
+                this.recentIpse = [];
+                this.recentSub = [];
+
+                // Pré-calcul de TOUTES les combinaisons valides (cadre × nom) pour le générateur combinatoire
+                this.ipsePool = this.buildCombinatorialPool();
+
+                // Sacs mélangés indépendants pour chaque banque finie (zéro répétition prématurée)
+                this.bags = {
+                    ipse: new ShuffleBag(this.ipsePool),
+                    sub: new ShuffleBag(this.ipsePool),
+                    pronounNet: new ShuffleBag(this.data.pronounNetwork),
+                    pronounAnalysis: new ShuffleBag(this.data.pronounAnalysisItems),
+                    vocabQcm: new ShuffleBag(this.data.vocabulaire),
+                    vocabSaisie: new ShuffleBag(this.data.vocabulaire.filter(v => v.askInSaisie)),
+                    civ: new ShuffleBag(this.data.civQuestions),
+                    theme: new ShuffleBag(this.data.themeItems),
+                    verSimple: new ShuffleBag(this.data.simpleTemplates),
+                    verComplet: new ShuffleBag(this.data.fixedSentences),
+                    verMixte: new ShuffleBag([...this.data.simpleTemplates, ...this.data.fixedSentences])
+                };
+            }
+
+            /* Génère toutes les combinaisons grammaticalement valides (cas × nombre × genre × nom) */
+            buildCombinatorialPool() {
+                const combos = [];
+                for (const frame of this.data.combinatorialFrames) {
+                    const isPlural = frame.caseKey.endsWith("_pl");
+                    for (const noun of this.data.combinatorialNouns) {
+                        if (isPlural && noun.sgOnly) continue;
+                        if (frame.excludeIds && frame.excludeIds.includes(noun.id)) continue;
+                        const matchesTag = frame.reqTags.some(t => noun.tags.includes(t));
+                        if (!matchesTag) continue;
+                        if (!noun.forms[frame.caseKey]) continue;
+
+                        combos.push({
+                            uid: `comb:${frame.id}:${noun.id}`,
+                            frame,
+                            noun,
+                            caseKey: frame.caseKey
+                        });
+                    }
+                }
+                return combos;
+            }
+
+            /* Construit des distracteurs intelligents tirés du paradigme d'ipse */
+            buildIpseDistractors(caseKey, gender, expected) {
+                const f = this.data.ipseForms;
+                const candidates = new Set();
+
+                // 1. Mêmes cas/nombre, autres genres
+                for (const g of ["m", "f", "n"]) {
+                    if (f[caseKey][g] !== expected) candidates.add(f[caseKey][g]);
+                }
+                // 2. Pièges classiques (génitif fém. sg. ipsae, dat./abl. sg., acc./nom. pl.)
+                if (caseKey === "gen_sg" && gender === "f") candidates.add("ipsae");
+                if (caseKey === "gen_sg") { candidates.add("ipsi"); candidates.add("ipso"); candidates.add(gender === "f" ? "ipsarum" : "ipsorum"); }
+                if (caseKey === "dat_sg") { candidates.add("ipso"); candidates.add("ipsius"); candidates.add("ipsis"); }
+                if (caseKey === "abl_sg") { candidates.add("ipsi"); candidates.add(gender === "f" ? "ipsam" : "ipsum"); candidates.add("ipsis"); }
+                if (caseKey === "acc_sg") { candidates.add(f.nom_sg[gender]); candidates.add(f.acc_pl[gender]); candidates.add(f.abl_sg[gender]); }
+                if (caseKey === "nom_sg") { candidates.add(f.acc_sg[gender]); candidates.add(f.nom_pl[gender]); candidates.add("ipsius"); }
+                if (caseKey === "nom_pl") { candidates.add(f.acc_pl[gender]); candidates.add(f.nom_sg[gender]); candidates.add("ipsis"); }
+                if (caseKey === "acc_pl") { candidates.add(f.nom_pl[gender]); candidates.add(f.acc_sg[gender]); candidates.add("ipsis"); }
+                if (caseKey === "gen_pl") { candidates.add("ipsius"); candidates.add(gender === "f" ? "ipsorum" : "ipsarum"); candidates.add("ipsis"); }
+                if (caseKey === "dat_pl" || caseKey === "abl_pl") { candidates.add("ipsi"); candidates.add(gender === "f" ? "ipsarum" : "ipsorum"); candidates.add(f.acc_pl[gender]); }
+
+                // Complète si moins de 3 distracteurs
+                const allForms = ["ipse", "ipsa", "ipsum", "ipsam", "ipsius", "ipsi", "ipso", "ipsae", "ipsos", "ipsas", "ipsorum", "ipsarum", "ipsis"];
+                for (const form of shuffle(allForms)) {
+                    if (candidates.size >= 5) break;
+                    if (form !== expected) candidates.add(form);
+                }
+
+                return shuffle([...candidates].filter(x => x !== expected)).slice(0, 3);
+            }
+
+            /* Instancie un item d'accord d'IPSE (avec indice de GENRE uniquement, SANS le cas) */
+            materializeIpseItem(combo) {
+                const { frame, noun, caseKey } = combo;
+                const nounForm = noun.forms[caseKey];
+                const expected = this.data.ipseForms[caseKey][noun.g];
+                const built = frame.build(noun);
+                const gInfo = this.data.genderLabels[noun.g];
+                const cMeta = this.data.caseMeta[caseKey];
+
+                // Mise en majuscule si le nom commence la phrase
+                const displayNoun = built.before === "" ? cap(nounForm) : nounForm;
+                const genderTag = `<span class="lexique-pill">${gInfo.short}</span>`;
+
+                const blankSentence = `${built.before}${displayNoun} [..........] ${genderTag}${built.after}`;
+                const fullAfter = `${built.before}${displayNoun} ${expected}${built.after}`;
+                const fullBefore = built.before === ""
+                    ? `${cap(expected)} ${nounForm}${built.after}`
+                    : `${built.before}${expected} ${nounForm}${built.after}`;
+
+                // Phrase sans ipse (pour les substitutions)
+                const baseUnderlined = `${built.before}<span class="u-word">${displayNoun}</span> ${genderTag}${built.after}`;
+
+                return {
+                    uid: combo.uid,
+                    blankSentence,
+                    baseUnderlined,
+                    frSense: built.fr,
+                    genderFull: gInfo.full,
+                    genderShort: gInfo.short,
+                    caseLabel: cMeta.label,
+                    expected,
+                    acceptedFull: [fullAfter, fullBefore],
+                    distractors: this.buildIpseDistractors(caseKey, noun.g, expected),
+                    hint: `${cMeta.hint} Comme <em>${nounForm}</em> est <strong>${gInfo.full}</strong>, accorde <em>ipse</em> au <strong>${cMeta.label} ${gInfo.full}</strong>.`,
+                    explanation: `<strong>${expected}</strong> s'accorde avec <em>${nounForm}</em> au <strong>${cMeta.label} ${gInfo.full}</strong>. (<em>${built.fr}</em>)`
+                };
+            }
+
+            /* Tirage pondéré pour le QCM (favorise le générateur combinatoire IPSE) */
+            pickQcmCategory() {
+                const r = Math.random();
+                if (r < 0.34) return "ipse_accord";
+                if (r < 0.54) return "analyse_pronom";
+                if (r < 0.72) return "lexique";
+                if (r < 0.88) return "civ";
+                return "reseau_pronoms";
+            }
+
+            nextQcm(isolatedSet = null) {
+                for (let tries = 0; tries < 25; tries++) {
+                    const type = this.pickQcmCategory();
+                    let q = null;
+
+                    if (type === "ipse_accord") {
+                        const combo = isolatedSet ? pick(this.ipsePool) : this.bags.ipse.next(c => c.uid);
+                        const item = this.materializeIpseItem(combo);
+                        const options = shuffle([item.expected, ...item.distractors]);
+                        q = {
+                            uid: `qcm:ip:${item.uid}`,
+                            tag: `Accord d'ipse • genre indiqué (${item.genderShort})`,
+                            question: `Complète avec la forme exacte d'<span class="latin">ipse, ipsa, ipsum</span>&nbsp;:<br><span class="latin">${item.blankSentence}</span>`,
+                            subhint: `Sens attendu : « ${item.frSense} »`,
+                            options,
+                            answer: options.indexOf(item.expected),
+                            explanation: item.explanation
+                        };
+                    } else if (type === "civ") {
+                        const c = isolatedSet ? pick(this.data.civQuestions) : this.bags.civ.next(x => x.uid);
+                        const correctText = c.options[c.answer];
+                        const opts = shuffle(c.options);
+                        q = {
+                            uid: `qcm:${c.uid}`,
+                            tag: "Civilisation • Jules César & la fin de la République",
+                            question: c.question,
+                            options: opts,
+                            answer: opts.indexOf(correctText),
+                            explanation: c.explanation
+                        };
+                    } else if (type === "reseau_pronoms") {
+                        const p = isolatedSet ? pick(this.data.pronounNetwork) : this.bags.pronounNet.next(x => x.form);
+                        const others = shuffle(this.data.pronounNetwork.filter(x => x.form !== p.form)).slice(0, 3);
+                        const options = shuffle([p.category, ...others.map(o => o.category)]);
+                        q = {
+                            uid: `qcm:net:${p.form}`,
+                            tag: "Réseau des pronoms latins",
+                            question: `Quelle est la catégorie et la valeur principale de <span class="latin">${p.form}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(p.category),
+                            explanation: `<span class="latin">${p.form}</span> → <strong>${p.category}</strong>. ${p.nuance}`
+                        };
+                    } else if (type === "analyse_pronom") {
+                        const a = isolatedSet ? pick(this.data.pronounAnalysisItems) : this.bags.pronounAnalysis.next(x => x.uid);
+                        const opts = shuffle(a.options);
+                        q = {
+                            uid: `qcm:${a.uid}`,
+                            tag: "Distinction fine des pronoms",
+                            question: a.question,
+                            options: opts,
+                            answer: opts.indexOf(a.answer),
+                            explanation: a.explanation
+                        };
+                    } else {
+                        const v = isolatedSet ? pick(this.data.vocabulaire) : this.bags.vocabQcm.next(x => x.latin);
+                        const others = shuffle(this.data.vocabulaire.filter(x => x.latin !== v.latin)).slice(0, 3);
+                        const options = shuffle([v.fr, ...others.map(o => o.fr)]);
+                        q = {
+                            uid: `qcm:lex:${v.latin}`,
+                            tag: "Lexique officiel du Jalon 10",
+                            question: `Que signifie <span class="latin">${v.latin}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(v.fr),
+                            explanation: `<span class="latin">${v.latin}</span> signifie «&nbsp;<strong>${v.fr}</strong>&nbsp;».`
+                        };
+                    }
+
+                    if (!isolatedSet || !isolatedSet.has(q.uid)) {
+                        if (isolatedSet) isolatedSet.add(q.uid);
+                        return q;
+                    }
+                }
+                // Fallback combinatoire garanti unique
+                const item = this.materializeIpseItem(pick(this.ipsePool));
+                const options = shuffle([item.expected, ...item.distractors]);
+                return {
+                    uid: `qcm:ip:fb:${item.uid}:${Math.random()}`,
+                    tag: `Accord d'ipse • genre indiqué (${item.genderShort})`,
+                    question: `Complète avec la forme exacte d'<span class="latin">ipse, ipsa, ipsum</span>&nbsp;:<br><span class="latin">${item.blankSentence}</span>`,
+                    subhint: `Sens attendu : « ${item.frSense} »`,
+                    options,
+                    answer: options.indexOf(item.expected),
+                    explanation: item.explanation
+                };
+            }
+
+            nextSaisie(level = "essentiel", isolatedSet = null) {
+                for (let tries = 0; tries < 20; tries++) {
+                    let s = null;
+
+                    if (level === "complet") {
+                        // 60 % substitutions combinatoires d'IPSE, 40 % thèmes du cours
+                        if (Math.random() < 0.6) {
+                            const combo = isolatedSet ? pick(this.ipsePool) : this.bags.sub.next(c => c.uid);
+                            const item = this.materializeIpseItem(combo);
+                            s = {
+                                uid: `saisie:sub:${item.uid}`,
+                                kind: "substitution",
+                                tag: `Substitution / Renforcement par IPSE (${item.genderShort})`,
+                                prompt: `Réécris <strong>la phrase complète</strong> en ajoutant la forme exacte d'<span class="latin">ipse</span> pour renforcer le mot souligné&nbsp;:<br><span class="latin">${item.baseUnderlined}</span>`,
+                                subhint: `Sens visé : « ${item.frSense} »`,
+                                expected: item.acceptedFull[0],
+                                accepted: item.acceptedFull,
+                                ipseWord: item.expected,
+                                hint: item.hint,
+                                explanation: `<span class="latin">${item.acceptedFull[0]}</span> — ${item.explanation}`
+                            };
+                        } else {
+                            const th = isolatedSet ? pick(this.data.themeItems) : this.bags.theme.next(x => x.uid);
+                            s = {
+                                uid: `saisie:${th.uid}`,
+                                kind: "theme",
+                                tag: th.tag,
+                                prompt: th.prompt,
+                                expected: th.expected,
+                                tokenSets: th.tokenSets,
+                                hint: th.hint,
+                                explanation: th.explanation
+                            };
+                        }
+                    } else {
+                        // Essentiel : 72 % accords combinatoires d'IPSE (avec genre, sans cas), 28 % lexique unifié
+                        if (Math.random() < 0.72) {
+                            const combo = isolatedSet ? pick(this.ipsePool) : this.bags.ipse.next(c => c.uid);
+                            const item = this.materializeIpseItem(combo);
+                            s = {
+                                uid: `saisie:ip:${item.uid}`,
+                                kind: "ipse_word",
+                                tag: `Accord d'ipse • genre indiqué (${item.genderShort})`,
+                                prompt: `Complète par la forme exacte d'<span class="latin">ipse, ipsa, ipsum</span>&nbsp;:<br><span class="latin">${item.blankSentence}</span>`,
+                                subhint: `Sens attendu : « ${item.frSense} »`,
+                                expected: item.expected,
+                                accepted: [item.expected],
+                                hint: item.hint,
+                                explanation: item.explanation
+                            };
+                        } else {
+                            const l = isolatedSet
+                                ? pick(this.data.vocabulaire.filter(v => v.askInSaisie))
+                                : this.bags.vocabSaisie.next(x => x.expected);
+                            s = {
+                                uid: `saisie:lex:${l.expected}`,
+                                kind: "lexique",
+                                tag: "Lexique officiel du Jalon 10",
+                                prompt: `Quel mot latin signifie «&nbsp;<strong>${l.promptFr || l.fr}</strong>&nbsp;»&nbsp;?`,
+                                expected: l.expected,
+                                accepted: l.accepted,
+                                hint: l.hint,
+                                explanation: `<span class="latin">${l.latin}</span> = ${l.fr}.`
+                            };
+                        }
+                    }
+
+                    if (!isolatedSet || !isolatedSet.has(s.uid)) {
+                        if (isolatedSet) isolatedSet.add(s.uid);
+                        return s;
+                    }
+                }
+                const item = this.materializeIpseItem(pick(this.ipsePool));
+                return {
+                    uid: `saisie:ip:fb:${item.uid}:${Math.random()}`,
+                    kind: "ipse_word",
+                    tag: `Accord d'ipse • genre indiqué (${item.genderShort})`,
+                    prompt: `Complète par la forme exacte d'<span class="latin">ipse, ipsa, ipsum</span>&nbsp;:<br><span class="latin">${item.blankSentence}</span>`,
+                    subhint: `Sens attendu : « ${item.frSense} »`,
+                    expected: item.expected,
+                    accepted: [item.expected],
+                    hint: item.hint,
+                    explanation: item.explanation
+                };
+            }
+
+            /* Évaluateur souple pour Mode 2 (accords, substitutions, thèmes à ordre libre) */
+            evaluateSaisie(item, userRaw) {
+                const norm = normalizeLatin(userRaw);
+                if (!norm) return { status: "empty" };
+
+                if (item.kind === "theme") {
+                    const userTokens = norm.split(" ").filter(Boolean);
+                    for (const slotList of item.tokenSets) {
+                        if (userTokens.length !== slotList.length) continue;
+                        // Vérifie qu'on peut associer chaque mot saisi à un slot (ordre libre en latin)
+                        const remaining = userTokens.slice();
+                        let allMatched = true;
+                        for (const allowedWords of slotList) {
+                            const idx = remaining.findIndex(w => allowedWords.includes(w));
+                            if (idx === -1) { allMatched = false; break; }
+                            remaining.splice(idx, 1);
+                        }
+                        if (allMatched && remaining.length === 0) {
+                            return { status: "ok" };
+                        }
+                    }
+                    return { status: "err" };
+                }
+
+                if (item.kind === "substitution") {
+                    if (item.accepted.some(ans => normalizeLatin(ans) === norm)) {
+                        return { status: "ok" };
+                    }
+                    // L'élève a seulement tapé la forme d'ipse (exacte) au lieu de réécrire toute la phrase
+                    if (norm === normalizeLatin(item.ipseWord)) {
+                        return {
+                            status: "warn",
+                            message: `Tu as trouvé la bonne forme d'<em>ipse</em> (<strong>${item.ipseWord}</strong>), mais la consigne demande de réécrire <strong>la phrase complète</strong>.`
+                        };
+                    }
+                    // Vérifie aussi l'ordre libre si tous les mots de la phrase cible sont présents exactement
+                    const targetTokens = normalizeLatin(item.accepted[0]).split(" ").sort().join(" ");
+                    const userSorted = norm.split(" ").sort().join(" ");
+                    if (userSorted === targetTokens) {
+                        return { status: "ok" };
+                    }
+                    return { status: "err" };
+                }
+
+                // ipse_word ou lexique (exact, sans tolérance sur les désinences latines)
+                const isOk = item.accepted.some(ans => normalizeLatin(ans) === norm);
+                return { status: isOk ? "ok" : "err" };
+            }
+
+            nextVersion(difficulty = "mixte", isolatedSet = null) {
+                const pool = difficulty === "simple"
+                    ? this.data.simpleTemplates
+                    : difficulty === "complet"
+                        ? this.data.fixedSentences
+                        : [...this.data.simpleTemplates, ...this.data.fixedSentences];
+
+                let item = null;
+                if (isolatedSet) {
+                    const avail = pool.filter(x => !isolatedSet.has(`ver:${x.latin}`));
+                    item = pick(avail.length ? avail : pool);
+                    isolatedSet.add(`ver:${item.latin}`);
+                } else {
+                    const bag = difficulty === "simple"
+                        ? this.bags.verSimple
+                        : difficulty === "complet"
+                            ? this.bags.verComplet
+                            : this.bags.verMixte;
+                    item = bag.next(x => x.latin);
+                }
+
+                const regexes = (item.patterns || []).map(compilePatternToRegex);
+                const samples = [...new Set([normalizeFr(item.fr), ...(item.samples || []).map(normalizeFr)])];
+
+                return {
+                    uid: `ver:${item.latin}`,
+                    latin: item.latin,
+                    reference: item.fr,
+                    regexes,
+                    samples,
+                    keyChecks: item.keyChecks || [],
+                    tokens: item.tokens,
+                    vocab: item.vocab
+                };
+            }
+
+            /* Correcteur souple de Version (ok / ok+coquille / warn « Presque ! » / err) */
+            evaluateVersion(sentenceObj, userRaw) {
+                const norm = normalizeFr(userRaw);
+                if (!norm) return { status: "empty" };
+
+                // 1. Correspondance exacte avec un gabarit validé ou la référence
+                if (sentenceObj.samples.includes(norm) || sentenceObj.regexes.some(rx => rx.test(norm))) {
+                    return { status: "ok", note: "" };
+                }
+
+                // 2. Vérification des points grammaticaux clés
+                const missedChecks = sentenceObj.keyChecks.filter(kc => !kc.re.test(norm));
+
+                // 3. Calcul de la meilleure proximité par rapport aux formulations types
+                let bestDist = Infinity;
+                let bestSim = 0;
+                let bestOverlap = 0;
+
+                for (const ref of sentenceObj.samples) {
+                    const d = levenshtein(norm, ref);
+                    const maxLen = Math.max(norm.length, ref.length, 1);
+                    const sim = 1 - d / maxLen;
+                    const ov = wordOverlapScore(norm, ref);
+                    if (d < bestDist) bestDist = d;
+                    if (sim > bestSim) bestSim = sim;
+                    if (ov > bestOverlap) bestOverlap = ov;
+                }
+
+                const maxTypoDist = sentenceObj.samples[0].length > 42 ? 3 : 2;
+
+                // Tolérance sur petite faute de frappe si TOUS les points grammaticaux clés sont présents
+                if (missedChecks.length === 0 && (bestDist <= maxTypoDist || (bestSim >= 0.88 && bestOverlap >= 0.85))) {
+                    return {
+                        status: "ok",
+                        note: "Attention à une petite coquille d'orthographe ou de formulation, mais le sens et la grammaire sont justes."
+                    };
+                }
+
+                // État intermédiaire « Presque ! » avec diagnostic ciblé
+                if (missedChecks.length === 1 && (bestOverlap >= 0.65 || bestSim >= 0.68)) {
+                    return {
+                        status: "warn",
+                        message: missedChecks[0].msg
+                    };
+                }
+                if (missedChecks.length === 0 && (bestOverlap >= 0.72 || bestSim >= 0.74)) {
+                    return {
+                        status: "warn",
+                        message: "Le sens général et les pronoms clés sont reconnus, mais vérifie la précision de certains mots ou temps verbaux."
+                    };
+                }
+
+                return {
+                    status: "err",
+                    message: missedChecks.length ? missedChecks[0].msg : ""
+                };
+            }
+        }
+
+        /* =====================================================================
+           4. ÉTAT GLOBAL & INITIALISATION DE L'INTERFACE
+           ===================================================================== */
+        const engine = new ProceduralEngine4eJ10(JALON_DATA);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+        let defiInitialized = false;
+
+        function recordResult(isCorrect) {
+            if (isCorrect) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        function focusActiveInput() {
+            const panel = document.getElementById("panel-" + activeTab);
+            if (!panel) return;
+            const input = panel.querySelector("input.text-input:not(:disabled)");
+            if (input) input.focus();
+        }
+
+        /* Initialisation du Mémo Express */
+        function initMemo() {
+            const cardTypes = { "": "nom", "accent-gold": "acc", "accent-slate": "abl" };
+            document.getElementById("memo-keys").innerHTML = JALON_DATA.memo.cles.map(c => `
+                <div class="cas-card ${cardTypes[c.accent] || "nom"}">
+                    <div class="cas-ending">${c.title}</div>
+                    <div class="cas-name">${c.sub}</div>
+                    <div class="cas-desc">${c.desc}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("memo-table-body").innerHTML = JALON_DATA.ipseTable.map(d => `
+                <tr>
+                    <td><strong>${d.cas}</strong></td>
+                    <td class="latin">${d.m}</td>
+                    <td class="latin">${d.f}</td>
+                    <td class="latin">${d.n}</td>
+                </tr>
+            `).join("");
+
+            const lexHTML = [
+                ...JALON_DATA.vocabulaire.map(v => `<span class="lexique-pill"><span class="latin">${v.latin}</span>&nbsp;: ${v.fr}</span>`),
+                ...JALON_DATA.reperes.map(r => `<span class="lexique-pill"><strong>${r.latin}</strong>&nbsp;: ${r.fr}</span>`)
+            ].join("");
+            document.getElementById("memo-lexique").innerHTML = lexHTML;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        /* Initialisation des 4 onglets (avec init paresseuse du Défi + focus auto) */
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+
+                    if (activeTab === "defi" && !defiInitialized) {
+                        defiInitialized = true;
+                        startDefi();
+                    }
+                    setTimeout(focusActiveInput, 10);
+                });
+            });
+        }
+
+        /* =====================================================================
+           5. MODE 1 : QCM GUIDÉ (COMBINATOIRE INFINI)
+           ===================================================================== */
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            const item = engine.nextQcm();
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    ${item.subhint ? `<div class="sub-context">${item.subhint}</div>` : ""}
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           6. MODE 2 : GYMNASTIQUE DES FORMES (SAISIE LIBRE, COMBINATOIRE)
+           ===================================================================== */
+        let saisieLevel = "essentiel";
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieLevel = btn.dataset.level;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieAnswered = false;
+            const item = engine.nextSaisie(saisieLevel);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    ${item.subhint ? `<div class="sub-context">${item.subhint}</div>` : ""}
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape ta réponse latine ici..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box" aria-live="polite">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            function validate() {
+                if (saisieAnswered) return;
+                const raw = input.value.trim();
+                const res = engine.evaluateSaisie(item, raw);
+                if (res.status === "empty") { input.focus(); return; }
+
+                // Si l'élève a tapé uniquement le bon mot d'ipse dans une substitution, on l'avertit sans le bloquer
+                if (res.status === "warn") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Presque&nbsp;!</div>
+                        <div>${res.message}</div>
+                    `;
+                    input.focus();
+                    return;
+                }
+
+                saisieAnswered = true;
+                const isOk = res.status === "ok";
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = isOk
+                    ? `
+                        <div class="feedback-title">✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).</div>
+                        <div>${item.explanation}</div>
+                    `
+                    : `
+                        <div class="feedback-title">❌ La réponse attendue était&nbsp;: <span class="latin">${item.expected}</span>.</div>
+                        <div><strong>Ta réponse&nbsp;:</strong> ${escapeHtml(raw)}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            }
+
+            checkBtn.addEventListener("click", validate);
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           7. MODE 3 : ATELIER VERSION (SAISIE LIBRE + CORRECTEUR SOUPLE)
+           ===================================================================== */
+        let versionDiff = "mixte";
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-diff-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionDiff = btn.dataset.diff;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionAnswered = false;
+            const item = engine.nextVersion(versionDiff);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version latine • Jules César &amp; la République</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box" aria-live="polite"><strong>Vocabulaire&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback" aria-live="polite"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            function validate() {
+                if (versionAnswered) return;
+                const raw = input.value.trim();
+                const res = engine.evaluateVersion(item, raw);
+                if (res.status === "empty") { input.focus(); return; }
+
+                versionAnswered = true;
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div>
+                        ${res.note ? `<div>${res.note}</div>` : ""}
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "warn") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Presque&nbsp;! Tu es tout près de la bonne traduction.</div>
+                        <div><strong>Ta réponse&nbsp;:</strong> ${escapeHtml(raw)}</div>
+                        <div>💡 ${res.message}</div>
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Ta réponse&nbsp;:</strong> ${escapeHtml(raw)}</div>
+                        ${res.message ? `<div>💡 ${res.message}</div>` : ""}
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            }
+
+            checkBtn.addEventListener("click", validate);
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           8. MODE 4 : DÉFI 10 QUESTIONS (ISOLÉ, 0 DOUBLON, DÉCODAGE COMPLET)
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const used = new Set();
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push({ kind: "qcm", data: engine.nextQcm(used) });
+            for (let i = 0; i < 3; i++) list.push({ kind: "saisie", data: engine.nextSaisie(i === 2 ? "complet" : "essentiel", used) });
+            for (let i = 0; i < 3; i++) list.push({ kind: "version", data: engine.nextVersion("mixte", used) });
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        ${item.subhint ? `<div class="sub-context">${item.subhint}</div>` : ""}
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        const isOk = i === item.answer;
+                        recordResult(isOk);
+                        if (isOk) defiState.score++;
+                        else defiState.errors.push({
+                            status: "err",
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Manipulation (${item.tag})</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        ${item.subhint ? `<div class="sub-context">${item.subhint}</div>` : ""}
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape ta réponse latine..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    const res = engine.evaluateSaisie(item, raw);
+                    if (res.status === "empty") { input.focus(); return; }
+                    const isOk = res.status === "ok";
+                    recordResult(isOk);
+                    if (isOk) defiState.score++;
+                    else defiState.errors.push({
+                        status: res.status,
+                        question: item.prompt,
+                        userAnswer: escapeHtml(raw),
+                        solution: item.expected,
+                        explanation: res.message ? `${res.message} ${item.explanation}` : item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Latin → Français)</span>
+                        <div class="question-prompt">Traduis cette phrase en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "empty") { input.focus(); return; }
+                    const isOk = res.status === "ok";
+                    recordResult(isOk);
+                    if (isOk) defiState.score++;
+                    else defiState.errors.push({
+                        status: res.status,
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: escapeHtml(raw),
+                        solution: item.reference,
+                        explanation: res.message || "Observe le décodage grammatical mot par mot ci-dessous.",
+                        tokens: item.tokens
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Apprenti Décodeur";
+            let msg = "Tu es sur la bonne voie&nbsp;! Relis tes erreurs ci-dessous puis lance un nouveau défi.";
+            if (score >= 9) {
+                honor = "Imperator des Pronoms 🏆";
+                msg = "Optime&nbsp;! <em>Veni, vidi, vici</em>&nbsp;: tu maîtrises <em>ipse</em>, tout le réseau des pronoms latins et l'histoire de Jules César.";
+            } else if (score >= 7) {
+                honor = "Légat de César ⭐";
+                msg = "Bene&nbsp;! Très bon résultat, encore un petit effort pour atteindre le sans-faute.";
+            }
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur cet ultime défi de 4<sup>e</sup>.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">${err.status === "warn" ? "Ta réponse (presque)&nbsp;: " : "Ta réponse&nbsp;: "}${err.userAnswer}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                                ${err.tokens ? renderDecodageHTML(err.tokens) : ""}
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           9. GESTION SÉCURISÉE DE LA TOUCHE ENTRÉE (SANS CONFLIT AVEC LES BOUTONS)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            const activeEl = document.activeElement;
+            const isButton = activeEl && (activeEl.tagName === "BUTTON" || activeEl.tagName === "A");
+            const isInput = activeEl && activeEl.tagName === "INPUT";
+
+            // Ne jamais court-circuiter un bouton focalisé au clavier (Mémo, Onglet, Indice, Option QCM...)
+            if (isButton) return;
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (isInput && checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (isInput && checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (isInput && submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           10. LANCEMENT DE L'APPLICATION
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            initMemo();
+            initTabs();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+        });
+    </script>
+</body>
+</html>

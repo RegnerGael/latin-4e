@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 4e — Jalon 7 : L'Armée &amp; la Conquête de l'Italie (Adjectifs 2e classe &amp; Participe Présent)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #ffffff;
+        }
+        .defi-nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .defi-nav-actions a.btn {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Latin 4<sup>e</sup> — Jalon 7&nbsp;: <em>L'Armée &amp; la Conquête de l'Italie</em></h1>
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false">
+                        📖 Mémo Express
+                    </button>
+                </div>
+                <div class="header-stats">
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+            <div class="memo-grid" id="memo-keys"></div>
+            <div class="memo-columns">
+                <div class="memo-box">
+                    <h3>Déclinaisons modèles&nbsp;: <em>fortis, forte</em> &amp; <em>ingens, ingentis</em></h3>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Cas</th>
+                                <th><em>fortis, forte</em> (M/F | N)</th>
+                                <th><em>ingens, ingentis</em> (M/F | N)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="memo-table-body"></tbody>
+                    </table>
+                </div>
+                <div class="memo-box">
+                    <h3>Lexique officiel du Jalon 7 (4<sup>e</sup>) — complet</h3>
+                    <div class="lexique-scroll">
+                        <div class="lexique-list" id="memo-lexique"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="decodage-wrap">
+                <div class="decodage-label">Code couleur des pastilles&nbsp;:</div>
+                <div class="decodage-pills">
+                    <span class="gram-pill nom"><span class="gp-role">Sujet / Nominatif</span></span>
+                    <span class="gram-pill acc"><span class="gp-role">C.O.D. / Accusatif</span></span>
+                    <span class="gram-pill gen"><span class="gp-role">Génitif</span></span>
+                    <span class="gram-pill abl"><span class="gp-role">Ablatif / Datif / C.C.</span></span>
+                    <span class="gram-pill verbe"><span class="gp-role">Verbe &amp; Participe</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" data-mode="qcm" role="tab" aria-selected="true">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="saisie" role="tab" aria-selected="false">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="version" role="tab" aria-selected="false">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="defi" role="tab" aria-selected="false">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- MODE 1 : QCM GUIDÉ -->
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Mode 1&nbsp;:</strong> QCM combinatoire (adjectifs 2<sup>e</sup> classe, participe présent, lexique bilatéral &amp; civilisation)</span>
+                    <span class="streak-badge" id="qcm-counter">Question n°&nbsp;1</span>
+                </div>
+                <div id="qcm-container"></div>
+            </section>
+
+            <!-- MODE 2 : GYMNASTIQUE DES FORMES -->
+            <section id="panel-saisie" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Niveau&nbsp;:</strong></span>
+                    <div class="segmented-control" id="saisie-level-ctrl">
+                        <button type="button" class="seg-btn active" data-level="essentiel">Essentiel (Adjectifs 2<sup>e</sup> classe)</button>
+                        <button type="button" class="seg-btn" data-level="complet">Complet (Participe présent &amp; accords)</button>
+                    </div>
+                </div>
+                <div id="saisie-container"></div>
+            </section>
+
+            <!-- MODE 3 : ATELIER VERSION -->
+            <section id="panel-version" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Difficulté&nbsp;:</strong></span>
+                    <div class="segmented-control" id="version-diff-ctrl">
+                        <button type="button" class="seg-btn" data-diff="simple">Simple (Accords &amp; participes)</button>
+                        <button type="button" class="seg-btn" data-diff="complet">Complet (Phrases riches &amp; cours)</button>
+                        <button type="button" class="seg-btn active" data-diff="mixte">Mixte</button>
+                    </div>
+                </div>
+                <div id="version-container"></div>
+            </section>
+
+            <!-- MODE 4 : DÉFI 10 QUESTIONS -->
+            <section id="panel-defi" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM • 3 Formes • 3 Versions</span>
+                    <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        /* =====================================================================
+           SYNCHRONISATION AVEC LA PAGE D'ACCUEIL DU LIVRET (index.html)
+           ===================================================================== */
+        const LIVRET_STORAGE_KEY = "livret_latin_4e_progression_v1";
+        const LIVRET_JALON_ID = 7;
+        const LIVRET_SEUIL = 8;
+        const LIVRET_TOTAL = 10;
+        const LIVRET_NEXT_FILE = "jalon8.html";
+        const LIVRET_NEXT_TITLE = "Roma contra Carthaginem";
+        let bestSessionDefiScore = null;
+
+        function markJalonOpened() {
+            try {
+                const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+                const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+                if (!Array.isArray(state.passed)) state.passed = [];
+                if (!state.scores || typeof state.scores !== "object") state.scores = {};
+                state.lastOpened = LIVRET_JALON_ID;
+                localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function syncLivretProgress(score, total = LIVRET_TOTAL) {
+            const normalizedScore = total === 10 ? score : Math.max(0, Math.min(10, Math.round((score / total) * 10)));
+            const passedEarlierInSession = bestSessionDefiScore !== null && bestSessionDefiScore >= LIVRET_SEUIL;
+            if (bestSessionDefiScore === null || normalizedScore > bestSessionDefiScore) {
+                bestSessionDefiScore = normalizedScore;
+            }
+            const passed = normalizedScore >= LIVRET_SEUIL;
+            let alreadyPassed = passedEarlierInSession;
+
+            try {
+                const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+                const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+                if (!Array.isArray(state.passed)) state.passed = [];
+                if (!state.scores || typeof state.scores !== "object") state.scores = {};
+
+                const storedPassed = state.passed.includes(LIVRET_JALON_ID);
+                alreadyPassed = alreadyPassed || storedPassed;
+
+                const prevBest = state.scores[LIVRET_JALON_ID];
+                if (prevBest === undefined || normalizedScore > Number(prevBest)) {
+                    state.scores[LIVRET_JALON_ID] = normalizedScore;
+                }
+                if (passed && !storedPassed) {
+                    state.passed.push(LIVRET_JALON_ID);
+                    state.passed.sort((a, b) => a - b);
+                    if (LIVRET_NEXT_FILE) {
+                        state.lastUnlocked = LIVRET_JALON_ID + 1;
+                    }
+                }
+                state.lastOpened = LIVRET_JALON_ID;
+                localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+
+            const returnUrl = `index.html?defi=${LIVRET_JALON_ID}&score=${bestSessionDefiScore}&total=10`;
+            const homeBtn = document.getElementById("btn-home");
+            if (homeBtn) homeBtn.href = returnUrl;
+
+            return { passed, alreadyPassed, returnUrl, normalizedScore };
+        }
+
+        /* =====================================================================
+           UTILITAIRES SÉCURITÉ, NORMALISATION & DISTANCE DE LEVENSHTEIN
+           ===================================================================== */
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function randInt(max) { return Math.floor(Math.random() * max); }
+        function pick(arr) { return arr[randInt(arr.length)]; }
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function normalizeFr(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[’`]/g, "'")
+                .replace(/[.,!?;:«»"()–—-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function canonicalizeFr(str) {
+            return normalizeFr(str)
+                .replace(/\bgeneraux\b/g, "chefs")
+                .replace(/\bgeneral\b/g, "chef")
+                .replace(/\bvaillants\b/g, "courageux")
+                .replace(/\bvaillant\b/g, "courageux")
+                .replace(/\bforts\b/g, "courageux")
+                .replace(/\bfort\b/g, "courageux")
+                .replace(/\benormes\b/g, "immenses")
+                .replace(/\benorme\b/g, "immense")
+                .replace(/\bredoutables\b/g, "immenses")
+                .replace(/\bredoutable\b/g, "immense")
+                .replace(/\bgeants\b/g, "immenses")
+                .replace(/\bgeant\b/g, "immense")
+                .replace(/\b(?:vifs|intrepides|fougueux)\b/g, "ardents")
+                .replace(/\b(?:vif|intrepide|fougueux)\b/g, "ardent")
+                .replace(/\b(?:leur|sa) patrie\b/g, "la patrie")
+                .replace(/\b(?:la|une) cite\b/g, "la ville")
+                .replace(/\b(?:sa|la) charrue\b/g, "la charrue")
+                .replace(/\b(?:l'|une )armee\b/g, "armee")
+                .replace(/\b(?:des|les) armes\b/g, "armes")
+                .replace(/\b(?:d'|les |des )immenses troupes\b/g, "troupes immenses")
+                .replace(/\b(?:d'|les |des )troupes immenses\b/g, "troupes immenses")
+                .replace(/\btroupes des ennemis\b/g, "troupes ennemies")
+                .replace(/\bsurpassent\b/g, "vainquent")
+                .replace(/\bsurpasse\b/g, "vainc")
+                .replace(/\bsurpasserent\b/g, "vainquirent")
+                .replace(/\bont vaincu\b/g, "vainquirent")
+                .replace(/\bont surpasse\b/g, "vainquirent")
+                .replace(/\ba vaincu\b/g, "vainquit")
+                .replace(/\bont rendu\b/g, "rendirent")
+                .replace(/\ba rendu\b/g, "rendit")
+                .replace(/\ba quitte\b/g, "quitta")
+                .replace(/\ba laisse\b/g, "quitta")
+                .replace(/\blaissa\b/g, "quitta")
+                .replace(/\ba pris\b/g, "prit")
+                .replace(/\bont pris\b/g, "prirent")
+                .replace(/\bn'ont pas peur\b/g, "ne craignent pas")
+                .replace(/\bn'a pas peur\b/g, "ne craint pas")
+                .replace(/\bavaient peur\b/g, "craignaient")
+                .replace(/\bau forum\b/g, "sur le forum")
+                .replace(/\bdans le camp\b/g, "au camp")
+                .replace(/\ben ([a-z]+ant)\b/g, "$1")
+                .replace(/\b(?:un|l')ennemi immense\b/g, "ennemi immense")
+                .replace(/\b(?:un|l')immense ennemi\b/g, "ennemi immense")
+                .replace(/\b(?:un|le) soldat\b/g, "le soldat")
+                .replace(/\b(?:un|le) chef\b/g, "le chef")
+                .replace(/\b(?:un|le) citoyen\b/g, "le citoyen")
+                .replace(/\b(?:des|les) soldats\b/g, "les soldats")
+                .replace(/\b(?:des|les) citoyens\b/g, "les citoyens")
+                .replace(/\b(?:des|les) chefs\b/g, "les chefs")
+                .replace(/\b(?:des|les) ennemis\b/g, "les ennemis")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLatin(str) {
+            return String(str || "")
+                .toLowerCase()
+                .replace(/[,;!?.]/g, " ")
+                .replace(/[āēīōū]/g, m => ({ ā: "a", ē: "e", ī: "i", ō: "o", ū: "u" }[m]))
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function levenshtein(a, b) {
+            const m = a.length, n = b.length;
+            if (!m) return n;
+            if (!n) return m;
+            let prev = Array.from({ length: n + 1 }, (_, i) => i);
+            let curr = new Array(n + 1);
+            for (let i = 1; i <= m; i++) {
+                curr[0] = i;
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+                }
+                [prev, curr] = [curr, prev];
+            }
+            return prev[n];
+        }
+
+        /* =====================================================================
+           ARCHITECTURE MODULAIRE : DONNÉES PÉDAGOGIQUES DU JALON 7
+           ===================================================================== */
+        const JALON_DATA = {
+            id: "jalon7_4e",
+            titre: "Jalon 7 : L'Armée & la Conquête de l'Italie — Adjectifs 2e classe & Participe Présent",
+
+            memo: {
+                cles: [
+                    { type: "nom", ending: "-I / -IUM / -IA", name: "ADJECTIFS 2<sup>e</sup> CLASSE", desc: "Abl. sg. <strong>-i</strong> (<em>forti</em>) • Gén. pl. <strong>-ium</strong> (<em>fortium</em>) • Neut. pl. <strong>-ia</strong> (<em>omnia</em>). Exceptions&nbsp;: <em>vetus, pauper</em> et part. prés. verbal (<em>-e</em>)." },
+                    { type: "acc", ending: "-NS / -NTIS", name: "PARTICIPE PRÉSENT", desc: "Radical + voyelle (<em>-a-, -e-, -ie-</em>) + <strong>-ns, -ntis</strong> • 3<sup>e</sup> mixte &amp; 4<sup>e</sup> conj. en <strong>-iens, -ientis</strong> (<em>capiens, audiens</em>)." },
+                    { type: "verbe", ending: "ACTIF &amp; SIMULTANÉ", name: "EMPLOI &amp; TRADUCTION", desc: "Déclinaison sur <em>ingens</em> (abl. sg. <strong>-e</strong> verbal, <em>duce pugnante</em> / <strong>-i</strong> adjectival) • Sens&nbsp;: «&nbsp;<strong>X-ant</strong>&nbsp;», «&nbsp;<strong>qui X</strong>&nbsp;»." }
+                ]
+            },
+
+            declensionTable: [
+                { label: "Nom./Voc. sg.", d1: "fortis | forte", d2: "ingens | ingens" },
+                { label: "Acc. sg.", d1: "fortem | forte", d2: "ingentem | ingens" },
+                { label: "Gén. sg.", d1: "fortis", d2: "ingentis" },
+                { label: "Dat. sg.", d1: "forti", d2: "ingenti" },
+                { label: "Abl. sg.", d1: "<strong>forti</strong>", d2: "<strong>ingenti</strong>" },
+                { label: "Nom./Voc. pl.", d1: "fortes | <strong>fortia</strong>", d2: "ingentes | <strong>ingentia</strong>" },
+                { label: "Acc. pl.", d1: "fortes | <strong>fortia</strong>", d2: "ingentes | <strong>ingentia</strong>" },
+                { label: "Gén. pl.", d1: "<strong>fortium</strong>", d2: "<strong>ingentium</strong>" },
+                { label: "Dat./Abl. pl.", d1: "fortibus", d2: "ingentibus" }
+            ],
+
+            nouns: [
+                { lemma: "miles", gen: "militis", gender: "m.", frSg: "le soldat" },
+                { lemma: "arma", gen: "armorum", gender: "n. pl.", frSg: "les armes" },
+                { lemma: "hostis", gen: "hostis", gender: "m.", frSg: "l'ennemi (public)" },
+                { lemma: "dux", gen: "ducis", gender: "m.", frSg: "le chef, le général" },
+                { lemma: "patria", gen: "patriae", gender: "f.", frSg: "la patrie" },
+                { lemma: "exercitus", gen: "exercitus", gender: "m.", frSg: "l'armée" },
+                { lemma: "copiae", gen: "copiarum", gender: "f. pl.", frSg: "les troupes" },
+                { lemma: "civis", gen: "civis", gender: "m.", frSg: "le citoyen" },
+                { lemma: "libertas", gen: "libertatis", gender: "f.", frSg: "la liberté" },
+                { lemma: "periculum", gen: "periculi", gender: "n.", frSg: "le danger" }
+            ],
+
+            adjectives: [
+                { entry: "fortis, forte", type: "2 term.", fr: "courageux, fort" },
+                { entry: "ingens, ingentis", type: "1 term.", fr: "immense, énorme" },
+                { entry: "omnis, omne", type: "2 term.", fr: "tout, chaque" },
+                { entry: "acer, acris, acre", type: "3 term.", fr: "ardent, vif, perçant" },
+                { entry: "similis, simile", type: "2 term.", fr: "semblable (à : + datif)" }
+            ],
+
+            verbs: [
+                { inf: "pugnare", conj: "1re conj.", voyelle: "-a-", frInf: "combattre", nom: "pugnans", gen: "pugnantis", frPart: "combattant", traps: ["pugnens, pugnentis", "pugniens, pugientis", "pugnans, pugnanis"] },
+                { inf: "vocare", conj: "1re conj.", voyelle: "-a-", frInf: "appeler", nom: "vocans", gen: "vocantis", frPart: "appelant", traps: ["vocens, vocentis", "vociens, vocientis", "vocans, vocanis"] },
+                { inf: "superare", conj: "1re conj.", voyelle: "-a-", frInf: "vaincre / surpasser", nom: "superans", gen: "superantis", frPart: "vainquant / surpassant", traps: ["superens, superentis", "superiens, superientis", "superans, superanis"] },
+                { inf: "docere", conj: "2e conj.", voyelle: "-e-", frInf: "enseigner", nom: "docens", gen: "docentis", frPart: "enseignant", traps: ["docans, docantis", "dociens, docientis", "docens, docenis"] },
+                { inf: "monere", conj: "2e conj.", voyelle: "-e-", frInf: "avertir", nom: "monens", gen: "monentis", frPart: "avertissant", traps: ["monans, monantis", "moniens, monientis", "monens, monenis"] },
+                { inf: "timere", conj: "2e conj.", voyelle: "-e-", frInf: "craindre", nom: "timens", gen: "timentis", frPart: "craignant", traps: ["timans, timantis", "timiens, timientis", "timens, timenis"] },
+                { inf: "legere", conj: "3e conj.", voyelle: "-e-", frInf: "lire", nom: "legens", gen: "legentis", frPart: "lisant", traps: ["legiens, legientis", "legans, legantis", "legens, legenis"] },
+                { inf: "vincere", conj: "3e conj.", voyelle: "-e-", frInf: "vaincre", nom: "vincens", gen: "vincentis", frPart: "vainquant", traps: ["vinciens, vincientis", "vincans, vincantis", "victens, victentis"] },
+                { inf: "defendere", conj: "3e conj.", voyelle: "-e-", frInf: "défendre", nom: "defendens", gen: "defendentis", frPart: "défendant", traps: ["defendiens, defendientis", "defendans, defendantis", "defendens, defendenis"] },
+                { inf: "capere", conj: "3e mixte", voyelle: "-ie-", frInf: "prendre", nom: "capiens", gen: "capientis", frPart: "prenant", traps: ["capens, capentis", "capans, capantis", "capiens, capienis"] },
+                { inf: "cupere", conj: "3e mixte", voyelle: "-ie-", frInf: "désirer", nom: "cupiens", gen: "cupientis", frPart: "désirant", traps: ["cupens, cupentis", "cupans, cupantis", "cupiens, cupienis"] },
+                { inf: "audire", conj: "4e conj.", voyelle: "-ie-", frInf: "écouter", nom: "audiens", gen: "audientis", frPart: "écoutant", traps: ["audens, audentis", "audans, audantis", "audiens, audienis"] },
+                { inf: "venire", conj: "4e conj.", voyelle: "-ie-", frInf: "venir", nom: "veniens", gen: "venientis", frPart: "venant", traps: ["venens, venentis", "venans, venantis", "veniens, venienis"] }
+            ],
+
+            /* Tables morphologiques pour la génération combinatoire des accords d'adjectifs */
+            adjLex: {
+                fortis: {
+                    entry: "fortis, forte", kind: "2t", stem: "fort",
+                    fr: { mSg: "courageux", fSg: "courageuse", nSg: "courageux", mPl: "courageux", fPl: "courageuses", nPl: "courageux" },
+                    pre: false
+                },
+                ingens: {
+                    entry: "ingens, ingentis", kind: "1t", nomSg: "ingens", stem: "ingent",
+                    fr: { mSg: "immense", fSg: "immense", nSg: "immense", mPl: "immenses", fPl: "immenses", nPl: "immenses" },
+                    pre: true
+                },
+                omnis: {
+                    entry: "omnis, omne", kind: "2t", stem: "omn",
+                    fr: { mSg: "chaque", fSg: "chaque", nSg: "chaque", mPl: "tous les", fPl: "toutes les", nPl: "tous les" },
+                    pre: true, isOmnis: true
+                },
+                acer: {
+                    entry: "acer, acris, acre", kind: "3t", mNom: "acer", fNom: "acris", nNom: "acre", stem: "acr",
+                    fr: { mSg: "ardent", fSg: "ardente", nSg: "ardent", mPl: "ardents", fPl: "ardentes", nPl: "ardents" },
+                    pre: false
+                },
+                similis: {
+                    entry: "similis, simile", kind: "2t", stem: "simil",
+                    fr: { mSg: "semblable", fSg: "semblable", nSg: "semblable", mPl: "semblables", fPl: "semblables", nPl: "semblables" },
+                    pre: false
+                }
+            },
+
+            nounForms: {
+                miles: {
+                    gender: "m", plOnly: false,
+                    sg: { nom: "miles", acc: "militem", gen: "militis", dat: "militi", abl: "milite" },
+                    pl: { nom: "milites", acc: "milites", gen: "militum", dat: "militibus", abl: "militibus" },
+                    frSg: "soldat", frPl: "soldats", artSg: "le", artPl: "les", elide: false,
+                    adjs: ["fortis", "ingens", "omnis", "acer", "similis"]
+                },
+                dux: {
+                    gender: "m", plOnly: false,
+                    sg: { nom: "dux", acc: "ducem", gen: "ducis", dat: "duci", abl: "duce" },
+                    pl: { nom: "duces", acc: "duces", gen: "ducum", dat: "ducibus", abl: "ducibus" },
+                    frSg: "chef", frPl: "chefs", artSg: "le", artPl: "les", elide: false,
+                    adjs: ["fortis", "ingens", "omnis", "acer", "similis"]
+                },
+                hostis: {
+                    gender: "m", plOnly: false,
+                    sg: { nom: "hostis", acc: "hostem", gen: "hostis", dat: "hosti", abl: "hoste" },
+                    pl: { nom: "hostes", acc: "hostes", gen: "hostium", dat: "hostibus", abl: "hostibus" },
+                    frSg: "ennemi", frPl: "ennemis", artSg: "l'", artPl: "les", elide: true,
+                    adjs: ["fortis", "ingens", "omnis", "acer", "similis"]
+                },
+                civis: {
+                    gender: "m", plOnly: false,
+                    sg: { nom: "civis", acc: "civem", gen: "civis", dat: "civi", abl: "cive" },
+                    pl: { nom: "cives", acc: "cives", gen: "civium", dat: "civibus", abl: "civibus" },
+                    frSg: "citoyen", frPl: "citoyens", artSg: "le", artPl: "les", elide: false,
+                    adjs: ["fortis", "omnis", "acer", "similis"]
+                },
+                exercitus: {
+                    gender: "m", plOnly: false,
+                    sg: { nom: "exercitus", acc: "exercitum", gen: "exercitus", dat: "exercitui", abl: "exercitu" },
+                    pl: { nom: "exercitus", acc: "exercitus", gen: "exercituum", dat: "exercitibus", abl: "exercitibus" },
+                    frSg: "armée", frPl: "armées", artSg: "l'", artPl: "les", elide: true, frGender: "f",
+                    adjs: ["fortis", "ingens", "omnis", "acer", "similis"]
+                },
+                copiae: {
+                    gender: "f", plOnly: true,
+                    pl: { nom: "copiae", acc: "copias", gen: "copiarum", dat: "copiis", abl: "copiis" },
+                    frPl: "troupes", artPl: "les", elide: false,
+                    adjs: ["fortis", "ingens", "omnis", "acer", "similis"]
+                },
+                arma: {
+                    gender: "n", plOnly: true,
+                    pl: { nom: "arma", acc: "arma", gen: "armorum", dat: "armis", abl: "armis" },
+                    frPl: "armes", artPl: "les", elide: true,
+                    adjs: ["ingens", "omnis", "similis"]
+                },
+                periculum: {
+                    gender: "n", plOnly: false,
+                    sg: { nom: "periculum", acc: "periculum", gen: "periculi", dat: "periculo", abl: "periculo" },
+                    pl: { nom: "pericula", acc: "pericula", gen: "periculorum", dat: "periculis", abl: "periculis" },
+                    frSg: "danger", frPl: "dangers", artSg: "le", artPl: "les", elide: false,
+                    adjs: ["ingens", "omnis", "similis"]
+                },
+                proelium: {
+                    gender: "n", plOnly: false,
+                    sg: { nom: "proelium", acc: "proelium", gen: "proelii", dat: "proelio", abl: "proelio" },
+                    pl: { nom: "proelia", acc: "proelia", gen: "proeliorum", dat: "proeliis", abl: "proeliis" },
+                    frSg: "combat", frPl: "combats", artSg: "le", artPl: "les", elide: false,
+                    adjs: ["acer", "ingens", "omnis", "similis"]
+                },
+                factum: {
+                    gender: "n", plOnly: false,
+                    sg: { nom: "factum", acc: "factum", gen: "facti", dat: "facto", abl: "facto" },
+                    pl: { nom: "facta", acc: "facta", gen: "factorum", dat: "factis", abl: "factis" },
+                    frSg: "exploit", frPl: "exploits", artSg: "l'", artPl: "les", elide: true,
+                    adjs: ["fortis", "ingens", "omnis", "similis"]
+                }
+            },
+
+            partContextItems: [
+                {
+                    uid: "pc:defendens",
+                    sentence: "Civis patriam <span class=\"u-word\">defendens</span> non timet.",
+                    answer: "défendant / qui défend",
+                    options: ["défendant / qui défend", "ayant défendu / qui a défendu", "devant défendre", "défendu par la patrie"],
+                    explanation: "<strong>defendens</strong> est le participe présent actif (nom. sg.) de <em>defendere</em> : valeur <strong>active et simultanée</strong> → « défendant / qui défend »."
+                },
+                {
+                    uid: "pc:pugnantes",
+                    sentence: "Videmus milites pro libertate <span class=\"u-word\">pugnantes</span>.",
+                    answer: "combattant / qui combattent",
+                    options: ["combattant / qui combattent", "ayant combattu", "combattus par les ennemis", "qui combattront demain"],
+                    explanation: "<strong>pugnantes</strong> s'accorde avec <em>milites</em> (acc. masc. pl.) : participe présent actif → « combattant / qui combattent »."
+                },
+                {
+                    uid: "pc:monens",
+                    sentence: "Orator cives <span class=\"u-word\">monens</span> in Foro stat.",
+                    answer: "avertissant / qui avertit",
+                    options: ["avertissant / qui avertit", "averti par les citoyens", "ayant averti autrefois", "pour avertir"],
+                    explanation: "<strong>monens</strong> est le participe présent de <em>monere</em> (2e conj.) accordé avec <em>orator</em> : « avertissant / qui avertit »."
+                },
+                {
+                    uid: "pc:cupiens",
+                    sentence: "Cincinnatus, patriam defendere <span class=\"u-word\">cupiens</span>, aratrum reliquit.",
+                    answer: "désirant / qui désirait",
+                    options: ["désirant / qui désirait", "ayant été désiré", "désirera", "après avoir pris"],
+                    explanation: "<strong>cupiens</strong> est le participe présent de <em>cupere</em> (3e conj. mixte, en <em>-iens</em>) : action simultanée au verbe principal → « désirant »."
+                },
+                {
+                    uid: "pc:vocantes",
+                    sentence: "Duces omnes cives <span class=\"u-word\">vocantes</span> urbem servabunt.",
+                    answer: "appelant / qui appellent",
+                    options: ["appelant / qui appellent", "appelés par tous les citoyens", "ayant appelé", "qui sauvent"],
+                    explanation: "<strong>vocantes</strong> s'accorde avec <em>duces</em> (nom. masc. pl.) : « appelant / qui appellent »."
+                },
+                {
+                    uid: "pc:superantes",
+                    sentence: "Dux et milites, omnes hostes <span class=\"u-word\">superantes</span>, urbi pacem reddunt.",
+                    answer: "vainquant / qui vainquent",
+                    options: ["vainquant / qui vainquent", "vaincus par tous les ennemis", "ayant été vaincus", "qui rendent"],
+                    explanation: "<strong>superantes</strong> est le participe présent de <em>superare</em> accordé avec <em>dux et milites</em> : « vainquant / qui vainquent »."
+                },
+                {
+                    uid: "pc:duce_pugnante",
+                    sentence: "Quelle est la terminaison de l'ablatif singulier du participe présent en <strong>emploi verbal</strong> (ex.&nbsp;: <span class=\"latin\">duce pugnant[...]</span>)&nbsp;?",
+                    answer: "-e (duce pugnante)",
+                    options: ["-e (duce pugnante)", "-i (duce pugnanti)", "-is (duce pugnantis)", "-em (duce pugnantem)"],
+                    explanation: "Nuance essentielle : le participe présent se décline comme <em>ingens</em>, mais son ablatif singulier est en <strong>-e</strong> en emploi verbal (<em>duce pugnante</em>) et en <strong>-i</strong> en emploi adjectival."
+                },
+                {
+                    uid: "pc:adj_types",
+                    sentence: "Lequel de ces adjectifs de la 2<sup>e</sup> classe possède <strong>3 terminaisons</strong> au nominatif singulier (M / F / N)&nbsp;?",
+                    answer: "acer, acris, acre",
+                    options: ["acer, acris, acre", "fortis, forte", "ingens, ingentis", "omnis, omne"],
+                    explanation: "<strong>acer, acris, acre</strong> a 3 terminaisons ; <em>fortis, forte</em> et <em>omnis, omne</em> en ont 2 ; <em>ingens, ingentis</em> n'en a qu'une."
+                }
+            ],
+
+            civQuestions: [
+                {
+                    uid: "civ:cincinnatus",
+                    question: "Pourquoi <strong>Cincinnatus</strong> (-458) est-il le modèle républicain du citoyen-soldat (<em>virtus</em> et <em>fides</em>)&nbsp;?",
+                    options: [
+                        "Il quitte sa charrue, accepte la dictature, vainc les Éques en 16 jours puis rend le pouvoir pour retourner à ses champs",
+                        "Il garde la dictature à vie après avoir fondé l'Empire romain",
+                        "Il refuse de répondre à la levée militaire (dilectus) pour protéger sa récolte",
+                        "Il négocie la paix avec Pyrrhus à Bénévent sans combattre"
+                    ],
+                    answer: 0,
+                    explanation: "En <strong>-458</strong>, Cincinnatus incarne l'altruisme civique : il sauve l'armée assiégée par les Éques en <strong>16 jours</strong> puis renonce volontairement au pouvoir absolu."
+                },
+                {
+                    uid: "civ:triplex_acies",
+                    question: "Dans la <strong>légion manipulaire</strong>, quelles sont les 3 lignes (<em>triplex acies</em>) classées de la plus jeune à la plus expérimentée&nbsp;?",
+                    options: [
+                        "Hastati (jeunes), Principes (mûrs), Triarii (vétérans)",
+                        "Triarii (jeunes), Hastati (mûrs), Principes (vétérans)",
+                        "Principes (jeunes), Triarii (mûrs), Socii (vétérans)",
+                        "Equites (jeunes), Dilectus (mûrs), Phalanges (vétérans)"
+                    ],
+                    answer: 0,
+                    explanation: "La légion manipulaire (plus mobile que la phalange grecque) s'organise sur 3 lignes : <strong>hastati</strong> (jeunes), <strong>principes</strong> (mûrs) et <strong>triarii</strong> (vétérans)."
+                },
+                {
+                    uid: "civ:armement",
+                    question: "Quels sont les trois éléments emblématiques de l'équipement du légionnaire romain&nbsp;?",
+                    options: [
+                        "Le scutum (grand bouclier), le pilum (javelot lourd) et le gladius (glaive court)",
+                        "La sarisse, le char de guerre et l'arc long",
+                        "La toge prétexte, la bulla et le stylet",
+                        "Le bouclier rond, la lance grecque et la fronde"
+                    ],
+                    answer: 0,
+                    explanation: "Le légionnaire combat avec le <strong>scutum</strong> (grand bouclier), le <strong>pilum</strong> (javelot lourd lancé avant le choc) et le <strong>gladius</strong> (glaive court pour le corps-à-corps)."
+                },
+                {
+                    uid: "civ:veies",
+                    question: "Quel événement marque l'année <strong>-396</strong> dans la conquête de l'Italie&nbsp;?",
+                    options: [
+                        "La prise de Véies par Camille après 10 ans de siège (coup décisif porté aux Étrusques)",
+                        "La victoire sur Pyrrhus à Bénévent",
+                        "L'humiliation romaine aux Fourches Caudines",
+                        "La dictature de Cincinnatus contre les Éques"
+                    ],
+                    answer: 0,
+                    explanation: "En <strong>-396</strong>, Camille s'empare de la cité étrusque de <strong>Véies</strong> après un siège de dix ans, portant un coup décisif aux Étrusques."
+                },
+                {
+                    uid: "civ:samnites",
+                    question: "À quelle période et à quel épisode célèbre correspondent les <strong>Guerres Samnites</strong>&nbsp;?",
+                    options: [
+                        "De -343 à -290, marquées par l'humiliation des Fourches Caudines (-321) avant la soumission des Samnites",
+                        "De -458 à -442, contre la cité de Véies",
+                        "De -275 à -272, contre les éléphants de Pyrrhus",
+                        "De -509 à -494, lors de la sécession de la plèbe"
+                    ],
+                    answer: 0,
+                    explanation: "Pendant les <strong>Guerres Samnites (-343 à -290)</strong>, Rome subit la défaite humiliante des <strong>Fourches Caudines (-321)</strong> mais finit par soumettre les montagnards du centre."
+                },
+                {
+                    uid: "civ:pyrrhus",
+                    question: "Quelle victoire de <strong>-275</strong> (suivie de la prise de Tarente en -272) assure à Rome le contrôle de l'Italie centrale et méridionale&nbsp;?",
+                    options: [
+                        "La victoire sur Pyrrhus à Bénévent",
+                        "La prise de Véies par Camille",
+                        "La bataille des Fourches Caudines",
+                        "La victoire de Cincinnatus sur les Éques"
+                    ],
+                    answer: 0,
+                    explanation: "Après la victoire sur <strong>Pyrrhus à Bénévent (-275)</strong> et la prise de <strong>Tarente (-272)</strong>, Rome domine l'Italie centrale et méridionale en fédérant ses alliés (<em>socii</em>)."
+                },
+                {
+                    uid: "civ:dilectus",
+                    question: "Que désignent les termes latins <span class=\"latin\">dilectus</span> et <span class=\"latin\">sacramentum</span> sous la République&nbsp;?",
+                    options: [
+                        "La levée militaire (recrutement) et le serment prêté par le citoyen-soldat",
+                        "La charrue du paysan et le butin de guerre",
+                        "Le bouclier du légionnaire et son javelot lourd",
+                        "Les alliés italiens et les vétérans de la troisième ligne"
+                    ],
+                    answer: 0,
+                    explanation: "Le citoyen propriétaire accomplit la levée militaire (<strong>dilectus</strong>) et prête le serment militaire (<strong>sacramentum</strong>)."
+                },
+                {
+                    uid: "civ:lex_hostis",
+                    question: "Dans le lexique du Jalon 7, que signifie <span class=\"latin\">hostis, hostis (m.)</span>&nbsp;?",
+                    options: [
+                        "L'ennemi (public, en guerre)",
+                        "Le chef, le général",
+                        "Le soldat",
+                        "Les armes"
+                    ],
+                    answer: 0,
+                    explanation: "<strong>hostis, hostis (m.)</strong> signifie « l'ennemi (public) » ; <em>miles</em> = le soldat, <em>dux</em> = le chef, <em>arma</em> = les armes."
+                }
+            ],
+
+            /* Phrases de référence du cours (conservées intégralement, pastilles corrigées) */
+            simpleTemplates: [
+                {
+                    latin: "Miles pro patria pugnans hostem superat.",
+                    fr: "Le soldat, combattant pour la patrie, surpasse l'ennemi.",
+                    alts: [
+                        "le soldat combattant pour la patrie surpasse l'ennemi",
+                        "le soldat qui combat pour la patrie surpasse l'ennemi",
+                        "le soldat combattant pour la patrie vainc l'ennemi",
+                        "le soldat qui combat pour la patrie vainc l'ennemi",
+                        "le soldat en combattant pour la patrie surpasse l'ennemi",
+                        "le soldat en combattant pour la patrie vainc l'ennemi",
+                        "le soldat combattant pour sa patrie surpasse l'ennemi",
+                        "le soldat qui combat pour sa patrie surpasse l'ennemi",
+                        "le soldat combattant pour sa patrie vainc l'ennemi",
+                        "le soldat qui combat pour sa patrie vainc l'ennemi"
+                    ],
+                    tokens: [
+                        { display: "Miles", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+                        { display: "pro patria", role: "Ablatif f. sg. (pour la patrie)", type: "comp" },
+                        { display: "pugnans", role: "Part. prés. nom. m. sg. (combattant)", type: "verbe" },
+                        { display: "hostem", role: "Accusatif m. sg. (C.O.D.)", type: "acc" },
+                        { display: "superat", role: "Présent 3e sg. (surpasse / vainc)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "miles", sens: "le soldat" }, { mot: "pugnans", sens: "combattant / qui combat" }, { mot: "hostem", sens: "l'ennemi" }, { mot: "superat", sens: "surpasse / vainc" }]
+                },
+                {
+                    latin: "Civis patriam defendens non timet.",
+                    fr: "Le citoyen, défendant la patrie, ne craint pas.",
+                    alts: [
+                        "le citoyen defendant la patrie ne craint pas",
+                        "le citoyen qui defend la patrie ne craint pas",
+                        "le citoyen defendant la patrie n'a pas peur",
+                        "le citoyen qui defend la patrie n'a pas peur",
+                        "le citoyen defendant sa patrie ne craint pas",
+                        "le citoyen qui defend sa patrie ne craint pas",
+                        "un citoyen defendant la patrie ne craint pas",
+                        "un citoyen qui defend la patrie n'a pas peur"
+                    ],
+                    tokens: [
+                        { display: "Civis", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+                        { display: "patriam", role: "Accusatif f. sg. (C.O.D. de defendens)", type: "acc" },
+                        { display: "defendens", role: "Part. prés. nom. m. sg. (défendant)", type: "verbe" },
+                        { display: "non timet", role: "Présent 3e sg. (ne craint pas)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "civis", sens: "le citoyen" }, { mot: "patriam", sens: "la patrie" }, { mot: "defendens", sens: "défendant / qui défend" }, { mot: "non timet", sens: "ne craint pas / n'a pas peur" }]
+                },
+                {
+                    latin: "Videmus milites pro libertate pugnantes.",
+                    fr: "Nous voyons les soldats combattant pour la liberté.",
+                    alts: [
+                        "nous voyons les soldats combattant pour la liberte",
+                        "nous voyons les soldats qui combattent pour la liberte",
+                        "nous voyons des soldats combattant pour la liberte",
+                        "nous voyons des soldats qui combattent pour la liberte"
+                    ],
+                    tokens: [
+                        { display: "Videmus", role: "Présent 1re pl. (nous voyons)", type: "verbe" },
+                        { display: "milites", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: "pro libertate", role: "Ablatif f. sg. (pour la liberté)", type: "comp" },
+                        { display: "pugnantes", role: "Part. prés. acc. m. pl. (combattant)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "videmus", sens: "nous voyons" }, { mot: "milites", sens: "les soldats" }, { mot: "pro libertate", sens: "pour la liberté" }, { mot: "pugnantes", sens: "combattant / qui combattent" }]
+                },
+                {
+                    latin: "Orator cives monens in Foro stat.",
+                    fr: "L'orateur, avertissant les citoyens, se tient sur le Forum.",
+                    alts: [
+                        "l'orateur avertissant les citoyens se tient sur le forum",
+                        "l'orateur qui avertit les citoyens se tient sur le forum",
+                        "l'orateur avertissant les citoyens se tient au forum",
+                        "l'orateur qui avertit les citoyens se tient au forum",
+                        "l'orateur avertissant les citoyens est debout sur le forum",
+                        "l'orateur qui avertit les citoyens est debout sur le forum",
+                        "l'orateur avertissant les citoyens reste sur le forum"
+                    ],
+                    tokens: [
+                        { display: "Orator", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+                        { display: "cives", role: "Accusatif m. pl. (C.O.D. de monens)", type: "acc" },
+                        { display: "monens", role: "Part. prés. nom. m. sg. (avertissant)", type: "verbe" },
+                        { display: "in Foro", role: "Ablatif n. sg. (C.C. Lieu)", type: "comp" },
+                        { display: "stat", role: "Présent 3e sg. (se tient)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "orator", sens: "l'orateur" }, { mot: "cives", sens: "les citoyens" }, { mot: "monens", sens: "avertissant / qui avertit" }, { mot: "stat", sens: "se tient (debout)" }]
+                },
+                {
+                    latin: "Miles pro patria pugnans hostem non timet.",
+                    fr: "Le soldat, combattant pour sa patrie, ne craint pas l'ennemi.",
+                    alts: [
+                        "le soldat combattant pour sa patrie ne craint pas l'ennemi",
+                        "le soldat qui combat pour sa patrie ne craint pas l'ennemi",
+                        "le soldat combattant pour la patrie ne craint pas l'ennemi",
+                        "le soldat qui combat pour la patrie ne craint pas l'ennemi",
+                        "le soldat en combattant pour sa patrie ne craint pas l'ennemi",
+                        "le soldat en combattant pour la patrie ne craint pas l'ennemi"
+                    ],
+                    tokens: [
+                        { display: "Miles", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+                        { display: "pro patria", role: "Ablatif f. sg. (pour sa/la patrie)", type: "comp" },
+                        { display: "pugnans", role: "Part. prés. nom. m. sg. (combattant)", type: "verbe" },
+                        { display: "hostem", role: "Accusatif m. sg. (C.O.D.)", type: "acc" },
+                        { display: "non timet", role: "Présent 3e sg. (ne craint pas)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "miles", sens: "le soldat" }, { mot: "pro patria", sens: "pour sa/la patrie" }, { mot: "pugnans", sens: "combattant" }, { mot: "non timet", sens: "ne craint pas" }]
+                },
+                {
+                    latin: "Dux fortis omnes cives vocat.",
+                    fr: "Le chef courageux appelle tous les citoyens.",
+                    alts: [
+                        "le chef courageux appelle tous les citoyens",
+                        "le general courageux appelle tous les citoyens",
+                        "le chef fort appelle tous les citoyens",
+                        "le general fort appelle tous les citoyens",
+                        "un chef courageux appelle tous les citoyens"
+                    ],
+                    tokens: [
+                        { display: "Dux fortis", role: "Nominatif m. sg. (Adj. 2e classe)", type: "nom" },
+                        { display: "omnes cives", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: "vocat", role: "Présent 3e sg. (appelle)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "dux", sens: "le chef / le général" }, { mot: "fortis", sens: "courageux / fort" }, { mot: "omnes", sens: "tous" }, { mot: "vocat", sens: "appelle" }]
+                }
+            ],
+
+            fixedSentences: [
+                {
+                    latin: "Miles fortis pro patria pugnans hostem ingentem vincit.",
+                    fr: "Le soldat courageux, combattant pour la patrie, vainc un ennemi immense.",
+                    alts: [
+                        "le soldat courageux combattant pour la patrie vainc un ennemi immense",
+                        "le soldat courageux combattant pour la patrie vainc un immense ennemi",
+                        "le soldat courageux qui combat pour la patrie vainc un ennemi immense",
+                        "le soldat courageux qui combat pour la patrie vainc un immense ennemi",
+                        "le soldat courageux combattant pour la patrie vainc l'ennemi immense",
+                        "le soldat courageux combattant pour la patrie vainc l'immense ennemi"
+                    ],
+                    tokens: [
+                        { display: "Miles fortis", role: "Nom. m. sg. (Adj. 2e classe)", type: "nom" },
+                        { display: "pro patria", role: "Ablatif f. sg. (pour la patrie)", type: "comp" },
+                        { display: "pugnans", role: "Part. prés. nom. m. sg.", type: "verbe" },
+                        { display: "hostem ingentem", role: "Acc. m. sg. (Adj. 2e classe)", type: "acc" },
+                        { display: "vincit", role: "Présent 3e sg. (vainc)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "fortis", sens: "courageux" }, { mot: "pugnans", sens: "combattant" }, { mot: "ingentem", sens: "immense / énorme" }, { mot: "vincit", sens: "vainc" }]
+                },
+                {
+                    latin: "Duces omnes cives vocantes urbem servabunt.",
+                    fr: "Les chefs, appelant tous les citoyens, sauveront la ville.",
+                    alts: [
+                        "les chefs appelant tous les citoyens sauveront la ville",
+                        "les chefs qui appellent tous les citoyens sauveront la ville",
+                        "les generaux appelant tous les citoyens sauveront la ville",
+                        "les generaux qui appellent tous les citoyens sauveront la ville"
+                    ],
+                    tokens: [
+                        { display: "Duces", role: "Nominatif m. pl. (Sujet)", type: "nom" },
+                        { display: "omnes cives", role: "Accusatif m. pl. (C.O.D. de vocantes)", type: "acc" },
+                        { display: "vocantes", role: "Part. prés. nom. m. pl. (appelant)", type: "verbe" },
+                        { display: "urbem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: "servabunt", role: "Futur 3e pl. (sauveront)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "duces", sens: "les chefs" }, { mot: "omnes cives", sens: "tous les citoyens" }, { mot: "vocantes", sens: "appelant" }, { mot: "servabunt", sens: "sauveront" }]
+                },
+                {
+                    latin: "Cincinnatus, patriam defendere cupiens, aratrum reliquit et arma cepit.",
+                    fr: "Cincinnatus, désirant défendre la patrie, quitta sa charrue et prit les armes.",
+                    alts: [
+                        "cincinnatus desirant defendre la patrie quitta sa charrue et prit les armes",
+                        "cincinnatus qui desirait defendre la patrie quitta sa charrue et prit les armes"
+                    ],
+                    tokens: [
+                        { display: "Cincinnatus", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+                        { display: "patriam defendere", role: "C.O.D. + Infinitif (défendre la patrie)", type: "acc" },
+                        { display: "cupiens", role: "Part. prés. 3e mixte (désirant)", type: "verbe" },
+                        { display: "aratrum reliquit", role: "Acc. n. sg. + Parfait (quitta)", type: "verbe" },
+                        { display: "arma cepit", role: "Acc. n. pl. + Parfait (prit les armes)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "cupiens", sens: "désirant" }, { mot: "aratrum", sens: "la charrue" }, { mot: "reliquit", sens: "quitta / laissa" }, { mot: "cepit", sens: "prit" }]
+                },
+                {
+                    latin: "Milites fortes pro libertate pugnantes omnes hostes superaverunt et pacem Italiae reddiderunt.",
+                    fr: "Les soldats courageux, combattant pour la liberté, vainquirent tous les ennemis et rendirent la paix à l'Italie.",
+                    alts: [
+                        "les soldats courageux combattant pour la liberte vainquirent tous les ennemis et rendirent la paix a l'italie",
+                        "les soldats courageux qui combattaient pour la liberte vainquirent tous les ennemis et rendirent la paix a l'italie"
+                    ],
+                    tokens: [
+                        { display: "Milites fortes", role: "Nom. m. pl. (Adj. 2e classe)", type: "nom" },
+                        { display: "pro libertate", role: "Ablatif f. sg. (pour la liberté)", type: "comp" },
+                        { display: "pugnantes", role: "Part. prés. nom. m. pl.", type: "verbe" },
+                        { display: "omnes hostes", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: "superaverunt", role: "Parfait 3e pl. (vainquirent)", type: "verbe" },
+                        { display: "pacem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: "Italiae", role: "Datif f. sg. (à l'Italie)", type: "comp" },
+                        { display: "reddiderunt", role: "Parfait 3e pl. (rendirent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "fortes", sens: "courageux" }, { mot: "pugnantes", sens: "combattant" }, { mot: "superaverunt", sens: "vainquirent" }, { mot: "reddiderunt", sens: "rendirent" }]
+                },
+                {
+                    latin: "Copiae hostium ingentes urbem petebant et omnes cives timebant.",
+                    fr: "D'immenses troupes ennemies attaquaient la ville et tous les citoyens avaient peur.",
+                    alts: [
+                        "d'immenses troupes ennemies attaquaient la ville et tous les citoyens avaient peur",
+                        "les immenses troupes ennemies attaquaient la ville et tous les citoyens avaient peur",
+                        "d'immenses troupes ennemies attaquaient la ville et tous les citoyens craignaient",
+                        "des troupes ennemies immenses attaquaient la ville et tous les citoyens avaient peur"
+                    ],
+                    tokens: [
+                        { display: "Copiae ingentes", role: "Nom. f. pl. (Adj. 2e classe)", type: "nom" },
+                        { display: "hostium", role: "Génitif m. pl. (des ennemis)", type: "gen" },
+                        { display: "urbem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: "petebant", role: "Imparfait 3e pl. (attaquaient)", type: "verbe" },
+                        { display: "omnes cives", role: "Nom. m. pl. (Adj. 2e classe)", type: "nom" },
+                        { display: "timebant", role: "Imparfait 3e pl. (craignaient)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "copiae", sens: "les troupes" }, { mot: "ingentes", sens: "immenses" }, { mot: "petebant", sens: "attaquaient" }, { mot: "timebant", sens: "avaient peur / craignaient" }]
+                },
+                {
+                    latin: "Cincinnatus, vir fortis, patriam defendere cupiens, exercitum parat.",
+                    fr: "Cincinnatus, homme courageux, désirant défendre la patrie, prépare une armée.",
+                    alts: [
+                        "cincinnatus homme courageux desirant defendre la patrie prepare une armee",
+                        "cincinnatus homme courageux qui desire defendre la patrie prepare une armee",
+                        "cincinnatus un homme courageux desirant defendre la patrie prepare une armee"
+                    ],
+                    tokens: [
+                        { display: "Cincinnatus, vir fortis", role: "Nom. m. sg. + Apposition (Adj. 2e cl.)", type: "nom" },
+                        { display: "patriam defendere", role: "Acc. + Infinitif (défendre la patrie)", type: "acc" },
+                        { display: "cupiens", role: "Part. prés. nom. m. sg. (désirant)", type: "verbe" },
+                        { display: "exercitum", role: "Accusatif m. sg. (C.O.D.)", type: "acc" },
+                        { display: "parat", role: "Présent 3e sg. (prépare)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "vir fortis", sens: "homme courageux" }, { mot: "cupiens", sens: "désirant" }, { mot: "exercitum", sens: "l'armée / une armée" }, { mot: "parat", sens: "prépare" }]
+                },
+                {
+                    latin: "Dux et milites, omnes hostes superantes, urbi pacem reddunt.",
+                    fr: "Le chef et les soldats, vainquant tous les ennemis, rendent la paix à la ville.",
+                    alts: [
+                        "le chef et les soldats vainquant tous les ennemis rendent la paix a la ville",
+                        "le chef et les soldats qui vainquent tous les ennemis rendent la paix a la ville"
+                    ],
+                    tokens: [
+                        { display: "Dux et milites", role: "Nominatif m. (Sujet double)", type: "nom" },
+                        { display: "omnes hostes", role: "Accusatif m. pl. (C.O.D. de superantes)", type: "acc" },
+                        { display: "superantes", role: "Part. prés. nom. m. pl. (vainquant)", type: "verbe" },
+                        { display: "urbi", role: "Datif f. sg. (à la ville)", type: "comp" },
+                        { display: "pacem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: "reddunt", role: "Présent 3e pl. (rendent)", type: "verbe" }
+                    ],
+                    vocab: [{ mot: "dux", sens: "le chef" }, { mot: "superantes", sens: "vainquant / surpassant" }, { mot: "urbi", sens: "à la ville" }, { mot: "reddunt", sens: "rendent" }]
+                }
+            ]
+        };
+
+        /* =====================================================================
+           BANQUE COMBINATOIRE (MORPHOLOGIE & PHRASES VERROUILLÉES JALON 7)
+           ===================================================================== */
+        const CASE_META = [
+            { key: "nom", num: "sg", label: "Nominatif sg.", prepLat: "", prepFr: "", pillType: "nom" },
+            { key: "acc", num: "sg", label: "Accusatif sg.", prepLat: "", prepFr: "", pillType: "acc" },
+            { key: "gen", num: "sg", label: "Génitif sg.", prepLat: "", prepFr: "de ", pillType: "gen" },
+            { key: "dat", num: "sg", label: "Datif sg.", prepLat: "", prepFr: "à ", pillType: "comp" },
+            { key: "abl", num: "sg", label: "Ablatif sg.", prepLat: "cum ", prepFr: "avec ", animateOnly: true, pillType: "comp" },
+            { key: "abl", num: "sg", label: "Ablatif sg.", prepLat: "", prepFr: "par / dans ", inanimateOnly: true, pillType: "comp" },
+            { key: "nom", num: "pl", label: "Nominatif pl.", prepLat: "", prepFr: "", pillType: "nom" },
+            { key: "acc", num: "pl", label: "Accusatif pl.", prepLat: "", prepFr: "", pillType: "acc" },
+            { key: "gen", num: "pl", label: "Génitif pl.", prepLat: "", prepFr: "de ", pillType: "gen" },
+            { key: "dat", num: "pl", label: "Datif pl.", prepLat: "", prepFr: "à ", pillType: "comp" },
+            { key: "abl", num: "pl", label: "Ablatif pl.", prepLat: "", prepFr: "avec / par ", pillType: "comp" }
+        ];
+
+        function declineAdj2(adjKey, gender, num, cas) {
+            const a = JALON_DATA.adjLex[adjKey];
+            if (num === "sg") {
+                if (cas === "nom") {
+                    if (a.kind === "1t") return a.nomSg;
+                    if (a.kind === "3t") return gender === "m" ? a.mNom : gender === "f" ? a.fNom : a.nNom;
+                    return gender === "n" ? a.stem + "e" : a.stem + "is";
+                }
+                if (cas === "acc") {
+                    if (gender === "n") return declineAdj2(adjKey, "n", "sg", "nom");
+                    return a.stem + "em";
+                }
+                if (cas === "gen") return a.stem + "is";
+                return a.stem + "i"; // dat & abl sg en -i
+            }
+            // pluriel
+            if (cas === "nom" || cas === "acc") return gender === "n" ? a.stem + "ia" : a.stem + "es";
+            if (cas === "gen") return a.stem + "ium";
+            return a.stem + "ibus";
+        }
+
+        function formatFrenchNP(adjKey, nounObj, num, prepFr) {
+            const a = JALON_DATA.adjLex[adjKey];
+            const gFr = nounObj.frGender || nounObj.gender;
+            const frNoun = num === "sg" ? nounObj.frSg : nounObj.frPl;
+            const key = (gFr === "f" ? "f" : gFr === "n" ? "n" : "m") + (num === "sg" ? "Sg" : "Pl");
+            const frAdj = a.fr[key];
+
+            let phrase;
+            if (a.isOmnis) {
+                phrase = `${frAdj} ${frNoun}`;
+            } else if (a.pre) {
+                const art = num === "sg" ? (nounObj.artSg === "l'" ? (gFr === "f" ? "une" : "un") : (gFr === "f" ? "la" : "le")) : "les";
+                phrase = (adjKey === "ingens" && num === "pl") ? `d'immenses ${frNoun}` : (adjKey === "ingens" ? `${gFr === "f" ? "une" : "un"} ${frAdj} ${frNoun}` : `${art} ${frAdj} ${frNoun}`);
+            } else {
+                const art = num === "sg" ? nounObj.artSg : nounObj.artPl;
+                phrase = art === "l'" ? `l'${frNoun} ${frAdj}` : `${art} ${frNoun} ${frAdj}`;
+            }
+
+            if (prepFr === "de ") {
+                if (phrase.startsWith("le ")) return "du " + phrase.slice(3);
+                if (phrase.startsWith("les ")) return "des " + phrase.slice(4);
+                if (phrase.startsWith("d'")) return phrase;
+                return "de " + phrase;
+            }
+            if (prepFr === "à ") {
+                if (phrase.startsWith("le ")) return "au " + phrase.slice(3);
+                if (phrase.startsWith("les ")) return "aux " + phrase.slice(4);
+                return "à " + phrase;
+            }
+            return prepFr + phrase;
+        }
+
+        function buildAdjHint(adjKey, gender, num, cas, form) {
+            const a = JALON_DATA.adjLex[adjKey];
+            if (num === "sg" && cas === "abl") {
+                return `Ablatif singulier des adjectifs de la 2e classe : terminaison en <strong>-i</strong> → <strong>${form}</strong>.`;
+            }
+            if (num === "pl" && cas === "gen") {
+                return `Génitif pluriel des adjectifs de la 2e classe : terminaison en <strong>-ium</strong> (radical <em>${a.stem}-</em>) → <strong>${form}</strong>.`;
+            }
+            if (num === "pl" && gender === "n" && (cas === "nom" || cas === "acc")) {
+                return `Neutre pluriel (Nom./Acc.) des adjectifs de la 2e classe : terminaison en <strong>-ia</strong> → <strong>${form}</strong>.`;
+            }
+            if (num === "pl" && (cas === "dat" || cas === "abl")) {
+                return `Datif et ablatif pluriels de la 2e classe : terminaison en <strong>-ibus</strong> → <strong>${form}</strong>.`;
+            }
+            if (adjKey === "acer" && num === "sg" && cas === "nom") {
+                return `<em>acer, acris, acre</em> possède 3 terminaisons au nominatif sg. (M <em>acer</em>, F <em>acris</em>, N <em>acre</em>) → <strong>${form}</strong>.`;
+            }
+            if (num === "sg" && cas === "acc" && gender === "n") {
+                return `Au neutre singulier, l'accusatif est identique au nominatif → <strong>${form}</strong>.`;
+            }
+            if (num === "sg" && cas === "acc") {
+                return `Accusatif masc./fém. singulier en <strong>-em</strong> sur le radical <em>${a.stem}-</em> → <strong>${form}</strong>.`;
+            }
+            return `Décline <em>${a.entry}</em> sur le radical <em>${a.stem}-</em> (modèle <em>${a.kind === "1t" ? "ingens" : "fortis"}</em>) → <strong>${form}</strong>.`;
+        }
+
+        function buildAdjDistractors(adjKey, correct, gender, num, cas) {
+            const a = JALON_DATA.adjLex[adjKey];
+            const candidates = [
+                a.stem + "e",
+                a.stem + "i",
+                a.stem + "is",
+                a.stem + "em",
+                a.stem + "es",
+                a.stem + "um",
+                a.stem + "ium",
+                a.stem + "a",
+                a.stem + "ia",
+                a.stem + "ibus",
+                adjKey === "acer" ? "acere" : null,
+                adjKey === "acer" ? "acer" : null,
+                adjKey === "ingens" ? "ingens" : null
+            ].filter(Boolean);
+            const preferred = [];
+            if (num === "sg" && cas === "abl") preferred.push(a.stem + "e", a.stem + "is", a.stem + "em");
+            else if (num === "pl" && cas === "gen") preferred.push(a.stem + "um", a.stem + "ibus", a.stem + "es");
+            else if (num === "pl" && gender === "n") preferred.push(a.stem + "a", a.stem + "es", a.stem + "ium");
+            else if (adjKey === "acer" && num === "sg" && cas === "nom") preferred.push("acer", "acris", "acre", "acri");
+            const pool = [...new Set([...preferred, ...shuffle(candidates)])].filter(x => x !== correct);
+            return pool.slice(0, 3);
+        }
+
+        const PROCEDURAL_BANK = {
+            /* Famille A : Sujet (+ adj. 2e classe) + Participe présent nominatif + Verbe principal */
+            subjects: [
+                { key: "miles", num: "sg", lat: "Miles", fr: "le soldat", animate: true, adjs: ["", "fortis", "acer"] },
+                { key: "milites", num: "pl", lat: "Milites", fr: "les soldats", animate: true, adjs: ["", "fortes", "acres", "omnes"] },
+                { key: "dux", num: "sg", lat: "Dux", fr: "le chef", animate: true, adjs: ["", "fortis", "acer"] },
+                { key: "duces", num: "pl", lat: "Duces", fr: "les chefs", animate: true, adjs: ["", "fortes", "acres", "omnes"] },
+                { key: "civis", num: "sg", lat: "Civis", fr: "le citoyen", animate: true, adjs: ["", "fortis", "acer"] },
+                { key: "cives", num: "pl", lat: "Cives", fr: "les citoyens", animate: true, adjs: ["", "fortes", "acres", "omnes"] }
+            ],
+            adjLabels: {
+                "": { frSg: "", frPl: "", pre: false },
+                fortis: { fr: "courageux", pre: false },
+                fortes: { fr: "courageux", pre: false },
+                acer: { fr: "ardent", pre: false },
+                acres: { fr: "ardents", pre: false },
+                omnes: { fr: "tous", pre: true }
+            },
+            partPhrasesNom: [
+                {
+                    key: "p_pugn_patria", verbKey: "pugnare", objKey: "patria",
+                    latSg: "pro patria pugnans", latPl: "pro patria pugnantes",
+                    partFr: "combattant pour la patrie",
+                    relPresSg: "qui combat pour la patrie", relPresPl: "qui combattent pour la patrie",
+                    relPastSg: "qui combattait pour la patrie", relPastPl: "qui combattaient pour la patrie",
+                    tokens: (n) => [
+                        { display: "pro patria", role: "Ablatif f. sg. (C.C.)", type: "comp" },
+                        { display: n === "sg" ? "pugnans" : "pugnantes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "pro patria", sens: "pour la patrie" }, { mot: "pugnans / -ntes", sens: "combattant" }]
+                },
+                {
+                    key: "p_pugn_lib", verbKey: "pugnare", objKey: "libertas",
+                    latSg: "pro libertate pugnans", latPl: "pro libertate pugnantes",
+                    partFr: "combattant pour la liberté",
+                    relPresSg: "qui combat pour la liberté", relPresPl: "qui combattent pour la liberté",
+                    relPastSg: "qui combattait pour la liberté", relPastPl: "qui combattaient pour la liberté",
+                    tokens: (n) => [
+                        { display: "pro libertate", role: "Ablatif f. sg. (C.C.)", type: "comp" },
+                        { display: n === "sg" ? "pugnans" : "pugnantes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "pro libertate", sens: "pour la liberté" }, { mot: "pugnans / -ntes", sens: "combattant" }]
+                },
+                {
+                    key: "p_def_patria", verbKey: "defendere", objKey: "patria",
+                    latSg: "patriam defendens", latPl: "patriam defendentes",
+                    partFr: "défendant la patrie",
+                    relPresSg: "qui défend la patrie", relPresPl: "qui défendent la patrie",
+                    relPastSg: "qui défendait la patrie", relPastPl: "qui défendaient la patrie",
+                    tokens: (n) => [
+                        { display: "patriam", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "defendens" : "defendentes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "patriam", sens: "la patrie" }, { mot: "defendens / -ntes", sens: "défendant" }]
+                },
+                {
+                    key: "p_def_urb", verbKey: "defendere", objKey: "urbs",
+                    latSg: "urbem defendens", latPl: "urbem defendentes",
+                    partFr: "défendant la ville",
+                    relPresSg: "qui défend la ville", relPresPl: "qui défendent la ville",
+                    relPastSg: "qui défendait la ville", relPastPl: "qui défendaient la ville",
+                    tokens: (n) => [
+                        { display: "urbem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "defendens" : "defendentes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "urbem", sens: "la ville" }, { mot: "defendens / -ntes", sens: "défendant" }]
+                },
+                {
+                    key: "p_mon_civ", verbKey: "monere", objKey: "civis", allowSubj: ["dux", "duces", "miles", "milites"],
+                    latSg: "cives monens", latPl: "cives monentes",
+                    partFr: "avertissant les citoyens",
+                    relPresSg: "qui avertit les citoyens", relPresPl: "qui avertissent les citoyens",
+                    relPastSg: "qui avertissait les citoyens", relPastPl: "qui avertissaient les citoyens",
+                    tokens: (n) => [
+                        { display: "cives", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "monens" : "monentes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "cives", sens: "les citoyens" }, { mot: "monens / -ntes", sens: "avertissant" }]
+                },
+                {
+                    key: "p_voc_mil", verbKey: "vocare", objKey: "miles", allowSubj: ["dux", "duces", "civis", "cives"],
+                    latSg: "milites vocans", latPl: "milites vocantes",
+                    partFr: "appelant les soldats",
+                    relPresSg: "qui appelle les soldats", relPresPl: "qui appellent les soldats",
+                    relPastSg: "qui appelait les soldats", relPastPl: "qui appelaient les soldats",
+                    tokens: (n) => [
+                        { display: "milites", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "vocans" : "vocantes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "milites", sens: "les soldats" }, { mot: "vocans / -ntes", sens: "appelant" }]
+                },
+                {
+                    key: "p_voc_civ", verbKey: "vocare", objKey: "civis", allowSubj: ["dux", "duces"],
+                    latSg: "omnes cives vocans", latPl: "omnes cives vocantes",
+                    partFr: "appelant tous les citoyens",
+                    relPresSg: "qui appelle tous les citoyens", relPresPl: "qui appellent tous les citoyens",
+                    relPastSg: "qui appelait tous les citoyens", relPastPl: "qui appelaient tous les citoyens",
+                    tokens: (n) => [
+                        { display: "omnes cives", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "vocans" : "vocantes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "omnes cives", sens: "tous les citoyens" }, { mot: "vocans / -ntes", sens: "appelant" }]
+                },
+                {
+                    key: "p_aud_duc", verbKey: "audire", objKey: "dux", allowSubj: ["miles", "milites", "civis", "cives"],
+                    latSg: "ducem audiens", latPl: "ducem audientes",
+                    partFr: "écoutant le chef",
+                    relPresSg: "qui écoute le chef", relPresPl: "qui écoutent le chef",
+                    relPastSg: "qui écoutait le chef", relPastPl: "qui écoutaient le chef",
+                    tokens: (n) => [
+                        { display: "ducem", role: "Accusatif m. sg. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "audiens" : "audientes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "ducem", sens: "le chef" }, { mot: "audiens / -ntes", sens: "écoutant" }]
+                },
+                {
+                    key: "p_cup_def", verbKey: "cupere", objKey: "patria",
+                    latSg: "patriam defendere cupiens", latPl: "patriam defendere cupientes",
+                    partFr: "désirant défendre la patrie",
+                    relPresSg: "qui désire défendre la patrie", relPresPl: "qui désirent défendre la patrie",
+                    relPastSg: "qui désirait défendre la patrie", relPastPl: "qui désiraient défendre la patrie",
+                    tokens: (n) => [
+                        { display: "patriam defendere", role: "C.O.D. + Infinitif", type: "acc" },
+                        { display: n === "sg" ? "cupiens" : "cupientes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "defendere", sens: "défendre" }, { mot: "cupiens / -ntes", sens: "désirant" }]
+                },
+                {
+                    key: "p_cap_arma", verbKey: "capere", objKey: "arma",
+                    latSg: "arma capiens", latPl: "arma capientes",
+                    partFr: "prenant les armes",
+                    relPresSg: "qui prend les armes", relPresPl: "qui prennent les armes",
+                    relPastSg: "qui prenait les armes", relPastPl: "qui prenaient les armes",
+                    tokens: (n) => [
+                        { display: "arma", role: "Accusatif n. pl. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "capiens" : "capientes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "arma", sens: "les armes" }, { mot: "capiens / -ntes", sens: "prenant" }]
+                },
+                {
+                    key: "p_tim_per", verbKey: "timere", objKey: "periculum", noBraveAdj: true,
+                    latSg: "periculum timens", latPl: "periculum timentes",
+                    partFr: "craignant le danger",
+                    relPresSg: "qui craint le danger", relPresPl: "qui craignent le danger",
+                    relPastSg: "qui craignait le danger", relPastPl: "qui craignaient le danger",
+                    tokens: (n) => [
+                        { display: "periculum", role: "Accusatif n. sg. (C.O.D.)", type: "acc" },
+                        { display: n === "sg" ? "timens" : "timentes", role: `Part. prés. nom. m. ${n}.`, type: "verbe" }
+                    ],
+                    vocab: [{ mot: "periculum", sens: "le danger" }, { mot: "timens / -ntes", sens: "craignant" }]
+                }
+            ],
+            predicates: [
+                {
+                    key: "pr_superat", verbKey: "superare", objKey: "hostis", tense: "pres",
+                    latSg: "hostem superat.", latPl: "hostem superant.",
+                    frSg: "surpasse l'ennemi.", frPl: "surpassent l'ennemi.",
+                    tokens: (n) => [{ display: "hostem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "superat" : "superant", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "hostem", sens: "l'ennemi" }, { mot: "superat / -ant", sens: "surpasse / vainc" }]
+                },
+                {
+                    key: "pr_vinc_ing", verbKey: "vincere", objKey: "hostis", tense: "pres",
+                    latSg: "hostem ingentem vincit.", latPl: "hostem ingentem vincunt.",
+                    frSg: "vainc un ennemi immense.", frPl: "vainquent un ennemi immense.",
+                    tokens: (n) => [{ display: "hostem ingentem", role: "Acc. m. sg. (Adj. 2e cl.)", type: "acc" }, { display: n === "sg" ? "vincit" : "vincunt", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "ingentem", sens: "immense" }, { mot: "vincit / -unt", sens: "vainc / vainquent" }]
+                },
+                {
+                    key: "pr_sup_omn_parf", verbKey: "superare", objKey: "hostis", tense: "past",
+                    latSg: "omnes hostes superavit.", latPl: "omnes hostes superaverunt.",
+                    frSg: "vainquit tous les ennemis.", frPl: "vainquirent tous les ennemis.",
+                    tokens: (n) => [{ display: "omnes hostes", role: "Acc. m. pl. (Adj. 2e cl.)", type: "acc" }, { display: n === "sg" ? "superavit" : "superaverunt", role: `Parfait 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "omnes hostes", sens: "tous les ennemis" }, { mot: "superavit / -averunt", sens: "vainquit / vainquirent" }]
+                },
+                {
+                    key: "pr_serv_fut", verbKey: "servare", objKey: "urbs", tense: "pres",
+                    latSg: "urbem servabit.", latPl: "urbem servabunt.",
+                    frSg: "sauvera la ville.", frPl: "sauveront la ville.",
+                    tokens: (n) => [{ display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "servabit" : "servabunt", role: `Futur 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "urbem", sens: "la ville" }, { mot: "servabit / -bunt", sens: "sauvera / sauveront" }]
+                },
+                {
+                    key: "pr_non_tim_h", verbKey: "timere", objKey: "hostis", tense: "pres",
+                    latSg: "hostem non timet.", latPl: "hostem non timent.",
+                    frSg: "ne craint pas l'ennemi.", frPl: "ne craignent pas l'ennemi.",
+                    tokens: (n) => [{ display: "hostem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "non timet" : "non timent", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "non timet / -ent", sens: "ne craint pas" }]
+                },
+                {
+                    key: "pr_non_tim_p", verbKey: "timere", objKey: "periculum", tense: "pres",
+                    latSg: "periculum non timet.", latPl: "periculum non timent.",
+                    frSg: "ne craint pas le danger.", frPl: "ne craignent pas le danger.",
+                    tokens: (n) => [{ display: "periculum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "non timet" : "non timent", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "periculum", sens: "le danger" }, { mot: "non timet / -ent", sens: "ne craint pas" }]
+                },
+                {
+                    key: "pr_parat_ex", verbKey: "parare", objKey: "exercitus", tense: "pres", allowSubj: ["dux", "duces", "civis", "cives"],
+                    latSg: "exercitum parat.", latPl: "exercitum parant.",
+                    frSg: "prépare une armée.", frPl: "préparent une armée.",
+                    tokens: (n) => [{ display: "exercitum", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "parat" : "parant", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "exercitum", sens: "une / l'armée" }, { mot: "parat / -ant", sens: "prépare(nt)" }]
+                },
+                {
+                    key: "pr_pac_urbi", verbKey: "reddere", objKey: "pax", tense: "pres",
+                    latSg: "pacem urbi reddit.", latPl: "pacem urbi reddunt.",
+                    frSg: "rend la paix à la ville.", frPl: "rendent la paix à la ville.",
+                    tokens: (n) => [{ display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "urbi", role: "Datif f. sg. (à la ville)", type: "comp" }, { display: n === "sg" ? "reddit" : "reddunt", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "pacem", sens: "la paix" }, { mot: "urbi", sens: "à la ville" }, { mot: "reddit / -unt", sens: "rend(ent)" }]
+                },
+                {
+                    key: "pr_pac_it_parf", verbKey: "reddere", objKey: "pax", tense: "past",
+                    latSg: "pacem Italiae reddidit.", latPl: "pacem Italiae reddiderunt.",
+                    frSg: "rendit la paix à l'Italie.", frPl: "rendirent la paix à l'Italie.",
+                    tokens: (n) => [{ display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "Italiae", role: "Datif f. sg. (à l'Italie)", type: "comp" }, { display: n === "sg" ? "reddidit" : "reddiderunt", role: `Parfait 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "Italiae", sens: "à l'Italie" }, { mot: "reddidit / -erunt", sens: "rendit / rendirent" }]
+                },
+                {
+                    key: "pr_arma_parf", verbKey: "capere", objKey: "arma", tense: "past",
+                    latSg: "arma cepit.", latPl: "arma ceperunt.",
+                    frSg: "prit les armes.", frPl: "prirent les armes.",
+                    tokens: (n) => [{ display: "arma", role: "Acc. n. pl. (C.O.D.)", type: "acc" }, { display: n === "sg" ? "cepit" : "ceperunt", role: `Parfait 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "arma", sens: "les armes" }, { mot: "cepit / ceperunt", sens: "prit / prirent" }]
+                },
+                {
+                    key: "pr_castra", verbKey: "venire", objKey: "castra", tense: "pres",
+                    latSg: "in castra venit.", latPl: "in castra veniunt.",
+                    frSg: "vient au camp.", frPl: "viennent au camp.",
+                    tokens: (n) => [{ display: "in castra", role: "Acc. n. pl. (C.C. Lieu)", type: "comp" }, { display: n === "sg" ? "venit" : "veniunt", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "in castra", sens: "au / dans le camp" }, { mot: "venit / -iunt", sens: "vient / viennent" }]
+                },
+                {
+                    key: "pr_forum", verbKey: "stare", objKey: "forum", tense: "pres", allowSubj: ["civis", "cives", "dux", "duces"],
+                    latSg: "in Foro stat.", latPl: "in Foro stant.",
+                    frSg: "se tient sur le Forum.", frPl: "se tiennent sur le Forum.",
+                    tokens: (n) => [{ display: "in Foro", role: "Ablatif n. sg. (C.C. Lieu)", type: "comp" }, { display: n === "sg" ? "stat" : "stant", role: `Présent 3e ${n}.`, type: "verbe" }],
+                    vocab: [{ mot: "in Foro", sens: "sur le Forum" }, { mot: "stat / stant", sens: "se tient / se tiennent" }]
+                }
+            ],
+
+            /* Famille B : Verbe de perception + C.O.D. (acc.) + Participe présent accusatif */
+            perceptFrames: [
+                { lat: "Videmus", fr: "Nous voyons", role: "Présent 1re pl. (nous voyons)", auditive: false },
+                { lat: "Dux videt", fr: "Le chef voit", role: "Sujet + Présent 3e sg.", auditive: false },
+                { lat: "Romani vident", fr: "Les Romains voient", role: "Sujet + Présent 3e pl.", auditive: false },
+                { lat: "Audimus", fr: "Nous entendons", role: "Présent 1re pl. (nous entendons)", auditive: true },
+                { lat: "Cives audiunt", fr: "Les citoyens entendent", role: "Sujet + Présent 3e pl.", auditive: true }
+            ],
+            accObjects: [
+                { key: "militem", num: "sg", lat: "militem", fr: "le soldat", adjs: ["", "fortem", "acrem"] },
+                { key: "milites", num: "pl", lat: "milites", fr: "les soldats", adjs: ["", "fortes", "acres", "omnes"] },
+                { key: "ducem", num: "sg", lat: "ducem", fr: "le chef", adjs: ["", "fortem", "acrem"] },
+                { key: "duces", num: "pl", lat: "duces", fr: "les chefs", adjs: ["", "fortes", "acres", "omnes"] },
+                { key: "hostes", num: "pl", lat: "hostes", fr: "les ennemis", adjs: ["", "ingentes", "omnes", "acres"] },
+                { key: "exercitum", num: "sg", lat: "exercitum", fr: "une armée", adjs: ["", "ingentem", "fortem", "acrem"], frGender: "f" }
+            ],
+            partPhrasesAcc: [
+                { key: "a_pugn_pat", allowObj: ["militem", "milites", "ducem", "duces", "exercitum"], auditive: false, latSg: "pro patria pugnantem", latPl: "pro patria pugnantes", partFr: "combattant pour la patrie", relSg: "qui combat pour la patrie", relPl: "qui combattent pour la patrie", vocab: [{ mot: "pro patria", sens: "pour la patrie" }, { mot: "pugnantem / -ntes", sens: "combattant" }], compLat: "pro patria", compRole: "Ablatif f. sg. (C.C.)" },
+                { key: "a_pugn_lib", allowObj: ["militem", "milites", "ducem", "duces"], auditive: false, latSg: "pro libertate pugnantem", latPl: "pro libertate pugnantes", partFr: "combattant pour la liberté", relSg: "qui combat pour la liberté", relPl: "qui combattent pour la liberté", vocab: [{ mot: "pro libertate", sens: "pour la liberté" }, { mot: "pugnantem / -ntes", sens: "combattant" }], compLat: "pro libertate", compRole: "Ablatif f. sg. (C.C.)" },
+                { key: "a_def_pat", allowObj: ["militem", "milites", "ducem", "duces", "exercitum"], auditive: false, latSg: "patriam defendentem", latPl: "patriam defendentes", partFr: "défendant la patrie", relSg: "qui défend la patrie", relPl: "qui défendent la patrie", vocab: [{ mot: "patriam", sens: "la patrie" }, { mot: "defendentem / -ntes", sens: "défendant" }], compLat: "patriam", compRole: "Acc. f. sg. (C.O.D.)" },
+                { key: "a_voc_civ", allowObj: ["ducem", "duces", "militem", "milites"], auditive: true, latSg: "cives vocantem", latPl: "cives vocantes", partFr: "appelant les citoyens", relSg: "qui appelle les citoyens", relPl: "qui appellent les citoyens", vocab: [{ mot: "cives", sens: "les citoyens" }, { mot: "vocantem / -ntes", sens: "appelant" }], compLat: "cives", compRole: "Acc. m. pl. (C.O.D.)" },
+                { key: "a_mon_civ", allowObj: ["ducem", "duces", "militem", "milites"], auditive: true, latSg: "cives monentem", latPl: "cives monentes", partFr: "avertissant les citoyens", relSg: "qui avertit les citoyens", relPl: "qui avertissent les citoyens", vocab: [{ mot: "cives", sens: "les citoyens" }, { mot: "monentem / -ntes", sens: "avertissant" }], compLat: "cives", compRole: "Acc. m. pl. (C.O.D.)" },
+                { key: "a_cap_arma", allowObj: ["militem", "milites", "ducem", "duces"], auditive: false, latSg: "arma capientem", latPl: "arma capientes", partFr: "prenant les armes", relSg: "qui prend les armes", relPl: "qui prennent les armes", vocab: [{ mot: "arma", sens: "les armes" }, { mot: "capientem / -ntes", sens: "prenant" }], compLat: "arma", compRole: "Acc. n. pl. (C.O.D.)" },
+                { key: "a_ven_cas", allowObj: ["militem", "milites", "ducem", "duces", "exercitum", "hostes"], auditive: false, latSg: "ad urbem venientem", latPl: "ad urbem venientes", partFr: "venant vers la ville", relSg: "qui vient vers la ville", relPl: "qui viennent vers la ville", vocab: [{ mot: "ad urbem", sens: "vers la ville" }, { mot: "venientem / -ntes", sens: "venant" }], compLat: "ad urbem", compRole: "Acc. f. sg. (C.C. Lieu)" },
+                { key: "a_pet_urb", allowObj: ["hostes", "exercitum"], auditive: false, latSg: "urbem petentem", latPl: "urbem petentes", partFr: "attaquant la ville", relSg: "qui attaque la ville", relPl: "qui attaquent la ville", vocab: [{ mot: "urbem", sens: "la ville" }, { mot: "petentem / -ntes", sens: "attaquant" }], compLat: "urbem", compRole: "Acc. f. sg. (C.O.D.)" }
+            ],
+
+            /* Famille C : Phrases courtes centrées sur les adjectifs 2e classe */
+            shortAdjSubjects: [
+                { lat: "Dux fortis", fr: "Le chef courageux", num: "sg" },
+                { lat: "Miles fortis", fr: "Le soldat courageux", num: "sg" },
+                { lat: "Dux acer", fr: "Le chef ardent", num: "sg" },
+                { lat: "Miles acer", fr: "Le soldat ardent", num: "sg" },
+                { lat: "Civis fortis", fr: "Le citoyen courageux", num: "sg" },
+                { lat: "Duces fortes", fr: "Les chefs courageux", num: "pl" },
+                { lat: "Milites fortes", fr: "Les soldats courageux", num: "pl" },
+                { lat: "Milites acres", fr: "Les soldats ardents", num: "pl" }
+            ],
+            shortAdjPreds: [
+                { latSg: "omnes cives vocat.", latPl: "omnes cives vocant.", frSg: "appelle tous les citoyens.", frPl: "appellent tous les citoyens.", obj: "omnes cives", objFr: "tous les citoyens", objRole: "Acc. m. pl. (Adj. 2e cl.)", vbSg: "vocat", vbPl: "vocant", vbFr: "appelle(nt)", vbRole: "Présent" },
+                { latSg: "omnes milites monet.", latPl: "omnes milites monent.", frSg: "avertit tous les soldats.", frPl: "avertissent tous les soldats.", obj: "omnes milites", objFr: "tous les soldats", objRole: "Acc. m. pl. (Adj. 2e cl.)", vbSg: "monet", vbPl: "monent", vbFr: "avertit / avertissent", vbRole: "Présent" },
+                { latSg: "ingentia arma capit.", latPl: "ingentia arma capiunt.", frSg: "prend d'immenses armes.", frPl: "prennent d'immenses armes.", obj: "ingentia arma", objFr: "d'immenses armes", objRole: "Acc. n. pl. (Adj. 2e cl.)", vbSg: "capit", vbPl: "capiunt", vbFr: "prend / prennent", vbRole: "Présent" },
+                { latSg: "omnia pericula non timet.", latPl: "omnia pericula non timent.", frSg: "ne craint pas tous les dangers.", frPl: "ne craignent pas tous les dangers.", obj: "omnia pericula", objFr: "tous les dangers", objRole: "Acc. n. pl. (Adj. 2e cl.)", vbSg: "non timet", vbPl: "non timent", vbFr: "ne craint / craignent pas", vbRole: "Présent" },
+                { latSg: "hostem ingentem vincit.", latPl: "hostem ingentem vincunt.", frSg: "vainc un ennemi immense.", frPl: "vainquent un ennemi immense.", obj: "hostem ingentem", objFr: "un ennemi immense", objRole: "Acc. m. sg. (Adj. 2e cl.)", vbSg: "vincit", vbPl: "vincunt", vbFr: "vainc / vainquent", vbRole: "Présent" },
+                { latSg: "ingentem exercitum parat.", latPl: "ingentem exercitum parant.", frSg: "prépare une immense armée.", frPl: "préparent une immense armée.", obj: "ingentem exercitum", objFr: "une immense armée", objRole: "Acc. m. sg. (Adj. 2e cl.)", vbSg: "parat", vbPl: "parant", vbFr: "prépare(nt)", vbRole: "Présent" },
+                { latSg: "omnes hostes superat.", latPl: "omnes hostes superant.", frSg: "surpasse tous les ennemis.", frPl: "surpassent tous les ennemis.", obj: "omnes hostes", objFr: "tous les ennemis", objRole: "Acc. m. pl. (Adj. 2e cl.)", vbSg: "superat", vbPl: "superant", vbFr: "surpasse(nt) / vainc", vbRole: "Présent" }
+            ],
+
+            /* Mini-thèmes guidés (Français -> Latin) pour Mode 2 Complet */
+            miniThemes: [
+                { fr: "avec le soldat courageux", expected: "cum milite forti", accepted: ["cum milite forti", "cum forti milite", "milite forti", "forti milite"], bank: "cum (avec + abl.) • miles, militis • fortis, forte", hint: "Ablatif sg. de <em>miles</em> = <em>milite</em> ; 2e classe abl. sg. en <strong>-i</strong> → <em>forti</em>." },
+                { fr: "de tous les soldats", expected: "omnium militum", accepted: ["omnium militum", "militum omnium"], bank: "omnis, omne • miles, militis", hint: "Génitif pluriel de la 2e classe en <strong>-ium</strong> → <em>omnium</em> ; <em>miles</em> au gén. pl. = <em>militum</em>." },
+                { fr: "des chefs immenses", expected: "ducum ingentium", accepted: ["ducum ingentium", "ingentium ducum"], bank: "dux, ducis • ingens, ingentis", hint: "Génitif pluriel : <em>ducum</em> + radical <em>ingent-</em> + <strong>-ium</strong> → <em>ingentium</em>." },
+                { fr: "tous les dangers", expected: "omnia pericula", accepted: ["omnia pericula", "pericula omnia"], bank: "omnis, omne • periculum, periculi (n.)", hint: "Neutre pluriel (nom./acc.) de la 2e classe en <strong>-ia</strong> → <em>omnia pericula</em>." },
+                { fr: "le soldat combattant", expected: "miles pugnans", accepted: ["miles pugnans", "pugnans miles"], bank: "miles, militis • pugnare (part. prés.)", hint: "Nominatif sg. : <em>miles</em> + participe présent de <em>pugnare</em> → <em>pugnans</em>." },
+                { fr: "le chef désirant", expected: "dux cupiens", accepted: ["dux cupiens", "cupiens dux"], bank: "dux, ducis • cupere (3e mixte, part. prés.)", hint: "3e conj. mixte : participe présent en <strong>-iens</strong> → <em>dux cupiens</em>." },
+                { fr: "avec le chef combattant (emploi verbal)", expected: "duce pugnante", accepted: ["duce pugnante", "pugnante duce"], bank: "dux, ducis (abl.) • pugnare (part. prés. verbal)", hint: "Ablatif absolu / emploi verbal : le participe présent prend <strong>-e</strong> → <em>duce pugnante</em>." },
+                { fr: "un combat ardent", expected: "acre proelium", accepted: ["acre proelium", "proelium acre"], bank: "acer, acris, acre • proelium, proelii (n.)", hint: "Neutre sg. de <em>acer, acris, acre</em> → <em>acre</em>." },
+                { fr: "d'immenses armes", expected: "ingentia arma", accepted: ["ingentia arma", "arma ingentia"], bank: "ingens, ingentis • arma, armorum (n. pl.)", hint: "<em>arma</em> est neutre pluriel → <em>ingentia arma</em>." },
+                { fr: "avec tous les soldats", expected: "omnibus militibus", accepted: ["omnibus militibus", "militibus omnibus", "cum omnibus militibus", "cum militibus omnibus"], bank: "omnis, omne • miles, militis", hint: "Ablatif pluriel en <strong>-ibus</strong> → <em>omnibus militibus</em>." }
+            ]
+        };
+
+        /* =====================================================================
+           MOTEUR COMBINATOIRE : ProceduralEngine4eJ7 (v2)
+           ===================================================================== */
+        class ProceduralEngine4eJ7 {
+            constructor(data, bank) {
+                this.data = data;
+                this.bank = bank;
+                this.history = { qcm: [], saisie: [], version: [] };
+                this.maxHistory = { qcm: 40, saisie: 30, version: 30 };
+                this.activeBlacklist = null;
+            }
+
+            setBlacklist(setObj) {
+                this.activeBlacklist = setObj;
+            }
+
+            remember(bucket, key) {
+                const list = this.history[bucket];
+                list.push(key);
+                const limit = this.maxHistory[bucket] || 25;
+                if (list.length > limit) list.shift();
+            }
+
+            generateUnique(bucket, generatorFn, maxTries = 60) {
+                let candidate = null;
+                for (let i = 0; i < maxTries; i++) {
+                    candidate = generatorFn();
+                    const key = candidate.uid;
+                    const inBlacklist = this.activeBlacklist && this.activeBlacklist.has(key);
+                    const inSharedKey = this.activeBlacklist && candidate.dedupKey && this.activeBlacklist.has(candidate.dedupKey);
+                    if (!inBlacklist && !inSharedKey && !this.history[bucket].includes(key)) {
+                        this.remember(bucket, key);
+                        if (this.activeBlacklist) {
+                            this.activeBlacklist.add(key);
+                            if (candidate.dedupKey) this.activeBlacklist.add(candidate.dedupKey);
+                        }
+                        return candidate;
+                    }
+                }
+                this.remember(bucket, candidate.uid);
+                if (this.activeBlacklist) {
+                    this.activeBlacklist.add(candidate.uid);
+                    if (candidate.dedupKey) this.activeBlacklist.add(candidate.dedupKey);
+                }
+                return candidate;
+            }
+
+            generateAdjAccordItem() {
+                const nounKeys = Object.keys(this.data.nounForms);
+                const nKey = pick(nounKeys);
+                const nObj = this.data.nounForms[nKey];
+                const adjKey = pick(nObj.adjs);
+                const aObj = this.data.adjLex[adjKey];
+                const validCases = CASE_META.filter(c => {
+                    if (nObj.plOnly && c.num === "sg") return false;
+                    if (c.animateOnly && nObj.gender === "n") return false;
+                    if (c.inanimateOnly && nObj.gender !== "n") return false;
+                    if (adjKey === "omnis" && nObj.plOnly && c.num === "sg") return false;
+                    return true;
+                });
+                const casObj = pick(validCases);
+                const nounLat = nObj[casObj.num][casObj.key];
+                const form = declineAdj2(adjKey, nObj.gender, casObj.num, casObj.key);
+                const nounDisplay = `${casObj.prepLat}${nounLat}`;
+                const phrase = `${casObj.prepLat}${nounLat} ${form}`;
+                const altPhrases = [
+                    form,
+                    `${nounLat} ${form}`,
+                    `${form} ${nounLat}`,
+                    `${casObj.prepLat}${nounLat} ${form}`,
+                    `${casObj.prepLat}${form} ${nounLat}`
+                ];
+                const gLabel = nObj.gender === "m" ? "masc." : nObj.gender === "f" ? "fém." : "neutre";
+                const casLabel = `${casObj.label.replace(/ (sg|pl)\./, "")} ${gLabel} ${casObj.num}.`;
+                const fr = formatFrenchNP(adjKey, nObj, casObj.num, casObj.prepFr);
+                const distractors = buildAdjDistractors(adjKey, form, nObj.gender, casObj.num, casObj.key);
+                const hint = buildAdjHint(adjKey, nObj.gender, casObj.num, casObj.key, form);
+                return { adj: aObj.entry, adjKey, nKey, nounDisplay, cas: casLabel, form, phrase, altPhrases, fr, distractors, hint };
+            }
+
+            generateVocabQcm() {
+                const cat = pick(["noun", "adj", "verb"]);
+                const dir = pick(["la2fr", "fr2la"]);
+                if (cat === "noun") {
+                    const n = pick(this.data.nouns);
+                    const others = shuffle(this.data.nouns.filter(x => x.lemma !== n.lemma)).slice(0, 3);
+                    if (dir === "la2fr") {
+                        const opts = shuffle([n.frSg, ...others.map(o => o.frSg)]);
+                        return {
+                            uid: `qcm4j7:voc:n:${n.lemma}:la2fr`,
+                            dedupKey: `voc:n:${n.lemma}`,
+                            tag: "Lexique Jalon 7 • Latin → Français",
+                            question: `Que signifie le nom <span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender})&nbsp;?`,
+                            options: opts,
+                            answer: opts.indexOf(n.frSg),
+                            explanation: `<span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender}) signifie <strong>${n.frSg}</strong>.`
+                        };
+                    }
+                    const correct = `${n.lemma}, ${n.gen} (${n.gender})`;
+                    const opts = shuffle([correct, ...others.map(o => `${o.lemma}, ${o.gen} (${o.gender})`)]);
+                    return {
+                        uid: `qcm4j7:voc:n:${n.lemma}:fr2la`,
+                        dedupKey: `voc:n:${n.lemma}`,
+                        tag: "Lexique Jalon 7 • Français → Latin",
+                        question: `Quel nom latin signifie «&nbsp;<strong>${n.frSg}</strong>&nbsp;»&nbsp;?`,
+                        options: opts,
+                        answer: opts.indexOf(correct),
+                        explanation: `«&nbsp;${n.frSg}&nbsp;» se dit <span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender}).`
+                    };
+                }
+                if (cat === "adj") {
+                    const a = pick(this.data.adjectives);
+                    const others = shuffle(this.data.adjectives.filter(x => x.entry !== a.entry)).slice(0, 3);
+                    if (dir === "la2fr") {
+                        const opts = shuffle([a.fr, ...others.map(o => o.fr)]);
+                        return {
+                            uid: `qcm4j7:voc:a:${a.entry}:la2fr`,
+                            dedupKey: `voc:a:${a.entry}`,
+                            tag: "Lexique Jalon 7 • Latin → Français",
+                            question: `Que signifie l'adjectif <span class="latin">${a.entry}</span> (${a.type})&nbsp;?`,
+                            options: opts,
+                            answer: opts.indexOf(a.fr),
+                            explanation: `<span class="latin">${a.entry}</span> (${a.type}) signifie <strong>${a.fr}</strong>.`
+                        };
+                    }
+                    const opts = shuffle([a.entry, ...others.map(o => o.entry)]);
+                    return {
+                        uid: `qcm4j7:voc:a:${a.entry}:fr2la`,
+                        dedupKey: `voc:a:${a.entry}`,
+                        tag: "Lexique Jalon 7 • Français → Latin",
+                        question: `Quel adjectif de la 2<sup>e</sup> classe signifie «&nbsp;<strong>${a.fr}</strong>&nbsp;»&nbsp;?`,
+                        options: opts,
+                        answer: opts.indexOf(a.entry),
+                        explanation: `«&nbsp;${a.fr}&nbsp;» se dit <span class="latin">${a.entry}</span> (${a.type}).`
+                    };
+                }
+                const v = pick(this.data.verbs);
+                const others = shuffle(this.data.verbs.filter(x => x.inf !== v.inf)).slice(0, 3);
+                if (dir === "la2fr") {
+                    const opts = shuffle([v.frInf, ...others.map(o => o.frInf)]);
+                    return {
+                        uid: `qcm4j7:voc:v:${v.inf}:la2fr`,
+                        dedupKey: `voc:v:${v.inf}`,
+                        tag: "Lexique Jalon 7 • Latin → Français",
+                        question: `Que signifie le verbe <span class="latin">${v.inf}</span> (${v.conj})&nbsp;?`,
+                        options: opts,
+                        answer: opts.indexOf(v.frInf),
+                        explanation: `<span class="latin">${v.inf}</span> (${v.conj}, part. prés. <em>${v.nom}</em>) signifie <strong>${v.frInf}</strong>.`
+                    };
+                }
+                const opts = shuffle([v.inf, ...others.map(o => o.inf)]);
+                return {
+                    uid: `qcm4j7:voc:v:${v.inf}:fr2la`,
+                    dedupKey: `voc:v:${v.inf}`,
+                    tag: "Lexique Jalon 7 • Français → Latin",
+                    question: `Quel infinitif latin signifie «&nbsp;<strong>${v.frInf}</strong>&nbsp;»&nbsp;?`,
+                    options: opts,
+                    answer: opts.indexOf(v.inf),
+                    explanation: `«&nbsp;${v.frInf}&nbsp;» se dit <span class="latin">${v.inf}</span> (${v.conj}).`
+                };
+            }
+
+            nextQcm() {
+                return this.generateUnique("qcm", () => {
+                    const roll = randInt(100);
+                    let type = "adj_accord";
+                    if (roll < 24) type = "adj_accord";
+                    else if (roll < 42) type = "part_form";
+                    else if (roll < 56) type = "part_sens";
+                    else if (roll < 72) type = "part_context";
+                    else if (roll < 86) type = "vocab";
+                    else type = "civ";
+
+                    if (type === "civ") {
+                        const c = pick(this.data.civQuestions);
+                        const correctText = c.options[c.answer];
+                        const opts = shuffle(c.options);
+                        return {
+                            uid: `qcm4j7:${c.uid}`,
+                            dedupKey: c.uid,
+                            tag: "Civilisation • Armée romaine & Conquête de l'Italie",
+                            question: c.question,
+                            options: opts,
+                            answer: opts.indexOf(correctText),
+                            explanation: c.explanation
+                        };
+                    }
+
+                    if (type === "vocab") {
+                        return this.generateVocabQcm();
+                    }
+
+                    if (type === "adj_accord") {
+                        const item = this.generateAdjAccordItem();
+                        const options = shuffle([item.form, ...item.distractors]);
+                        return {
+                            uid: `qcm4j7:adj:${item.phrase}:${item.cas}`,
+                            dedupKey: `adj:${item.phrase}`,
+                            tag: `Adjectifs 2e classe • ${item.cas}`,
+                            question: `Accorde l'adjectif <span class="latin">${item.adj}</span> avec <span class="latin">${item.nounDisplay}</span> (${item.cas})&nbsp;:`,
+                            options,
+                            answer: options.indexOf(item.form),
+                            explanation: `<span class="latin">${item.phrase}</span> (${item.fr}). ${item.hint}`
+                        };
+                    }
+
+                    if (type === "part_form") {
+                        const v = pick(this.data.verbs);
+                        const correct = `${v.nom}, ${v.gen}`;
+                        const options = shuffle([correct, ...v.traps]);
+                        return {
+                            uid: `qcm4j7:pform:${v.inf}`,
+                            dedupKey: `verb:${v.inf}`,
+                            tag: `Formation du Participe Présent • ${v.conj}`,
+                            question: `Quel est le participe présent (Nom. / Gén. sg.) de <span class="latin">${v.inf}</span> (${v.frInf}, ${v.conj})&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${v.inf}</span> (${v.conj}) prend la voyelle <strong>${v.voyelle}</strong> + <em>-ns, -ntis</em> → <span class="latin">${correct}</span> (« ${v.frPart} »).`
+                        };
+                    }
+
+                    if (type === "part_sens") {
+                        const v = pick(this.data.verbs);
+                        const others = shuffle(this.data.verbs.filter(x => x.inf !== v.inf)).slice(0, 3);
+                        const correct = `${v.frPart} (de ${v.inf})`;
+                        const distractors = others.map(o => `${o.frPart} (de ${o.inf})`);
+                        const options = shuffle([correct, ...distractors]);
+                        return {
+                            uid: `qcm4j7:psens:${v.inf}`,
+                            dedupKey: `verb:${v.inf}`,
+                            tag: "Reconnaître un Participe Présent",
+                            question: `Que signifie le participe présent <span class="latin">${v.nom}, ${v.gen}</span>&nbsp;?`,
+                            options,
+                            answer: options.indexOf(correct),
+                            explanation: `<span class="latin">${v.nom}, ${v.gen}</span> est le participe présent de <em>${v.inf}</em> (${v.conj}) : <strong>${v.frPart}</strong>.`
+                        };
+                    }
+
+                    const pc = pick(this.data.partContextItems);
+                    const opts = shuffle(pc.options);
+                    return {
+                        uid: `qcm4j7:${pc.uid}`,
+                        dedupKey: pc.uid,
+                        tag: "Syntaxe • Participe Présent & 2e classe",
+                        question: pc.sentence.includes("Quelle") || pc.sentence.includes("Lequel")
+                            ? pc.sentence
+                            : `Comment traduire le participe présent souligné dans&nbsp;: <span class="latin">${pc.sentence}</span>`,
+                        options: opts,
+                        answer: opts.indexOf(pc.answer),
+                        explanation: pc.explanation
+                    };
+                });
+            }
+
+            nextSaisie(level = "essentiel") {
+                return this.generateUnique("saisie", () => {
+                    if (level === "complet") {
+                        const roll = randInt(10);
+                        if (roll < 2) {
+                            const mt = pick(this.bank.miniThemes);
+                            return {
+                                uid: `saisie4j7:mt:${mt.expected}`,
+                                dedupKey: `mt:${mt.expected}`,
+                                tag: "Thème guidé • Participe & 2e classe",
+                                prompt: `Traduis en latin&nbsp;: «&nbsp;<strong>${mt.fr}</strong>&nbsp;»`,
+                                bank: mt.bank,
+                                expected: mt.expected,
+                                accepted: mt.accepted,
+                                hint: mt.hint,
+                                explanation: `Forme attendue&nbsp;: <span class="latin">${mt.expected}</span>. ${mt.hint}`
+                            };
+                        }
+                        const v = pick(this.data.verbs);
+                        const stem = v.gen.replace(/is$/, "");
+                        if (roll < 5) {
+                            const expected = `${v.nom}, ${v.gen}`;
+                            return {
+                                uid: `saisie4j7:pp:${v.inf}:pair`,
+                                dedupKey: `verb:${v.inf}`,
+                                tag: `Participe Présent • ${v.conj}`,
+                                prompt: `Donne le <strong>nominatif et le génitif singulier</strong> du participe présent de <span class="latin">${v.inf}</span> (${v.frInf}, ${v.conj}) — ex.&nbsp;<em>pugnans, pugnantis</em>&nbsp;:`,
+                                expected,
+                                accepted: [expected, `${v.nom} ${v.gen}`],
+                                hint: `${v.conj} : radical du présent + voyelle <strong>${v.voyelle}</strong> + <strong>-ns, -ntis</strong>.`,
+                                explanation: `<span class="latin">${v.inf}</span> (${v.conj}) → <span class="latin">${expected}</span> (« ${v.frPart} »).`
+                            };
+                        }
+                        const cases = [
+                            { cas: "Accusatif masc./fém. sg.", form: stem + "em", rule: "radical en <em>-nt-</em> + <strong>-em</strong>" },
+                            { cas: "Datif sg.", form: stem + "i", rule: "radical en <em>-nt-</em> + <strong>-i</strong>" },
+                            { cas: "Ablatif sg. (emploi verbal)", form: stem + "e", rule: "en emploi verbal, ablatif sg. en <strong>-e</strong> (<em>duce pugnante</em>)" },
+                            { cas: "Ablatif sg. (emploi adjectival)", form: stem + "i", rule: "en emploi adjectival, ablatif sg. en <strong>-i</strong> (modèle <em>ingenti</em>)" },
+                            { cas: "Nominatif / Accusatif masc./fém. pl.", form: stem + "es", rule: "radical en <em>-nt-</em> + <strong>-es</strong>" },
+                            { cas: "Nominatif / Accusatif neutre pl.", form: stem + "ia", rule: "neutre pluriel en <strong>-ia</strong>" },
+                            { cas: "Génitif pl.", form: stem + "ium", rule: "génitif pluriel en <strong>-ium</strong>" },
+                            { cas: "Datif / Ablatif pl.", form: stem + "ibus", rule: "datif / ablatif pluriel en <strong>-ibus</strong>" }
+                        ];
+                        const chosen = pick(cases);
+                        return {
+                            uid: `saisie4j7:pp:${v.inf}:${chosen.cas}`,
+                            dedupKey: `pp:${v.inf}:${chosen.cas}`,
+                            tag: `Décliner le Participe Présent • ${v.conj}`,
+                            prompt: `Mets le participe présent de <span class="latin">${v.inf}</span> (${v.frInf}) au <strong>${chosen.cas}</strong>&nbsp;:`,
+                            expected: chosen.form,
+                            accepted: [chosen.form],
+                            hint: `Participe présent de <em>${v.inf}</em> : <em>${v.nom}, ${v.gen}</em> → ${chosen.rule}.`,
+                            explanation: `Sur <span class="latin">${v.nom}, ${v.gen}</span>, au ${chosen.cas}, on obtient <span class="latin">${chosen.form}</span>.`
+                        };
+                    }
+
+                    const item = this.generateAdjAccordItem();
+                    return {
+                        uid: `saisie4j7:adj:${item.phrase}:${item.cas}`,
+                        dedupKey: `adj:${item.phrase}`,
+                        tag: `Adjectifs 2e classe • ${item.cas}`,
+                        prompt: `Accorde <span class="latin">${item.adj}</span> avec <span class="latin">${item.nounDisplay}</span> au <strong>${item.cas}</strong> (tape l'adjectif accordé ou le groupe complet)&nbsp;:`,
+                        expected: item.form,
+                        accepted: item.altPhrases,
+                        hint: item.hint,
+                        explanation: `Au ${item.cas}, on obtient <span class="latin">${item.phrase}</span> (${item.fr}).`
+                    };
+                });
+            }
+
+            generateVersionFamilyA() {
+                const subj = pick(this.bank.subjects);
+                const adjKey = pick(subj.adjs);
+                const adjObj = this.bank.adjLabels[adjKey];
+
+                const compatParts = this.bank.partPhrasesNom.filter(p => {
+                    if (p.allowSubj && !p.allowSubj.includes(subj.key)) return false;
+                    if (p.noBraveAdj && (adjKey === "fortis" || adjKey === "fortes" || adjKey === "acer" || adjKey === "acres")) return false;
+                    if (p.objKey === subj.key || (p.objKey === "civis" && subj.key.startsWith("civ"))) return false;
+                    return true;
+                });
+                const part = pick(compatParts);
+
+                const compatPreds = this.bank.predicates.filter(pr => {
+                    if (pr.allowSubj && !pr.allowSubj.includes(subj.key)) return false;
+                    if (pr.verbKey === part.verbKey) return false;
+                    if (pr.objKey === part.objKey) return false;
+                    return true;
+                });
+                const pred = pick(compatPreds);
+
+                const n = subj.num;
+                const latSubj = adjKey ? (adjKey === "omnes" ? `Omnes ${subj.lat.toLowerCase()}` : `${subj.lat} ${adjKey}`) : subj.lat;
+                const latPart = n === "sg" ? part.latSg : part.latPl;
+                const latPred = n === "sg" ? pred.latSg : pred.latPl;
+                const latin = `${latSubj}, ${latPart}, ${latPred}`;
+
+                let frSubj = subj.fr;
+                if (adjKey) {
+                    if (adjObj.pre) frSubj = `${adjObj.fr} ${subj.fr}`;
+                    else frSubj = `${subj.fr} ${adjObj.fr}`;
+                }
+                const capSubj = frSubj.charAt(0).toUpperCase() + frSubj.slice(1);
+                const relClause = pred.tense === "past"
+                    ? (n === "sg" ? part.relPastSg : part.relPastPl)
+                    : (n === "sg" ? part.relPresSg : part.relPresPl);
+                const frPred = n === "sg" ? pred.frSg : pred.frPl;
+                const ref = `${capSubj}, ${part.partFr}, ${frPred}`;
+
+                const alts = [
+                    `${frSubj} ${part.partFr} ${frPred}`,
+                    `${frSubj} ${relClause} ${frPred}`,
+                    `${frSubj} en ${part.partFr} ${frPred}`
+                ];
+
+                const tokens = [
+                    { display: latSubj, role: `Nom. m. ${n}. (Sujet${adjKey ? " + Adj. 2e cl." : ""})`, type: "nom" },
+                    ...part.tokens(n),
+                    ...pred.tokens(n)
+                ];
+
+                const vocabMap = new Map();
+                const baseVocab = [
+                    { mot: subj.lat.toLowerCase(), sens: subj.fr },
+                    ...(adjKey ? [{ mot: adjKey, sens: adjObj.fr }] : []),
+                    ...part.vocab,
+                    ...pred.vocab
+                ];
+                baseVocab.forEach(v => vocabMap.set(v.mot, v));
+
+                return {
+                    uid: `ver4j7:genA:${latin}`,
+                    dedupKey: `ver:${latin}`,
+                    latin,
+                    reference: ref,
+                    tokens,
+                    alts,
+                    vocab: Array.from(vocabMap.values()),
+                    isParticiple: true
+                };
+            }
+
+            generateVersionFamilyB() {
+                const frame = pick(this.bank.perceptFrames);
+                const compatObjs = this.bank.accObjects.filter(o => !(frame.auditive && (o.key === "hostes" || o.key === "exercitum")));
+                const obj = pick(compatObjs);
+                const adjKey = pick(obj.adjs);
+
+                const compatParts = this.bank.partPhrasesAcc.filter(p => {
+                    if (!p.allowObj.includes(obj.key)) return false;
+                    if (frame.auditive && !p.auditive) return false;
+                    return true;
+                });
+                const part = pick(compatParts);
+
+                const n = obj.num;
+                const latObj = adjKey ? (adjKey === "omnes" ? `omnes ${obj.lat}` : `${obj.lat} ${adjKey}`) : obj.lat;
+                const latPart = n === "sg" ? part.latSg : part.latPl;
+                const latin = `${frame.lat} ${latObj} ${latPart}.`;
+
+                let frObj = obj.fr;
+                if (adjKey) {
+                    const adjFrMap = {
+                        fortem: "courageux", fortes: "courageux",
+                        acrem: "ardent", acres: "ardents",
+                        ingentem: "immense", ingentes: "immenses",
+                        omnes: "tous"
+                    };
+                    if (adjKey === "omnes") frObj = `tous ${obj.fr}`;
+                    else if (adjKey === "ingentem" && obj.key === "exercitum") frObj = "une immense armée";
+                    else if (adjKey === "fortem" && obj.key === "exercitum") frObj = "une armée courageuse";
+                    else if (adjKey === "acrem" && obj.key === "exercitum") frObj = "une armée ardente";
+                    else if (adjKey === "ingentes" && obj.key === "hostes") frObj = "d'immenses ennemis";
+                    else frObj = `${obj.fr} ${adjFrMap[adjKey]}`;
+                }
+
+                const relClause = n === "sg" ? part.relSg : part.relPl;
+                const ref = `${frame.fr} ${frObj} ${part.partFr}.`;
+                const alts = [
+                    `${frame.fr} ${frObj} ${part.partFr}`,
+                    `${frame.fr} ${frObj} ${relClause}`,
+                    `${frame.fr} ${frObj.replace(/^les /, "des ")} ${part.partFr}`,
+                    `${frame.fr} ${frObj.replace(/^les /, "des ")} ${relClause}`
+                ];
+
+                const tokens = [
+                    { display: frame.lat, role: frame.role, type: "verbe" },
+                    { display: latObj, role: `Acc. m. ${n}. (C.O.D.${adjKey ? " + Adj." : ""})`, type: "acc" },
+                    { display: part.compLat, role: part.compRole, type: part.compLat.includes(" ") ? "comp" : "acc" },
+                    { display: latPart.split(" ").pop(), role: `Part. prés. acc. m. ${n}.`, type: "verbe" }
+                ];
+                if (part.compLat === "ad urbem") tokens[2].type = "comp";
+
+                const vocab = [
+                    { mot: frame.lat, sens: frame.fr.toLowerCase() },
+                    { mot: obj.lat, sens: obj.fr },
+                    ...part.vocab
+                ];
+
+                return {
+                    uid: `ver4j7:genB:${latin}`,
+                    dedupKey: `ver:${latin}`,
+                    latin,
+                    reference: ref,
+                    tokens,
+                    alts,
+                    vocab,
+                    isParticiple: true
+                };
+            }
+
+            generateVersionFamilyC() {
+                const subj = pick(this.bank.shortAdjSubjects);
+                const pred = pick(this.bank.shortAdjPreds);
+                const n = subj.num;
+                const latPred = n === "sg" ? pred.latSg : pred.latPl;
+                const frPred = n === "sg" ? pred.frSg : pred.frPl;
+                const latin = `${subj.lat} ${latPred}`;
+                const ref = `${subj.fr} ${frPred}`;
+                const tokens = [
+                    { display: subj.lat, role: `Nom. m. ${n}. (Adj. 2e classe)`, type: "nom" },
+                    { display: pred.obj, role: pred.objRole, type: "acc" },
+                    { display: n === "sg" ? pred.vbSg : pred.vbPl, role: `${pred.vbRole} 3e ${n}.`, type: "verbe" }
+                ];
+                return {
+                    uid: `ver4j7:genC:${latin}`,
+                    dedupKey: `ver:${latin}`,
+                    latin,
+                    reference: ref,
+                    tokens,
+                    alts: [ref],
+                    vocab: [
+                        { mot: subj.lat, sens: subj.fr.toLowerCase() },
+                        { mot: pred.obj, sens: pred.objFr },
+                        { mot: n === "sg" ? pred.vbSg : pred.vbPl, sens: pred.vbFr }
+                    ],
+                    isParticiple: false
+                };
+            }
+
+            nextVersion(difficulty = "mixte") {
+                return this.generateUnique("version", () => {
+                    let obj = null;
+                    if (difficulty === "simple") {
+                        const r = randInt(100);
+                        if (r < 22) {
+                            const item = pick(this.data.simpleTemplates);
+                            obj = { uid: `ver4j7:crsS:${item.latin}`, dedupKey: `ver:${item.latin}`, latin: item.latin, reference: item.fr, tokens: item.tokens, alts: item.alts, vocab: item.vocab, isParticiple: true };
+                        } else if (r < 60) {
+                            obj = this.generateVersionFamilyC();
+                        } else {
+                            obj = this.generateVersionFamilyB();
+                        }
+                    } else if (difficulty === "complet") {
+                        const r = randInt(100);
+                        if (r < 20) {
+                            const item = pick(this.data.fixedSentences);
+                            obj = { uid: `ver4j7:crsC:${item.latin}`, dedupKey: `ver:${item.latin}`, latin: item.latin, reference: item.fr, tokens: item.tokens, alts: item.alts, vocab: item.vocab, isParticiple: true };
+                        } else if (r < 80) {
+                            obj = this.generateVersionFamilyA();
+                        } else {
+                            obj = this.generateVersionFamilyB();
+                        }
+                    } else {
+                        const r = randInt(100);
+                        if (r < 12) {
+                            const item = pick(this.data.simpleTemplates);
+                            obj = { uid: `ver4j7:crsS:${item.latin}`, dedupKey: `ver:${item.latin}`, latin: item.latin, reference: item.fr, tokens: item.tokens, alts: item.alts, vocab: item.vocab, isParticiple: true };
+                        } else if (r < 22) {
+                            const item = pick(this.data.fixedSentences);
+                            obj = { uid: `ver4j7:crsC:${item.latin}`, dedupKey: `ver:${item.latin}`, latin: item.latin, reference: item.fr, tokens: item.tokens, alts: item.alts, vocab: item.vocab, isParticiple: true };
+                        } else if (r < 62) {
+                            obj = this.generateVersionFamilyA();
+                        } else if (r < 85) {
+                            obj = this.generateVersionFamilyB();
+                        } else {
+                            obj = this.generateVersionFamilyC();
+                        }
+                    }
+
+                    const validCanonical = new Set([canonicalizeFr(obj.reference), ...obj.alts.map(canonicalizeFr)]);
+                    return { ...obj, validCanonical };
+                });
+            }
+
+            evaluateVersion(sentenceObj, userRaw) {
+                const rawNorm = normalizeFr(userRaw);
+                const userCanon = canonicalizeFr(userRaw);
+                if (sentenceObj.validCanonical.has(userCanon)) {
+                    return { status: "ok", minorTypo: false };
+                }
+
+                // Distance de Levenshtein (tolère 1 à 2 fautes de frappe mineures)
+                let bestDist = Infinity;
+                let bestRefLen = 1;
+                for (const target of sentenceObj.validCanonical) {
+                    const d = levenshtein(userCanon, target);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestRefLen = Math.max(target.length, 1);
+                    }
+                }
+                const maxTypo = bestRefLen >= 18 ? 2 : 1;
+                if (bestDist <= maxTypo) {
+                    return {
+                        status: "ok",
+                        minorTypo: true,
+                        message: "Petite faute de frappe tolérée — relis bien la forme de référence ci-dessous."
+                    };
+                }
+
+                // Détection ciblée du participe passé / passif à la place du participe présent
+                if (sentenceObj.isParticiple && /\b(?:ayant|etant|combattu|defendu|appele|averti|vaincu|pris|desire|ecoute|attaque|vu)\b/.test(rawNorm)) {
+                    return {
+                        status: "warn",
+                        message: "Attention à la valeur du <strong>participe présent</strong> latin (<em>-ns / -nt-</em>)&nbsp;: il est toujours <strong>actif et simultané</strong> («&nbsp;X-ant&nbsp;», «&nbsp;qui X&nbsp;»), et non passé ni passif («&nbsp;ayant X&nbsp;», «&nbsp;X-é&nbsp;»)."
+                    };
+                }
+
+                // Presque juste (similarité lexicale élevée)
+                const sim = 1 - bestDist / Math.max(userCanon.length, bestRefLen);
+                if (sim >= 0.78 || (bestDist <= 6 && bestRefLen >= 30)) {
+                    return {
+                        status: "warn",
+                        message: "Ta traduction est très proche&nbsp;! Vérifie l'accord de l'adjectif, le temps du verbe ou le sens exact d'un mot."
+                    };
+                }
+
+                return { status: "err" };
+            }
+        }
+
+        const engine = new ProceduralEngine4eJ7(JALON_DATA, PROCEDURAL_BANK);
+        const sessionStats = { success: 0, streak: 0 };
+        let activeTab = "qcm";
+
+        function recordResult(isCorrect) {
+            if (isCorrect) {
+                sessionStats.success++;
+                sessionStats.streak++;
+            } else {
+                sessionStats.streak = 0;
+            }
+            document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+            document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+        }
+
+        function renderDecodageHTML(tokens) {
+            const pills = tokens.map(t => `
+                <span class="gram-pill ${t.type === "comp" ? "abl" : t.type}">
+                    <span class="gp-word">${t.display}</span>
+                    <span class="gp-role">${t.role}</span>
+                </span>
+            `).join("");
+            return `
+                <div class="decodage-wrap">
+                    <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+                    <div class="decodage-pills">${pills}</div>
+                </div>
+            `;
+        }
+
+        /* Initialisation du Mémo Express (tous les 13 verbes inclus) */
+        function initMemo() {
+            document.getElementById("memo-keys").innerHTML = JALON_DATA.memo.cles.map(c => `
+                <div class="cas-card ${c.type}">
+                    <div class="cas-ending">${c.ending}</div>
+                    <div class="cas-name">${c.name}</div>
+                    <div class="cas-desc">${c.desc}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("memo-table-body").innerHTML = JALON_DATA.declensionTable.map(d => `
+                <tr>
+                    <td><strong>${d.label}</strong></td>
+                    <td class="latin">${d.d1}</td>
+                    <td class="latin">${d.d2}</td>
+                </tr>
+            `).join("");
+
+            const lexHTML = [
+                ...JALON_DATA.nouns.map(n => `<span class="lexique-pill"><span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender})&nbsp;: ${n.frSg}</span>`),
+                ...JALON_DATA.adjectives.map(a => `<span class="lexique-pill"><span class="latin">${a.entry}</span> (${a.type})&nbsp;: ${a.fr}</span>`),
+                ...JALON_DATA.verbs.map(v => `<span class="lexique-pill"><span class="latin">${v.inf}</span> (${v.conj}, <em>${v.nom}</em>)&nbsp;: ${v.frInf}</span>`)
+            ].join("");
+            document.getElementById("memo-lexique").innerHTML = lexHTML;
+
+            const btn = document.getElementById("btn-toggle-memo");
+            const panel = document.getElementById("memo-panel");
+            btn.addEventListener("click", () => {
+                const isOpen = panel.classList.toggle("open");
+                btn.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        /* Initialisation des 4 onglets + focus automatique du champ de saisie */
+        function focusActiveInput() {
+            const selectorMap = {
+                saisie: "#saisie-input",
+                version: "#version-input",
+                defi: "#defi-input"
+            };
+            const sel = selectorMap[activeTab];
+            if (!sel) return;
+            const el = document.querySelector(sel);
+            if (el && !el.disabled) el.focus();
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll(".tab-btn");
+            const panels = document.querySelectorAll(".mode-panel");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.mode;
+                    btns.forEach(b => {
+                        b.classList.toggle("active", b === btn);
+                        b.setAttribute("aria-selected", String(b === btn));
+                    });
+                    panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+                    requestAnimationFrame(focusActiveInput);
+                });
+            });
+        }
+
+        /* =====================================================================
+           MODE 1 : QCM GUIDÉ (COMBINATOIRE)
+           ===================================================================== */
+        let qcmCount = 0;
+        let qcmAnswered = false;
+
+        function renderNextQcm() {
+            qcmCount++;
+            qcmAnswered = false;
+            document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+            engine.setBlacklist(null);
+            const item = engine.nextQcm();
+            const container = document.getElementById("qcm-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.question}</div>
+                    <div class="options-grid">
+                        ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                    </div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const btns = container.querySelectorAll(".option-btn");
+            const fb = document.getElementById("qcm-feedback");
+            const nextBtn = document.getElementById("qcm-next");
+            const kbd = document.getElementById("qcm-kbd");
+
+            btns.forEach((btn, i) => {
+                btn.addEventListener("click", () => {
+                    if (qcmAnswered) return;
+                    qcmAnswered = true;
+                    const isOk = i === item.answer;
+                    btns.forEach((b, j) => {
+                        b.disabled = true;
+                        if (j === item.answer) b.classList.add("correct");
+                    });
+                    if (!isOk) btn.classList.add("wrong");
+
+                    recordResult(isOk);
+                    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                    fb.innerHTML = `
+                        <div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div>
+                        <div>${item.explanation}</div>
+                    `;
+                    nextBtn.style.display = "inline-block";
+                    kbd.style.display = "inline";
+                });
+            });
+
+            nextBtn.addEventListener("click", renderNextQcm);
+        }
+
+        /* =====================================================================
+           MODE 2 : GYMNASTIQUE DES FORMES
+           ===================================================================== */
+        let saisieLevel = "essentiel";
+        let saisieAnswered = false;
+
+        function initSaisieControls() {
+            const btns = document.querySelectorAll("#saisie-level-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    saisieLevel = btn.dataset.level;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextSaisie();
+                });
+            });
+        }
+
+        function renderNextSaisie() {
+            saisieAnswered = false;
+            engine.setBlacklist(null);
+            const item = engine.nextSaisie(saisieLevel);
+            const container = document.getElementById("saisie-container");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">${item.tag}</span>
+                    <div class="question-prompt">${item.prompt}</div>
+                    ${item.bank ? `<div class="sub-context"><strong>Boîte à mots&nbsp;:</strong> ${item.bank}</div>` : ""}
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Tape la forme latine ici..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box">${item.hint}</div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("saisie-input");
+            const checkBtn = document.getElementById("saisie-check");
+            const hintBtn = document.getElementById("saisie-hint-btn");
+            const hintBox = document.getElementById("saisie-hint-box");
+            const fb = document.getElementById("saisie-feedback");
+            const nextBtn = document.getElementById("saisie-next");
+            const kbd = document.getElementById("saisie-kbd");
+
+            hintBtn.addEventListener("click", () => {
+                hintBox.classList.add("visible");
+                hintBtn.disabled = true;
+                input.focus();
+            });
+
+            function validate() {
+                if (saisieAnswered) return;
+                const val = normalizeLatin(input.value);
+                if (!val) { input.focus(); return; }
+
+                saisieAnswered = true;
+                const isOk = item.accepted.some(ans => normalizeLatin(ans) === val);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                hintBtn.disabled = true;
+
+                recordResult(isOk);
+                fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+                fb.innerHTML = `
+                    <div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La forme attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div>
+                    <div>${item.explanation}</div>
+                `;
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            }
+
+            checkBtn.addEventListener("click", validate);
+            nextBtn.addEventListener("click", renderNextSaisie);
+            if (activeTab === "saisie") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 3 : ATELIER VERSION
+           ===================================================================== */
+        let versionDiff = "mixte";
+        let versionAnswered = false;
+
+        function initVersionControls() {
+            const btns = document.querySelectorAll("#version-diff-ctrl .seg-btn");
+            btns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    versionDiff = btn.dataset.diff;
+                    btns.forEach(b => b.classList.toggle("active", b === btn));
+                    renderNextVersion();
+                });
+            });
+        }
+
+        function renderNextVersion() {
+            versionAnswered = false;
+            engine.setBlacklist(null);
+            const item = engine.nextVersion(versionDiff);
+            const container = document.getElementById("version-container");
+            const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="question-tag">Version latine • ${versionDiff === "simple" ? "Simple" : versionDiff === "complet" ? "Complet" : "Mixte"}</span>
+                    <div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div>
+                    <div class="latin-display">${item.latin}</div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab-box"><strong>Vocabulaire&nbsp;:</strong> ${vocabHTML}</div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            `;
+
+            const input = document.getElementById("version-input");
+            const checkBtn = document.getElementById("version-check");
+            const vocabBtn = document.getElementById("version-vocab-btn");
+            const vocabBox = document.getElementById("version-vocab-box");
+            const fb = document.getElementById("version-feedback");
+            const nextBtn = document.getElementById("version-next");
+            const kbd = document.getElementById("version-kbd");
+
+            vocabBtn.addEventListener("click", () => {
+                vocabBox.classList.add("visible");
+                vocabBtn.disabled = true;
+                input.focus();
+            });
+
+            function validate() {
+                if (versionAnswered) return;
+                if (!normalizeFr(input.value)) { input.focus(); return; }
+
+                versionAnswered = true;
+                const res = engine.evaluateVersion(item, input.value);
+                input.disabled = true;
+                checkBtn.disabled = true;
+                vocabBtn.disabled = true;
+
+                recordResult(res.status === "ok");
+                const decodageHTML = renderDecodageHTML(item.tokens);
+
+                if (res.status === "ok") {
+                    fb.className = "feedback-box visible ok";
+                    fb.innerHTML = `
+                        <div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.${res.minorTypo ? " (petite faute de frappe tolérée)" : ""}</div>
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${res.message ? `<div style="margin-top:4px; font-size:0.84rem;">💡 ${res.message}</div>` : ""}
+                        ${decodageHTML}
+                    `;
+                } else if (res.status === "warn") {
+                    fb.className = "feedback-box visible warn";
+                    fb.innerHTML = `
+                        <div class="feedback-title">⚠️ Presque&nbsp;!</div>
+                        <div>${res.message}</div>
+                        <div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                } else {
+                    fb.className = "feedback-box visible err";
+                    fb.innerHTML = `
+                        <div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div>
+                        <div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>
+                        ${decodageHTML}
+                    `;
+                }
+
+                nextBtn.style.display = "inline-block";
+                kbd.style.display = "inline";
+            }
+
+            checkBtn.addEventListener("click", validate);
+            nextBtn.addEventListener("click", renderNextVersion);
+            if (activeTab === "version") input.focus();
+        }
+
+        /* =====================================================================
+           MODE 4 : DÉFI 10 QUESTIONS (DÉDOUBLONNAGE STRICT INTER-MODES)
+           ===================================================================== */
+        const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+
+        function startDefi() {
+            const blacklist = new Set();
+            engine.setBlacklist(blacklist);
+            const list = [];
+            for (let i = 0; i < 4; i++) list.push({ kind: "qcm", data: engine.nextQcm() });
+            for (let i = 0; i < 3; i++) list.push({ kind: "saisie", data: engine.nextSaisie(i === 2 ? "complet" : "essentiel") });
+            for (let i = 0; i < 3; i++) list.push({ kind: "version", data: engine.nextVersion("mixte") });
+            engine.setBlacklist(null);
+
+            defiState.questions = shuffle(list);
+            defiState.idx = 0;
+            defiState.score = 0;
+            defiState.errors = [];
+            renderDefiQuestion();
+        }
+
+        function renderDefiQuestion() {
+            const total = defiState.questions.length;
+            const container = document.getElementById("defi-container");
+
+            if (defiState.idx >= total) {
+                renderDefiSummary();
+                return;
+            }
+
+            const num = defiState.idx + 1;
+            document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+            document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+
+            const qObj = defiState.questions[defiState.idx];
+
+            if (qObj.kind === "qcm") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • QCM (${item.tag})</span>
+                        <div class="question-prompt">${item.question}</div>
+                        <div class="options-grid">
+                            ${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}
+                        </div>
+                    </div>
+                `;
+                container.querySelectorAll(".option-btn").forEach((btn, i) => {
+                    btn.addEventListener("click", () => {
+                        const isOk = i === item.answer;
+                        if (isOk) defiState.score++;
+                        else defiState.errors.push({
+                            question: item.question,
+                            userAnswer: item.options[i],
+                            solution: item.options[item.answer],
+                            explanation: item.explanation
+                        });
+                        defiState.idx++;
+                        renderDefiQuestion();
+                    });
+                });
+            } else if (qObj.kind === "saisie") {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Gymnastique des formes</span>
+                        <div class="question-prompt">${item.prompt}</div>
+                        ${item.bank ? `<div class="sub-context"><strong>Boîte à mots&nbsp;:</strong> ${item.bank}</div>` : ""}
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Tape la forme latine..." autocomplete="off" spellcheck="false">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const isOk = item.accepted.some(ans => normalizeLatin(ans) === normalizeLatin(raw));
+                    if (isOk) defiState.score++;
+                    else defiState.errors.push({
+                        question: item.prompt,
+                        userAnswer: raw,
+                        solution: item.expected,
+                        explanation: item.explanation
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            } else {
+                const item = qObj.data;
+                container.innerHTML = `
+                    <div class="question-card">
+                        <span class="question-tag">Défi • Version (Latin → Français)</span>
+                        <div class="question-prompt">Traduis cette phrase en français&nbsp;:</div>
+                        <div class="latin-display">${item.latin}</div>
+                        <div class="input-row">
+                            <input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off">
+                            <button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button>
+                        </div>
+                    </div>
+                `;
+                const input = document.getElementById("defi-input");
+                document.getElementById("defi-submit").addEventListener("click", () => {
+                    const raw = input.value.trim();
+                    if (!raw) { input.focus(); return; }
+                    const res = engine.evaluateVersion(item, raw);
+                    if (res.status === "ok") defiState.score++;
+                    else defiState.errors.push({
+                        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+                        userAnswer: raw,
+                        solution: item.reference,
+                        explanation: res.status === "warn" && res.message
+                            ? res.message
+                            : "Repère bien les adjectifs de la 2<sup>e</sup> classe (<em>-i, -ium, -ia</em>) et les participes présents en <em>-ns / -nt-</em> (actifs et simultanés : « X-ant », « qui X »)."
+                    });
+                    defiState.idx++;
+                    renderDefiQuestion();
+                });
+                if (activeTab === "defi") input.focus();
+            }
+        }
+
+        function renderDefiSummary() {
+            const score = defiState.score;
+            const total = defiState.questions.length || LIVRET_TOTAL;
+            const livretStatus = syncLivretProgress(score, total);
+            const nextTitleSafe = LIVRET_NEXT_TITLE ? escapeHTML(LIVRET_NEXT_TITLE) : "";
+
+            document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+            document.getElementById("defi-progress-fill").style.width = "100%";
+
+            let honor = "Apprenti Décodeur";
+            let msg = "Tu es sur la bonne voie&nbsp;! Relis tes erreurs ci-dessous puis lance un nouveau défi.";
+            if (score >= 9) {
+                honor = "Maître du Latium 🏆";
+                msg = "Optime&nbsp;! Tu maîtrises parfaitement les adjectifs de la 2<sup>e</sup> classe, le participe présent ainsi que l'armée romaine et la conquête de l'Italie.";
+            } else if (score >= 7) {
+                honor = "Décodeur Confirmé ⭐";
+                msg = "Bene&nbsp;! Très bon résultat, encore un petit effort pour atteindre le sans-faute.";
+            }
+
+            let unlockHTML = "";
+            if (livretStatus.passed) {
+                const unlockVerb = livretStatus.alreadyPassed ? "reste débloqué" : "est désormais débloqué";
+                unlockHTML = `
+                    <div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>🔓 Défi validé (${score}&nbsp;/&nbsp;${total})&nbsp;!</strong> Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${nextTitleSafe}</strong> ${unlockVerb}.
+                    </div>
+                `;
+            } else if (livretStatus.alreadyPassed) {
+                unlockHTML = `
+                    <div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>✅ Jalon déjà validé&nbsp;:</strong> le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${nextTitleSafe}</strong> reste accessible. Tu peux relancer un défi si tu souhaites améliorer ton score.
+                    </div>
+                `;
+            } else {
+                unlockHTML = `
+                    <div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;">
+                        <strong>🔒 Jalon suivant encore verrouillé&nbsp;:</strong> il faut obtenir au moins <strong>${LIVRET_SEUIL}&nbsp;/&nbsp;10</strong> au défi final pour débloquer le <strong>Jalon ${LIVRET_JALON_ID + 1} (${nextTitleSafe})</strong>.
+                    </div>
+                `;
+            }
+
+            const nextBtnHTML = (LIVRET_NEXT_FILE && (livretStatus.passed || livretStatus.alreadyPassed))
+                ? `<a href="${LIVRET_NEXT_FILE}" class="btn btn-primary">Jalon ${LIVRET_JALON_ID + 1}&nbsp;: ${nextTitleSafe} ➜</a>`
+                : "";
+
+            const errorsHTML = defiState.errors.length === 0
+                ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+                : `
+                    <div class="errors-list">
+                        <h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>
+                        ${defiState.errors.map(err => `
+                            <div class="error-recap-card">
+                                <div class="er-q">${err.question}</div>
+                                <div class="er-user">Ta réponse&nbsp;: ${escapeHTML(err.userAnswer)}</div>
+                                <div class="er-sol">Bonne réponse&nbsp;: ${err.solution}</div>
+                                <div class="er-exp">💡 ${err.explanation}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+            document.getElementById("defi-container").innerHTML = `
+                <div class="question-card defi-summary">
+                    <div class="score-circle">
+                        <span class="score-num">${score}</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title">${honor}</div>
+                    <p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>
+                    ${unlockHTML}
+                    <div class="defi-nav-actions">
+                        <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                        <a href="${livretStatus.returnUrl}" class="btn btn-gold">← Retour à l’accueil</a>
+                        ${nextBtnHTML}
+                    </div>
+                    ${errorsHTML}
+                </div>
+            `;
+
+            document.getElementById("defi-restart").addEventListener("click", startDefi);
+        }
+
+        /* =====================================================================
+           GESTION GLOBALE DE LA TOUCHE ENTRÉE (PROTÉGÉE CONTRE LES BOUTONS)
+           ===================================================================== */
+        document.addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+
+            const activeEl = document.activeElement;
+            if (activeEl && (activeEl.tagName === "BUTTON" || activeEl.tagName === "A")) {
+                return;
+            }
+            if (activeEl && activeEl.closest && activeEl.closest("#memo-panel")) {
+                return;
+            }
+
+            if (activeTab === "qcm") {
+                const nextBtn = document.getElementById("qcm-next");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                }
+            } else if (activeTab === "saisie") {
+                const nextBtn = document.getElementById("saisie-next");
+                const checkBtn = document.getElementById("saisie-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "version") {
+                const nextBtn = document.getElementById("version-next");
+                const checkBtn = document.getElementById("version-check");
+                if (nextBtn && nextBtn.style.display !== "none") {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (checkBtn && !checkBtn.disabled) {
+                    e.preventDefault();
+                    checkBtn.click();
+                }
+            } else if (activeTab === "defi") {
+                const submitBtn = document.getElementById("defi-submit");
+                if (submitBtn) {
+                    e.preventDefault();
+                    submitBtn.click();
+                }
+            }
+        });
+
+        /* =====================================================================
+           LANCEMENT DE L'APPLICATION
+           ===================================================================== */
+        window.addEventListener("DOMContentLoaded", () => {
+            markJalonOpened();
+            initMemo();
+            initTabs();
+            initSaisieControls();
+            initVersionControls();
+            renderNextQcm();
+            renderNextSaisie();
+            renderNextVersion();
+            startDefi();
+        });
+    </script>
+</body>
+</html>

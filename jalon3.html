@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latin 4e — Jalon 3 : Les Héros de la République (Le Parfait)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-home:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #ffffff;
+}
+.defi-nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.defi-nav-actions a.btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- EN-TÊTE -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="header-title">
+        <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+        <h1>Latin 4<sup>e</sup> — Jalon 3&nbsp;: <em>Les Héros de la République</em></h1>
+        <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false">
+          📖 Mémo Express
+        </button>
+      </div>
+      <div class="header-stats">
+        <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+        <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MÉMO EXPRESS DÉPLIABLE -->
+  <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+    <div class="memo-grid" id="memo-keys"></div>
+    <div class="memo-columns">
+      <div class="memo-box">
+        <h3>Désinences du Parfait actif &amp; Verbe <em>esse</em></h3>
+        <table class="memo-table">
+          <thead>
+            <tr>
+              <th>Personne</th>
+              <th>Désinence</th>
+              <th><em>servāre</em> (servāv-)</th>
+              <th><em>esse</em> (fu-)</th>
+            </tr>
+          </thead>
+          <tbody id="memo-table-body"></tbody>
+        </table>
+        <div class="memo-note">
+          <strong>Repère quantités (macrons)&nbsp;:</strong> les macrons (<em>ā, ē, ī, ū</em>) signalent les voyelles longues utiles — en particulier sur les parfaits à allongement (<em>vīcī, fēcī, vēnī, fūgī</em>) et sur les désinences <strong>-istī / -ērunt</strong>. La brève (<em>˘</em>) distingue <em>cecĭdit</em> («&nbsp;il tomba&nbsp;», <em>cado</em>) de <em>cecīdit</em> («&nbsp;il frappa&nbsp;», <em>caedo</em>).
+        </div>
+        <div class="legend-row" aria-label="Code couleur du décodage grammatical">
+          <span class="legend-dot nom">Nominatif (Sujet/Attr.)</span>
+          <span class="legend-dot acc">Accusatif (C.O.D. / in+acc.)</span>
+          <span class="legend-dot gen">Génitif (C.D.N.)</span>
+          <span class="legend-dot abl">Ablatif (Moyen)</span>
+          <span class="legend-dot verbe">Verbe</span>
+          <span class="legend-dot inv">Invariable</span>
+        </div>
+      </div>
+      <div class="memo-box">
+        <h3>Lexique du Jalon 3 (4<sup>e</sup>) — Formes de dictionnaire</h3>
+        <div class="lexique-scroll">
+          <div class="lexique-group-title">Noms utilisés dans les exercices</div>
+          <div class="lexique-list" id="memo-lexique-noms"></div>
+          <div class="lexique-group-title">Verbes du Jalon 3 (temps primitifs)</div>
+          <div class="lexique-list" id="memo-lexique-verbes"></div>
+          <div class="lexique-group-title">Verbes complémentaires (quiz des 4 radicaux)</div>
+          <div class="lexique-list" id="memo-lexique-comp"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATION PAR 4 ONGLETS -->
+  <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+    <button type="button" class="tab-btn active" data-mode="qcm" role="tab" aria-selected="true">
+      <span>1. QCM Guidé</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="saisie" role="tab" aria-selected="false">
+      <span>2. Gymnastique</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="version" role="tab" aria-selected="false">
+      <span>3. Atelier Version</span>
+    </button>
+    <button type="button" class="tab-btn" data-mode="defi" role="tab" aria-selected="false">
+      <span>4. Défi 10 Questions</span>
+    </button>
+  </nav>
+
+  <!-- ZONE PRINCIPALE -->
+  <main class="app-main">
+    <!-- MODE 1 : QCM GUIDÉ -->
+    <section id="panel-qcm" class="mode-panel active" role="tabpanel">
+      <div class="control-bar">
+        <span><strong>Mode 1&nbsp;:</strong> QCM Guidé (personnes, présent/parfait, 4 radicaux, temps primitifs &amp; civilisation)</span>
+        <span class="streak-badge" id="qcm-counter">Question n°&nbsp;1</span>
+      </div>
+      <div id="qcm-container"></div>
+    </section>
+
+    <!-- MODE 2 : GYMNASTIQUE DES FORMES -->
+    <section id="panel-saisie" class="mode-panel" role="tabpanel">
+      <div class="control-bar">
+        <span><strong>Niveau&nbsp;:</strong></span>
+        <div class="segmented-control" id="saisie-level-ctrl">
+          <button type="button" class="seg-btn active" data-level="essentiel">Essentiel (Conjuguer au parfait)</button>
+          <button type="button" class="seg-btn" data-level="complet">Complet (Présent → Parfait)</button>
+        </div>
+      </div>
+      <div id="saisie-container"></div>
+    </section>
+
+    <!-- MODE 3 : ATELIER VERSION -->
+    <section id="panel-version" class="mode-panel" role="tabpanel">
+      <div class="control-bar">
+        <span><strong>Difficulté&nbsp;:</strong></span>
+        <div class="segmented-control" id="version-diff-ctrl">
+          <button type="button" class="seg-btn" data-diff="simple">Simple (Procédural • 6 pers.)</button>
+          <button type="button" class="seg-btn" data-diff="complet">Complet (Phrases du cours)</button>
+          <button type="button" class="seg-btn active" data-diff="mixte">Mixte</button>
+        </div>
+      </div>
+      <div id="version-container"></div>
+    </section>
+
+    <!-- MODE 4 : DÉFI 10 QUESTIONS -->
+    <section id="panel-defi" class="mode-panel" role="tabpanel">
+      <div class="control-bar">
+        <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM • 3 Formes • 3 Versions (sans doublon de verbe ni d'épisode)</span>
+        <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="defi-progress-fill"></div>
+      </div>
+      <div id="defi-container"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const LIVRET_STORAGE_KEY = "livret_latin_4e_progression_v1";
+const LIVRET_JALON_ID = 3;
+const LIVRET_SEUIL = 8;
+const LIVRET_TOTAL = 10;
+const LIVRET_NEXT_FILE = "jalon4.html";
+const LIVRET_NEXT_TITLE = "Alter non ego";
+let bestSessionDefiScore = null;
+
+function markJalonOpened() {
+    try {
+        const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+        const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+        if (!Array.isArray(state.passed)) state.passed = [];
+        if (!state.scores || typeof state.scores !== "object") state.scores = {};
+        state.lastOpened = LIVRET_JALON_ID;
+        localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+}
+
+function syncLivretProgress(score, total = LIVRET_TOTAL) {
+    const normalizedScore = total === 10 ? score : Math.max(0, Math.min(10, Math.round((score / total) * 10)));
+    const passedEarlierInSession = bestSessionDefiScore !== null && bestSessionDefiScore >= LIVRET_SEUIL;
+    if (bestSessionDefiScore === null || normalizedScore > bestSessionDefiScore) {
+        bestSessionDefiScore = normalizedScore;
+    }
+    const passed = normalizedScore >= LIVRET_SEUIL;
+    let alreadyPassed = passedEarlierInSession;
+
+    try {
+        const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+        const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+        if (!Array.isArray(state.passed)) state.passed = [];
+        if (!state.scores || typeof state.scores !== "object") state.scores = {};
+
+        const storedPassed = state.passed.includes(LIVRET_JALON_ID);
+        alreadyPassed = alreadyPassed || storedPassed;
+
+        const prevBest = state.scores[LIVRET_JALON_ID];
+        if (prevBest === undefined || normalizedScore > Number(prevBest)) {
+            state.scores[LIVRET_JALON_ID] = normalizedScore;
+        }
+        if (passed && !storedPassed) {
+            state.passed.push(LIVRET_JALON_ID);
+            state.passed.sort((a, b) => a - b);
+            if (LIVRET_NEXT_FILE) {
+                state.lastUnlocked = LIVRET_JALON_ID + 1;
+            }
+        }
+        state.lastOpened = LIVRET_JALON_ID;
+        localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+
+    const returnUrl = `index.html?defi=${LIVRET_JALON_ID}&score=${bestSessionDefiScore}&total=10`;
+    const homeBtn = document.getElementById("btn-home");
+    if (homeBtn) homeBtn.href = returnUrl;
+
+    return { passed, alreadyPassed, returnUrl, normalizedScore };
+}
+
+const JALON_DATA = {
+  id: "jalon3_4e",
+  titre: "Jalon 3 : Les Héros de la République — Le Parfait de l'Indicatif Actif",
+
+  memo: {
+    cles: [
+      { type: "nom", ending: "-Ī, -ISTĪ, -IT", name: "PARFAIT SINGULIER", desc: "Radical du parfait (3<sup>e</sup> temps primitif) + <strong>-ī, -istī, -it</strong>" },
+      { type: "acc", ending: "-IMUS, -ISTIS, -ĒRUNT", name: "PARFAIT PLURIEL", desc: "Temps du récit (passé simple / passé composé) • 3<sup>e</sup> pl. en <strong>-ērunt</strong>" },
+      { type: "gen", ending: "4 RADICAUX", name: "-V/-U • -S- • REDOUBL. • ALLONG.", desc: "<em>servāvī</em>, <em>dīxī</em> (c+s=x), <em>dedī</em>, <em>vīcī / fēcī / vēnī</em> • <em>esse → fuī</em>" },
+      { type: "abl", ending: "-Ō / -Ā / -E", name: "ABLATIF DE MOYEN", desc: "Complément du moyen («&nbsp;par / avec&nbsp;») : <em>ferrō</em>, <em>aurō</em>" }
+    ]
+  },
+
+  conjugationTable: [
+    { label: "1re sg. (je)", ending: "-ī", modelForm: "servāvī", esseForm: "fuī" },
+    { label: "2e sg. (tu)", ending: "-istī", modelForm: "servāvistī", esseForm: "fuistī" },
+    { label: "3e sg. (il/elle)", ending: "-it", modelForm: "servāvit", esseForm: "fuit" },
+    { label: "1re pl. (nous)", ending: "-imus", modelForm: "servāvimus", esseForm: "fuimus" },
+    { label: "2e pl. (vous)", ending: "-istis", modelForm: "servāvistis", esseForm: "fuistis" },
+    { label: "3e pl. (ils/elles)", ending: "-ērunt", modelForm: "servāvērunt", esseForm: "fuērunt" }
+  ],
+
+  perfectEndings: [
+    { p: 0, label: "1re pers. du singulier", pron: "je", end: "i", endDisplay: "ī" },
+    { p: 1, label: "2e pers. du singulier", pron: "tu", end: "isti", endDisplay: "istī" },
+    { p: 2, label: "3e pers. du singulier", pron: "il / elle", end: "it", endDisplay: "it" },
+    { p: 3, label: "1re pers. du pluriel", pron: "nous", end: "imus", endDisplay: "imus" },
+    { p: 4, label: "2e pers. du pluriel", pron: "vous", end: "istis", endDisplay: "istis" },
+    { p: 5, label: "3e pers. du pluriel", pron: "ils / elles", end: "erunt", endDisplay: "ērunt" }
+  ],
+
+  nouns: [
+    { key: "virtus", lemma: "virtus, virtutis", gender: "f.", frSg: "courage / vertu" },
+    { key: "pax", lemma: "pax, pacis", gender: "f.", frSg: "paix" },
+    { key: "dux", lemma: "dux, ducis", gender: "m.", frSg: "chef / général" },
+    { key: "arma", lemma: "arma, armorum", gender: "n. pl.", frSg: "armes" },
+    { key: "fides", lemma: "fides, fidei", gender: "f.", frSg: "loyauté / foi" },
+    { key: "salus", lemma: "salus, salutis", gender: "f.", frSg: "salut / sécurité" },
+    { key: "consul", lemma: "consul, consulis", gender: "m.", frSg: "consul" },
+    { key: "urbs", lemma: "urbs, urbis", gender: "f.", frSg: "ville" },
+    { key: "patria", lemma: "patria, patriae", gender: "f.", frSg: "patrie" },
+    { key: "civis", lemma: "civis, civis", gender: "m.", frSg: "citoyen" },
+    { key: "hostis", lemma: "hostis, hostis", gender: "m.", frSg: "ennemi" },
+    { key: "rex", lemma: "rex, regis", gender: "m.", frSg: "roi" },
+    { key: "Romanus", lemma: "Romanus, -i", gender: "m.", frSg: "Romain" },
+    { key: "Galli", lemma: "Galli, -orum", gender: "m. pl.", frSg: "Gaulois" },
+    { key: "aurum", lemma: "aurum, -i", gender: "n.", frSg: "or" },
+    { key: "ferrum", lemma: "ferrum, -i", gender: "n.", frSg: "fer" },
+    { key: "bellum", lemma: "bellum, -i", gender: "n.", frSg: "guerre" },
+    { key: "verbum", lemma: "verbum, -i", gender: "n.", frSg: "parole / mot" },
+    { key: "castra", lemma: "castra, -orum", gender: "n. pl.", frSg: "camp militaire (sens sg.)" },
+    { key: "maritus", lemma: "maritus, -i", gender: "m.", frSg: "époux / mari" }
+  ],
+
+  verbs: [
+    {
+      key: "vinco", lemma: "vinco, -is, -ere, vīcī, victum", inf: "vincere", stem: "vic", stemDisplay: "vīc", typeLabel: "Allongement vocalique",
+      pres: ["vinco", "vincis", "vincit", "vincimus", "vincitis", "vincunt"], frInf: "vaincre",
+      frAltsSg: ["a vaincu", "vainquit", "a battu", "battit", "a défait", "défit"],
+      frAltsPl: ["ont vaincu", "vainquirent", "ont battu", "battirent", "ont défait", "défirent"],
+      frPerfByP: [
+        ["j'ai vaincu", "je vainquis", "j'ai battu", "je battis", "j'ai défait"],
+        ["tu as vaincu", "tu vainquis", "tu as battu", "tu battis", "tu as défait"],
+        ["a vaincu", "vainquit", "a battu", "battit", "a défait", "défit"],
+        ["nous avons vaincu", "nous vainquîmes", "nous avons battu", "nous battîmes", "nous avons défait"],
+        ["vous avez vaincu", "vous vainquîtes", "vous avez battu", "vous battîtes", "vous avez défait"],
+        ["ont vaincu", "vainquirent", "ont battu", "battirent", "ont défait", "défirent"]
+      ],
+      frPresByP: [["je vaincs", "je bats"], ["tu vaincs", "tu bats"], ["vainc", "bat", "défait"], ["nous vainquons", "nous battons"], ["vous vainquez", "vous battez"], ["vainquent", "battent", "défont"]],
+      primitifsDistractors: ["vincivi", "vincui", "vinxi"]
+    },
+    {
+      key: "dico", lemma: "dīco, -is, -ere, dīxī, dictum", inf: "dīcere", stem: "dix", stemDisplay: "dīx", typeLabel: "Sigmatique (-s-)",
+      pres: ["dīco", "dīcis", "dīcit", "dīcimus", "dīcitis", "dīcunt"], frInf: "dire",
+      frAltsSg: ["a dit", "dit", "a prononcé", "prononça"],
+      frAltsPl: ["ont dit", "dirent", "ont prononcé", "prononcèrent"],
+      frPerfByP: [
+        ["j'ai dit", "je dis", "j'ai prononcé", "je prononçai"],
+        ["tu as dit", "tu dis", "tu as prononcé", "tu prononças"],
+        ["a dit", "dit", "a prononcé", "prononça"],
+        ["nous avons dit", "nous dîmes", "nous avons prononcé", "nous prononçâmes"],
+        ["vous avez dit", "vous dîtes", "vous avez prononcé", "vous prononçâtes"],
+        ["ont dit", "dirent", "ont prononcé", "prononcèrent"]
+      ],
+      frPresByP: [["je dis", "je prononce"], ["tu dis", "tu prononces"], ["dit", "prononce"], ["nous disons", "nous prononçons"], ["vous dites", "vous prononcez"], ["disent", "prononcent"]],
+      primitifsDistractors: ["dicivi", "dicui", "dedici"]
+    },
+    {
+      key: "facio", lemma: "facio, -is, -ere, fēcī, factum", inf: "facere", stem: "fec", stemDisplay: "fēc", typeLabel: "Allongement vocalique",
+      pres: ["facio", "facis", "facit", "facimus", "facitis", "faciunt"], frInf: "faire",
+      frAltsSg: ["a fait", "fit"],
+      frAltsPl: ["ont fait", "firent"],
+      frPerfByP: [
+        ["j'ai fait", "je fis"], ["tu as fait", "tu fis"], ["a fait", "fit"],
+        ["nous avons fait", "nous fîmes"], ["vous avez fait", "vous fîtes"], ["ont fait", "firent"]
+      ],
+      frPresByP: [["je fais"], ["tu fais"], ["fait"], ["nous faisons"], ["vous faites"], ["font"]],
+      primitifsDistractors: ["facivi", "facui", "fexi"]
+    },
+    {
+      key: "do", lemma: "do, das, dare, dedī, datum", inf: "dare", stem: "ded", stemDisplay: "ded", typeLabel: "Redoublement",
+      pres: ["do", "das", "dat", "damus", "datis", "dant"], frInf: "donner",
+      frAltsSg: ["a donné", "donna"],
+      frAltsPl: ["ont donné", "donnèrent"],
+      frPerfByP: [
+        ["j'ai donné", "je donnai"], ["tu as donné", "tu donnas"], ["a donné", "donna"],
+        ["nous avons donné", "nous donnâmes"], ["vous avez donné", "vous donnâtes"], ["ont donné", "donnèrent"]
+      ],
+      frPresByP: [["je donne"], ["tu donnes"], ["donne"], ["nous donnons"], ["vous donnez"], ["donnent"]],
+      primitifsDistractors: ["davi", "dodi", "dosi"]
+    },
+    {
+      key: "venio", lemma: "venio, -is, -īre, vēnī, ventum", inf: "venīre", stem: "ven", stemDisplay: "vēn", typeLabel: "Allongement vocalique",
+      pres: ["venio", "venis", "venit", "venimus", "venītis", "veniunt"], frInf: "venir",
+      frAltsSg: ["est venu", "est venue", "vint"],
+      frAltsPl: ["sont venus", "sont venues", "vinrent"],
+      frPerfByP: [
+        ["je suis venu", "je suis venue", "je vins"],
+        ["tu es venu", "tu es venue", "tu vins"],
+        ["est venu", "est venue", "vint"],
+        ["nous sommes venus", "nous sommes venues", "nous vînmes"],
+        ["vous êtes venu", "vous êtes venus", "vous êtes venue", "vous êtes venues", "vous vîntes"],
+        ["sont venus", "sont venues", "vinrent"]
+      ],
+      frPresByP: [["je viens"], ["tu viens"], ["vient"], ["nous venons"], ["vous venez"], ["viennent"]],
+      primitifsDistractors: ["venivi", "venui", "vensi"]
+    },
+    {
+      key: "servo", lemma: "servo, -as, -āre, servāvī, servātum", inf: "servāre", stem: "servav", stemDisplay: "servāv", typeLabel: "En -V- / -U-",
+      pres: ["servo", "servas", "servat", "servāmus", "servātis", "servant"], frInf: "sauver / conserver",
+      frAltsSg: ["a sauvé", "sauva", "a conservé", "conserva", "a gardé", "garda"],
+      frAltsPl: ["ont sauvé", "sauvèrent", "ont conservé", "conservèrent", "ont gardé", "gardèrent"],
+      frPerfByP: [
+        ["j'ai sauvé", "je sauvai", "j'ai conservé", "j'ai gardé"],
+        ["tu as sauvé", "tu sauvas", "tu as conservé", "tu as gardé"],
+        ["a sauvé", "sauva", "a conservé", "conserva", "a gardé", "garda"],
+        ["nous avons sauvé", "nous sauvâmes", "nous avons conservé", "nous avons gardé"],
+        ["vous avez sauvé", "vous sauvâtes", "vous avez conservé", "vous avez gardé"],
+        ["ont sauvé", "sauvèrent", "ont conservé", "conservèrent", "ont gardé", "gardèrent"]
+      ],
+      frPresByP: [["je sauve", "je conserve", "je garde"], ["tu sauves", "tu conserves", "tu gardes"], ["sauve", "conserve", "garde"], ["nous sauvons", "nous conservons", "nous gardons"], ["vous sauvez", "vous conservez", "vous gardez"], ["sauvent", "conservent", "gardent"]],
+      primitifsDistractors: ["servivi", "servui", "sersi"]
+    },
+    {
+      key: "libero", lemma: "lībero, -as, -āre, līberāvī, līberātum", inf: "līberāre", stem: "liberav", stemDisplay: "līberāv", typeLabel: "En -V- / -U-",
+      pres: ["lībero", "līberas", "līberat", "līberāmus", "līberātis", "līberant"], frInf: "libérer",
+      frAltsSg: ["a libéré", "libéra", "a délivré", "délivra"],
+      frAltsPl: ["ont libéré", "libérèrent", "ont délivré", "délivrèrent"],
+      frPerfByP: [
+        ["j'ai libéré", "je libérai", "j'ai délivré"],
+        ["tu as libéré", "tu libéras", "tu as délivré"],
+        ["a libéré", "libéra", "a délivré", "délivra"],
+        ["nous avons libéré", "nous libérâmes", "nous avons délivré"],
+        ["vous avez libéré", "vous libérâtes", "vous avez délivré"],
+        ["ont libéré", "libérèrent", "ont délivré", "délivrèrent"]
+      ],
+      frPresByP: [["je libère", "je délivre"], ["tu libères", "tu délivres"], ["libère", "délivre"], ["nous libérons", "nous délivrons"], ["vous libérez", "vous délivrez"], ["libèrent", "délivrent"]],
+      primitifsDistractors: ["liberivi", "liberui", "libersi"]
+    },
+    {
+      key: "duco", lemma: "dūco, -is, -ere, dūxī, ductum", inf: "dūcere", stem: "dux", stemDisplay: "dūx", typeLabel: "Sigmatique (-s-)",
+      pres: ["dūco", "dūcis", "dūcit", "dūcimus", "dūcitis", "dūcunt"], frInf: "conduire / mener",
+      frAltsSg: ["a conduit", "conduisit", "a mené", "mena"],
+      frAltsPl: ["ont conduit", "conduisirent", "ont mené", "menèrent"],
+      frPerfByP: [
+        ["j'ai conduit", "je conduisis", "j'ai mené", "je menai"],
+        ["tu as conduit", "tu conduisis", "tu as mené", "tu menas"],
+        ["a conduit", "conduisit", "a mené", "mena"],
+        ["nous avons conduit", "nous conduisîmes", "nous avons mené", "nous menâmes"],
+        ["vous avez conduit", "vous conduisîtes", "vous avez mené", "vous menâtes"],
+        ["ont conduit", "conduisirent", "ont mené", "menèrent"]
+      ],
+      frPresByP: [["je conduis", "je mène"], ["tu conduis", "tu mènes"], ["conduit", "mène"], ["nous conduisons", "nous menons"], ["vous conduisez", "vous menez"], ["conduisent", "mènent"]],
+      primitifsDistractors: ["ducivi", "ducui", "deduci"]
+    },
+    {
+      key: "postulo", lemma: "postulo, -as, -āre, postulāvī, postulātum", inf: "postulāre", stem: "postulav", stemDisplay: "postulāv", typeLabel: "En -V- / -U-",
+      pres: ["postulo", "postulas", "postulat", "postulāmus", "postulātis", "postulant"], frInf: "réclamer / demander",
+      frAltsSg: ["a réclamé", "réclama", "a demandé", "demanda"],
+      frAltsPl: ["ont réclamé", "réclamèrent", "ont demandé", "demandèrent"],
+      frPerfByP: [
+        ["j'ai réclamé", "je réclamai", "j'ai demandé", "je demandai"],
+        ["tu as réclamé", "tu réclamas", "tu as demandé", "tu demandas"],
+        ["a réclamé", "réclama", "a demandé", "demanda"],
+        ["nous avons réclamé", "nous réclamâmes", "nous avons demandé", "nous demandâmes"],
+        ["vous avez réclamé", "vous réclamâtes", "vous avez demandé", "vous demandâtes"],
+        ["ont réclamé", "réclamèrent", "ont demandé", "demandèrent"]
+      ],
+      frPresByP: [["je réclame", "je demande"], ["tu réclames", "tu demandes"], ["réclame", "demande"], ["nous réclamons", "nous demandons"], ["vous réclamez", "vous demandez"], ["réclament", "demandent"]],
+      primitifsDistractors: ["postulivi", "postului", "postulsi"]
+    },
+    {
+      key: "expello", lemma: "expello, -is, -ere, expulī, expulsum", inf: "expellere", stem: "expul", stemDisplay: "expul", typeLabel: "Allongement / chute nasale",
+      pres: ["expello", "expellis", "expellit", "expellimus", "expellitis", "expellunt"], frInf: "chasser / expulser",
+      frAltsSg: ["a chassé", "chassa", "a expulsé", "expulsa"],
+      frAltsPl: ["ont chassé", "chassèrent", "ont expulsé", "expulsèrent"],
+      frPerfByP: [
+        ["j'ai chassé", "je chassai", "j'ai expulsé", "j'expulsai"],
+        ["tu as chassé", "tu chassas", "tu as expulsé", "tu expulsas"],
+        ["a chassé", "chassa", "a expulsé", "expulsa"],
+        ["nous avons chassé", "nous chassâmes", "nous avons expulsé", "nous expulsâmes"],
+        ["vous avez chassé", "vous chassâtes", "vous avez expulsé", "vous expulsâtes"],
+        ["ont chassé", "chassèrent", "ont expulsé", "expulsèrent"]
+      ],
+      frPresByP: [["je chasse", "j'expulse"], ["tu chasses", "tu expulses"], ["chasse", "expulse"], ["nous chassons", "nous expulsons"], ["vous chassez", "vous expulsez"], ["chassent", "expulsent"]],
+      primitifsDistractors: ["expellivi", "expellui", "expulsi"]
+    },
+    {
+      key: "sum", lemma: "sum, es, esse, fuī", inf: "esse", stem: "fu", stemDisplay: "fu", typeLabel: "Irrégulier (esse)",
+      pres: ["sum", "es", "est", "sumus", "estis", "sunt"], frInf: "être",
+      frAltsSg: ["a été", "fut"],
+      frAltsPl: ["ont été", "furent"],
+      frPerfByP: [["j'ai été", "je fus"], ["tu as été", "tu fus"], ["a été", "fut"], ["nous avons été", "nous fûmes"], ["vous avez été", "vous fûtes"], ["ont été", "furent"]],
+      frPresByP: [["je suis"], ["tu es"], ["est"], ["nous sommes"], ["vous êtes"], ["sont"]],
+      primitifsDistractors: ["sumivi", "sumui", "esui"]
+    }
+  ],
+
+  extraVerbs: [
+    { key: "fugio", lemma: "fugio, -is, -ere, fūgī, fugitum", inf: "fugere", stem: "fug", stemDisplay: "fūg", frInf: "fuir", primitifsDistractors: ["fugivi", "fugui", "fuxi"] },
+    { key: "maneo", lemma: "maneo, -es, -ēre, mānsī, mānsum", inf: "manēre", stem: "mans", stemDisplay: "māns", frInf: "rester", primitifsDistractors: ["manivi", "manui", "manesi"] },
+    { key: "scribo", lemma: "scrībo, -is, -ere, scrīpsī, scrīptum", inf: "scrībere", stem: "scrips", stemDisplay: "scrīps", frInf: "écrire", primitifsDistractors: ["scribivi", "scribui", "scrisi"] },
+    { key: "cado", lemma: "cado, -is, -ere, cecĭdī, casum", inf: "cadere", stem: "cecid", stemDisplay: "cecĭd", frInf: "tomber", primitifsDistractors: ["cadivi", "cadui", "casi"] },
+    { key: "curro", lemma: "curro, -is, -ere, cucurrī, cursum", inf: "currere", stem: "cucurr", stemDisplay: "cucurr", frInf: "courir", primitifsDistractors: ["currivi", "currui", "cursi"] },
+    { key: "audio", lemma: "audio, -is, -īre, audīvī, audītum", inf: "audīre", stem: "audiv", stemDisplay: "audīv", frInf: "entendre / écouter", primitifsDistractors: ["audui", "audsi", "auderi"] },
+    { key: "habeo", lemma: "habeo, -es, -ēre, habuī, habitum", inf: "habēre", stem: "habu", stemDisplay: "habu", frInf: "avoir / posséder", primitifsDistractors: ["habivi", "habsi", "hebi"] }
+  ],
+
+  radicalQuizItems: [
+    { verbKey: "facio", form: "fēcī", inf: "facere", type: "Allongement vocalique", exp: "<em>facio → fēcī</em>&nbsp;: la voyelle du radical s'allonge et change de timbre (a → ē)." },
+    { verbKey: "vinco", form: "vīcī", inf: "vincere", type: "Allongement vocalique", exp: "<em>vinco → vīcī</em>&nbsp;: parfait à allongement vocalique (la nasale <em>n</em> tombe)." },
+    { verbKey: "venio", form: "vēnī", inf: "venīre", type: "Allongement vocalique", exp: "<em>venio → vēnī</em>&nbsp;: la voyelle <em>e</em> s'allonge au parfait (distingue <em>venit</em> de <em>vēnit</em>)." },
+    { verbKey: "fugio", form: "fūgī", inf: "fugere", type: "Allongement vocalique", exp: "<em>fugio → fūgī</em>&nbsp;: allongement vocalique (u → ū)." },
+    { verbKey: "dico", form: "dīxī", inf: "dīcere", type: "Sigmatique (-s-)", exp: "<em>dīco → dīxī</em>&nbsp;: radical <em>dīc- + s = dīx-</em> (parfait sigmatique)." },
+    { verbKey: "duco", form: "dūxit", inf: "dūcere", type: "Sigmatique (-s-)", exp: "<em>dūco → dūxī</em>&nbsp;: radical <em>dūc- + s = dūx-</em> (parfait sigmatique)." },
+    { verbKey: "maneo", form: "mānsit", inf: "manēre", type: "Sigmatique (-s-)", exp: "<em>maneo → mānsī</em>&nbsp;: parfait sigmatique en <em>-s-</em> (<em>a</em> long devant <em>ns</em>)." },
+    { verbKey: "scribo", form: "scrīpsī", inf: "scrībere", type: "Sigmatique (-s-)", exp: "<em>scrībo → scrīpsī</em>&nbsp;: <em>b + s → ps</em> (parfait sigmatique)." },
+    { verbKey: "do", form: "dedī", inf: "dare", type: "Redoublement", exp: "<em>do → de-dī</em>&nbsp;: redoublement de la consonne initiale <em>d-</em>." },
+    { verbKey: "cado", form: "cecĭdit", inf: "cadere", type: "Redoublement", exp: "<em>cado → ce-cĭd-it</em>&nbsp;: redoublement de la syllabe initiale (avec <em>ĭ</em> bref, à distinguer de <em>cecīdit</em> «&nbsp;il frappa&nbsp;»)." },
+    { verbKey: "curro", form: "cucurrī", inf: "currere", type: "Redoublement", exp: "<em>curro → cu-curr-ī</em>&nbsp;: parfait à redoublement de la syllabe initiale." },
+    { verbKey: "servo", form: "servāvit", inf: "servāre", type: "En -V- / -U-", exp: "<em>servo → servā-v-it</em>&nbsp;: parfait régulier en <em>-v-</em>." },
+    { verbKey: "libero", form: "līberāvit", inf: "līberāre", type: "En -V- / -U-", exp: "<em>lībero → līberā-v-it</em>&nbsp;: parfait régulier en <em>-v-</em>." },
+    { verbKey: "postulo", form: "postulāvit", inf: "postulāre", type: "En -V- / -U-", exp: "<em>postulo → postulā-v-it</em>&nbsp;: parfait régulier en <em>-v-</em>." },
+    { verbKey: "audio", form: "audīvit", inf: "audīre", type: "En -V- / -U-", exp: "<em>audio → audī-v-it</em>&nbsp;: parfait en <em>-v-</em> de la 4<sup>e</sup> conjugaison." },
+    { verbKey: "habeo", form: "habuī", inf: "habēre", type: "En -V- / -U-", exp: "<em>habeo → hab-u-ī</em>&nbsp;: parfait en <em>-u-</em> typique de la 2<sup>e</sup> conjugaison." }
+  ],
+
+  civQuestions: [
+    {
+      uid: "civ:collatin", topic: "collatin",
+      question: "Pourquoi <strong>Collatin</strong> a-t-il renoncé à son consulat et choisi l'exil volontaire en 509 av. J.-C.&nbsp;?",
+      options: [
+        "Parce que son nom rappelait les anciens rois et inquiétait les citoyens",
+        "Parce qu'il avait subi une lourde défaite face à l'armée des Gaulois",
+        "Pour retourner labourer son domaine agricole au-delà du fleuve Tibre",
+        "Parce qu'il refusait de mener la guerre contre les cités étrusques"
+      ],
+      answer: 0,
+      explanation: "Cofondateur de la République aux côtés de Brutus en <strong>509 av. J.-C.</strong>, <strong>Collatin</strong> s'est exilé volontairement pour préserver la paix civique, car il portait le nom de <em>Tarquin</em>."
+    },
+    {
+      uid: "civ:cincinnatus", topic: "cincinnatus",
+      question: "En combien de jours <strong>Cincinnatus</strong> a-t-il vaincu les Éques avant de rendre sa dictature et de retourner à sa charrue&nbsp;?",
+      options: ["16 jours", "3 jours", "6 mois", "1 an"],
+      answer: 0,
+      explanation: "Appelé <em>ab aratro</em> (de sa charrue), <strong>Cincinnatus</strong> a sauvé Rome en <strong>16 jours</strong> puis a aussitôt renoncé aux pleins pouvoirs."
+    },
+    {
+      uid: "civ:dictateur", topic: "cincinnatus",
+      question: "Quelle était la durée maximale légale de la dictature républicaine à Rome en temps de crise grave&nbsp;?",
+      options: ["6 mois", "16 jours", "1 an", "À vie"],
+      answer: 0,
+      explanation: "Le dictateur recevait les pleins pouvoirs pour <strong>6 mois</strong> maximum. Cincinnatus est célèbre précisément parce qu'il a rendu sa charge au bout de 16 jours."
+    },
+    {
+      uid: "civ:camille_fer", topic: "camille_fer",
+      question: "Face aux Gaulois de Brennus, comment <strong>Camille</strong> a-t-il affirmé que Rome se rachetait&nbsp;?",
+      options: [
+        "Par le fer des armes et non par l'or",
+        "Par la rançon en or et un traité de paix",
+        "Par l'exil volontaire des deux consuls",
+        "Par la reddition immédiate du Sénat"
+      ],
+      answer: 0,
+      explanation: "<strong>Camille</strong>, surnommé le «&nbsp;second fondateur de Rome&nbsp;», a chassé les Gaulois en déclarant que Rome se rachetait <em>ferro, non auro</em> (par le fer, non par l'or)."
+    },
+    {
+      uid: "civ:brennus", topic: "camille_fer",
+      question: "Quelle célèbre formule latine attribue-t-on au chef gaulois <strong>Brennus</strong> lors de la pesée de l'or exigé à Rome&nbsp;?",
+      options: ["Vae victis !", "Alea jacta est !", "Veni, vidi, vici !", "Carpe diem !"],
+      answer: 0,
+      explanation: "<em>«&nbsp;Vae victis&nbsp;!&nbsp;»</em> («&nbsp;Malheur aux vaincus&nbsp;!&nbsp;») aurait été lancé par Brennus en jetant son épée sur la balance pour alourdir le tribut."
+    },
+    {
+      uid: "civ:camille_faleries", topic: "camille_faleries",
+      question: "Qu'a fait <strong>Camille</strong> lorsque le maître d'école de Faléries lui a livré les enfants des nobles par trahison&nbsp;?",
+      options: [
+        "Il a renvoyé le traître attaché grâce aux enfants armés de verges",
+        "Il a gardé les enfants en otages pour exiger une rançon en or",
+        "Il a récompensé le maître en le nommant magistrat de Rome",
+        "Il a ordonné l'incendie immédiat des remparts de Faléries"
+      ],
+      answer: 0,
+      explanation: "Par sens de l'honneur, Camille a refusé la trahison et donné des <strong>verges</strong> (<em>virgae</em>) aux enfants pour ramener le traître attaché&nbsp;; émus par sa justice, les Falisques se sont rendus."
+    },
+    {
+      uid: "civ:virtus", topic: "virtus",
+      question: "Quelle est l'idée centrale de la <strong>virtus</strong> républicaine illustrée par Collatin, Cincinnatus et Camille&nbsp;?",
+      options: [
+        "Placer le salut de la patrie avant son intérêt personnel",
+        "Accumuler de la fortune pour gouverner la cité à vie",
+        "Refuser toute charge militaire et toute vie politique",
+        "Éviter toute alliance et toute guerre avec les voisins"
+      ],
+      answer: 0,
+      explanation: "La <strong>virtus</strong> exige du citoyen qu'il place le salut de la <em>res publica</em> au-dessus de sa gloire ou de sa fortune personnelle."
+    },
+    {
+      uid: "civ:brutus", topic: "collatin",
+      question: "En quelle année les premiers consuls, <strong>Brutus</strong> et <strong>Collatin</strong>, ont-ils fondé la République romaine après le départ des rois&nbsp;?",
+      options: ["En 509 av. J.-C.", "En 390 av. J.-C.", "En 753 av. J.-C.", "En 27 av. J.-C."],
+      answer: 0,
+      explanation: "La République romaine est fondée en <strong>509 av. J.-C.</strong> (390 av. J.-C. correspond au sac de Rome par les Gaulois, 753 à la fondation légendaire de Rome et 27 au principat d'Auguste)."
+    }
+  ],
+
+  fixedSentences: [
+    {
+      uid: "fix:romanus_vicit", topic: "virtus", verbKeys: ["vinco", "servo"],
+      latin: "Romanus hostes vīcit et patriam servāvit.",
+      reference: "Le Romain a vaincu les ennemis et a sauvé la patrie.",
+      invertedOrder: false,
+      validParts: [["le romain"], ["a vaincu", "vainquit", "a battu", "battit", "a défait", "défit"], ["les ennemis"], ["et", "et il"], ["a sauvé", "sauva", "a conservé", "conserva", "a gardé", "garda"], ["la patrie", "sa patrie"]],
+      invertedParts: [["les ennemis"], ["ont vaincu", "vainquirent", "a vaincu", "vainquit", "ont battu", "a battu"], ["le romain"], ["et", "et il", "et ils"], ["a sauvé", "sauva", "ont sauvé", "sauvèrent", "a conservé", "ont conservé", "a gardé", "ont gardé"], ["la patrie", "sa patrie", "leur patrie"]],
+      presentParts: [["le romain"], ["vainc", "bat", "défait"], ["les ennemis"], ["et", "et il"], ["sauve", "conserve", "garde"], ["la patrie", "sa patrie"]],
+      tokens: [
+        { display: "Romanus", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+        { display: "hostes", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+        { display: "vīcit", role: "Parfait 3e sg. (vincere)", type: "verbe" },
+        { display: "et", role: "Conjonction (invariable)", type: "inv" },
+        { display: "patriam", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "servāvit", role: "Parfait 3e sg. (servāre)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "Romanus, -i (m.)", sens: "Romain" },
+        { mot: "hostis, hostis (m.)", sens: "ennemi" },
+        { mot: "vinco, -ere, vīcī", sens: "vaincre" },
+        { mot: "et", sens: "et" },
+        { mot: "patria, -ae (f.)", sens: "patrie" },
+        { mot: "servo, -āre, servāvī", sens: "sauver / conserver" }
+      ]
+    },
+    {
+      uid: "fix:dux_castra", topic: "dux", verbKeys: ["venio", "dico"],
+      latin: "Dux in castra vēnit, sed verba non dīxit.",
+      reference: "Le chef est venu dans le camp, mais il n'a pas dit de paroles.",
+      invertedOrder: false,
+      validParts: [["le chef", "le général"], ["est venu", "vint"], ["dans le camp", "au camp"], ["mais il n'", "mais n'", "mais il ne ", "mais ne "], ["a pas dit", "a pas prononcé", "dit pas", "prononça pas"], ["de paroles", "des paroles", "les paroles", "de mots", "des mots", "les mots"]],
+      invertedParts: [],
+      presentParts: [["le chef", "le général"], ["vient"], ["dans le camp", "au camp"], ["mais il ne ", "mais ne "], ["dit pas", "prononce pas"], ["de paroles", "des paroles", "les paroles", "de mots", "des mots", "les mots"]],
+      tokens: [
+        { display: "Dux", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+        { display: "in", role: "Préposition (+ acc.)", type: "inv" },
+        { display: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", type: "acc" },
+        { display: "vēnit", role: "Parfait 3e sg. (venīre)", type: "verbe" },
+        { display: "sed", role: "Conjonction (invariable)", type: "inv" },
+        { display: "verba", role: "Accusatif n. pl. (C.O.D.)", type: "acc" },
+        { display: "non", role: "Adverbe de négation (inv.)", type: "inv" },
+        { display: "dīxit", role: "Parfait 3e sg. (dīcere)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "dux, ducis (m.)", sens: "chef / général" },
+        { mot: "in (+ acc.)", sens: "dans / vers" },
+        { mot: "castra, -orum (n. pl.)", sens: "camp militaire (sens sg.)" },
+        { mot: "venio, -īre, vēnī", sens: "venir" },
+        { mot: "sed", sens: "mais" },
+        { mot: "verbum, -i (n.)", sens: "parole / mot" },
+        { mot: "non", sens: "ne ... pas" },
+        { mot: "dīco, -ere, dīxī", sens: "dire / prononcer" }
+      ]
+    },
+    {
+      uid: "fix:collatinus_expulit", topic: "collatin", verbKeys: ["sum", "expello"],
+      latin: "Collatinus maritus Lucretiae fuit et reges expulit.",
+      reference: "Collatin fut l'époux de Lucrèce et chassa les rois.",
+      note: "Rappel historique&nbsp;: Collatin a chassé les rois de Rome conjointement avec <strong>Brutus</strong> en 509 av. J.-C.",
+      invertedOrder: false,
+      validParts: [["collatin"], ["fut", "a été"], ["l'époux", "le mari"], ["de lucrèce"], ["et", "et il"], ["chassa", "a chassé", "expulsa", "a expulsé"], ["les rois"]],
+      invertedParts: [],
+      presentParts: [["collatin"], ["est"], ["l'époux", "le mari"], ["de lucrèce"], ["et", "et il"], ["chasse", "expulse"], ["les rois"]],
+      tokens: [
+        { display: "Collatinus", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+        { display: "maritus", role: "Nominatif m. sg. (Attribut)", type: "nom" },
+        { display: "Lucretiae", role: "Génitif f. sg. (C.D.N.)", type: "gen" },
+        { display: "fuit", role: "Parfait 3e sg. (esse)", type: "verbe" },
+        { display: "et", role: "Conjonction (invariable)", type: "inv" },
+        { display: "reges", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+        { display: "expulit", role: "Parfait 3e sg. (expellere)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "Collatinus, -i (m.)", sens: "Collatin" },
+        { mot: "maritus, -i (m.)", sens: "époux / mari" },
+        { mot: "Lucretia, -ae (f.)", sens: "Lucrèce" },
+        { mot: "sum, esse, fuī", sens: "être" },
+        { mot: "et", sens: "et" },
+        { mot: "rex, regis (m.)", sens: "roi" },
+        { mot: "expello, -ere, expulī", sens: "chasser / expulser" }
+      ]
+    },
+    {
+      uid: "fix:camillus_ferro", topic: "camille_fer", verbKeys: ["libero"],
+      latin: "Camillus ferrō, non aurō, patriam līberāvit.",
+      reference: "Camille a libéré la patrie par le fer, non par l'or.",
+      invertedOrder: false,
+      validParts: [["camille"], ["a libéré", "libéra", "a délivré", "délivra"], ["la patrie", "sa patrie"], ["par le fer"], ["non par l'or", "et non par l'or", "pas par l'or", "et pas par l'or", "non pas par l'or"]],
+      invertedParts: [],
+      presentParts: [["camille"], ["libère", "délivre"], ["la patrie", "sa patrie"], ["par le fer"], ["non par l'or", "et non par l'or", "pas par l'or", "et pas par l'or"]],
+      tokens: [
+        { display: "Camillus", role: "Nominatif m. sg. (Sujet)", type: "nom" },
+        { display: "ferrō", role: "Ablatif n. sg. (Moyen)", type: "abl" },
+        { display: "non", role: "Adverbe de négation (inv.)", type: "inv" },
+        { display: "aurō", role: "Ablatif n. sg. (Moyen)", type: "abl" },
+        { display: "patriam", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "līberāvit", role: "Parfait 3e sg. (līberāre)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "Camillus, -i (m.)", sens: "Camille" },
+        { mot: "ferrum, -i (n.)", sens: "fer" },
+        { mot: "non", sens: "non / pas" },
+        { mot: "aurum, -i (n.)", sens: "or" },
+        { mot: "patria, -ae (f.)", sens: "patrie" },
+        { mot: "lībero, -āre, līberāvī", sens: "libérer / délivrer" }
+      ]
+    },
+    {
+      uid: "fix:patriam_virtus", topic: "virtus", verbKeys: ["servo"],
+      latin: "Patriam virtus Romanorum servāvit.",
+      reference: "Le courage des Romains a sauvé la patrie.",
+      invertedOrder: true,
+      validParts: [["le courage", "la vertu"], ["des romains"], ["a sauvé", "sauva", "a conservé", "conserva", "a gardé", "garda"], ["la patrie", "leur patrie"]],
+      invertedParts: [["la patrie"], ["a sauvé", "sauva", "a conservé", "a gardé"], ["le courage", "la vertu"], ["des romains"]],
+      presentParts: [["le courage", "la vertu"], ["des romains"], ["sauve", "conserve", "garde"], ["la patrie", "leur patrie"]],
+      tokens: [
+        { display: "Patriam", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "virtus", role: "Nominatif f. sg. (Sujet)", type: "nom" },
+        { display: "Romanorum", role: "Génitif m. pl. (C.D.N.)", type: "gen" },
+        { display: "servāvit", role: "Parfait 3e sg. (servāre)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "patria, -ae (f.)", sens: "patrie" },
+        { mot: "virtus, virtutis (f.)", sens: "courage / vertu" },
+        { mot: "Romanus, -i (m.)", sens: "Romain" },
+        { mot: "servo, -āre, servāvī", sens: "sauver / conserver" }
+      ]
+    },
+    {
+      uid: "fix:arma_fidem_dederunt", topic: "virtus", verbKeys: ["do"],
+      latin: "Arma et fidem cives non dedērunt.",
+      reference: "Les citoyens n'ont pas donné les armes et la loyauté.",
+      invertedOrder: true,
+      validParts: [["les citoyens"], ["n'ont pas donné", "ne donnèrent pas"], ["les armes", "leurs armes"], ["et"], ["la loyauté", "leur loyauté", "la foi", "leur foi", "la confiance"]],
+      invertedParts: [["les armes", "les armes et la loyauté"], ["n'ont pas donné", "ne donnèrent pas", "n'a pas donné"], ["les citoyens"]],
+      presentParts: [["les citoyens"], ["ne donnent pas"], ["les armes", "leurs armes"], ["et"], ["la loyauté", "leur loyauté", "la foi", "leur foi", "la confiance"]],
+      tokens: [
+        { display: "Arma", role: "Accusatif n. pl. (C.O.D.)", type: "acc" },
+        { display: "et", role: "Conjonction (invariable)", type: "inv" },
+        { display: "fidem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "cives", role: "Nominatif m. pl. (Sujet)", type: "nom" },
+        { display: "non", role: "Adverbe de négation (inv.)", type: "inv" },
+        { display: "dedērunt", role: "Parfait 3e pl. (dare)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "arma, -orum (n. pl.)", sens: "armes" },
+        { mot: "et", sens: "et" },
+        { mot: "fides, fidei (f.)", sens: "loyauté / foi" },
+        { mot: "civis, civis (m.)", sens: "citoyen" },
+        { mot: "non", sens: "ne ... pas" },
+        { mot: "do, dare, dedī", sens: "donner" }
+      ]
+    },
+    {
+      uid: "fix:tu_pacem_bellum", topic: "bellum", verbKeys: ["postulo", "facio"],
+      latin: "Pacem non postulāvistī, sed bellum fēcistī.",
+      reference: "Tu n'as pas réclamé la paix, mais tu as fait la guerre.",
+      invertedOrder: false,
+      validParts: [["tu n'as pas réclamé", "tu n'as pas demandé", "tu ne réclamas pas", "tu ne demandas pas"], ["la paix"], ["mais tu as fait", "mais as fait", "mais tu fis", "mais fis"], ["la guerre"]],
+      invertedParts: [],
+      presentParts: [["tu ne réclames pas", "tu ne demandes pas"], ["la paix"], ["mais tu fais", "mais fais"], ["la guerre"]],
+      tokens: [
+        { display: "Pacem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "non", role: "Adverbe de négation (inv.)", type: "inv" },
+        { display: "postulāvistī", role: "Parfait 2e sg. (postulāre)", type: "verbe" },
+        { display: "sed", role: "Conjonction (invariable)", type: "inv" },
+        { display: "bellum", role: "Accusatif n. sg. (C.O.D.)", type: "acc" },
+        { display: "fēcistī", role: "Parfait 2e sg. (facere)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "pax, pacis (f.)", sens: "paix" },
+        { mot: "non", sens: "ne ... pas" },
+        { mot: "postulo, -āre, postulāvī", sens: "réclamer / demander" },
+        { mot: "sed", sens: "mais" },
+        { mot: "bellum, -i (n.)", sens: "guerre" },
+        { mot: "facio, -ere, fēcī", sens: "faire" }
+      ]
+    },
+    {
+      uid: "fix:nos_salutem_duximus", topic: "dux", verbKeys: ["servo", "duco"],
+      latin: "Salutem urbis servāvimus et hostes in castra dūximus.",
+      reference: "Nous avons sauvé le salut de la ville et avons conduit les ennemis dans le camp.",
+      invertedOrder: false,
+      validParts: [["nous avons sauvé", "nous sauvâmes", "nous avons conservé", "nous avons gardé"], ["le salut", "la sécurité"], ["de la ville"], ["et", "et nous"], ["avons conduit", "conduisîmes", "avons mené", "menâmes"], ["les ennemis"], ["dans le camp", "au camp"]],
+      invertedParts: [],
+      presentParts: [["nous sauvons", "nous conservons", "nous gardons"], ["le salut", "la sécurité"], ["de la ville"], ["et", "et nous"], ["conduisons", "menons"], ["les ennemis"], ["dans le camp", "au camp"]],
+      tokens: [
+        { display: "Salutem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "urbis", role: "Génitif f. sg. (C.D.N.)", type: "gen" },
+        { display: "servāvimus", role: "Parfait 1re pl. (servāre)", type: "verbe" },
+        { display: "et", role: "Conjonction (invariable)", type: "inv" },
+        { display: "hostes", role: "Accusatif m. pl. (C.O.D.)", type: "acc" },
+        { display: "in", role: "Préposition (+ acc.)", type: "inv" },
+        { display: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", type: "acc" },
+        { display: "dūximus", role: "Parfait 1re pl. (dūcere)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "salus, salutis (f.)", sens: "salut / sécurité" },
+        { mot: "urbs, urbis (f.)", sens: "ville" },
+        { mot: "servo, -āre, servāvī", sens: "sauver / conserver" },
+        { mot: "et", sens: "et" },
+        { mot: "hostis, hostis (m.)", sens: "ennemi" },
+        { mot: "in (+ acc.)", sens: "dans / vers" },
+        { mot: "castra, -orum (n. pl.)", sens: "camp militaire (sens sg.)" },
+        { mot: "dūco, -ere, dūxī", sens: "conduire / mener" }
+      ]
+    },
+    {
+      uid: "fix:ego_vos_verba", topic: "general", verbKeys: ["dico", "facio"],
+      latin: "Verba dīxī, sed pacem non fēcistis.",
+      reference: "J'ai dit des paroles, mais vous n'avez pas fait la paix.",
+      invertedOrder: false,
+      validParts: [["j'ai dit", "je dis", "j'ai prononcé", "je prononçai"], ["des paroles", "les paroles", "des mots", "les mots"], ["mais vous n'avez pas fait", "mais vous ne fîtes pas"], ["la paix"]],
+      invertedParts: [],
+      presentParts: [["je dis", "je prononce"], ["des paroles", "les paroles", "des mots", "les mots"], ["mais vous ne faites pas"], ["la paix"]],
+      tokens: [
+        { display: "Verba", role: "Accusatif n. pl. (C.O.D.)", type: "acc" },
+        { display: "dīxī", role: "Parfait 1re sg. (dīcere)", type: "verbe" },
+        { display: "sed", role: "Conjonction (invariable)", type: "inv" },
+        { display: "pacem", role: "Accusatif f. sg. (C.O.D.)", type: "acc" },
+        { display: "non", role: "Adverbe de négation (inv.)", type: "inv" },
+        { display: "fēcistis", role: "Parfait 2e pl. (facere)", type: "verbe" }
+      ],
+      vocab: [
+        { mot: "verbum, -i (n.)", sens: "parole / mot" },
+        { mot: "dīco, -ere, dīxī", sens: "dire / prononcer" },
+        { mot: "sed", sens: "mais" },
+        { mot: "pax, pacis (f.)", sens: "paix" },
+        { mot: "non", sens: "ne ... pas" },
+        { mot: "facio, -ere, fēcī", sens: "faire" }
+      ]
+    }
+  ],
+
+  procSubjects: [
+    { p: 0, nom: null, role: null, fr: "je", frElide: "j'", frBare: "je", ambigPl: false, tag: "roman" },
+    { p: 1, nom: null, role: null, fr: "tu", frElide: "tu", frBare: "tu", ambigPl: false, tag: "roman" },
+    { p: 3, nom: null, role: null, fr: "nous", frElide: "nous", frBare: "nous", ambigPl: false, tag: "roman" },
+    { p: 4, nom: null, role: null, fr: "vous", frElide: "vous", frBare: "vous", ambigPl: false, tag: "roman" },
+    { p: 2, nom: "Consul", role: "Nominatif m. sg. (Sujet)", frAlts: ["le consul"], vocab: { mot: "consul, -is (m.)", sens: "consul" }, ambig3: true, tag: "roman" },
+    { p: 2, nom: "Dux", role: "Nominatif m. sg. (Sujet)", frAlts: ["le chef", "le général"], vocab: { mot: "dux, ducis (m.)", sens: "chef / général" }, ambig3: true, tag: "roman" },
+    { p: 2, nom: "Camillus", role: "Nominatif m. sg. (Sujet)", frAlts: ["camille"], vocab: { mot: "Camillus, -i (m.)", sens: "Camille" }, ambig3: false, tag: "roman", topic: "camille" },
+    { p: 2, nom: "Cincinnatus", role: "Nominatif m. sg. (Sujet)", frAlts: ["cincinnatus"], vocab: { mot: "Cincinnatus, -i (m.)", sens: "Cincinnatus" }, ambig3: false, tag: "roman", topic: "cincinnatus" },
+    { p: 2, nom: "Collatinus", role: "Nominatif m. sg. (Sujet)", frAlts: ["collatin"], vocab: { mot: "Collatinus, -i (m.)", sens: "Collatin" }, ambig3: false, tag: "roman", topic: "collatin" },
+    { p: 2, nom: "Brennus", role: "Nominatif m. sg. (Sujet)", frAlts: ["brennus"], vocab: { mot: "Brennus, -i (m.)", sens: "Brennus" }, ambig3: false, tag: "gaul", topic: "camille_fer" },
+    { p: 2, nom: "Romanus", role: "Nominatif m. sg. (Sujet)", frAlts: ["le romain"], vocab: { mot: "Romanus, -i (m.)", sens: "Romain" }, ambig3: false, tag: "roman" },
+    { p: 5, nom: "Romani", role: "Nominatif m. pl. (Sujet)", frAlts: ["les romains"], vocab: { mot: "Romanus, -i (m.)", sens: "Romain" }, ambig3: false, tag: "roman" },
+    { p: 5, nom: "Cives", role: "Nominatif m. pl. (Sujet)", frAlts: ["les citoyens"], vocab: { mot: "civis, civis (m.)", sens: "citoyen" }, ambig3: true, tag: "roman" },
+    { p: 5, nom: "Consules", role: "Nominatif m. pl. (Sujet)", frAlts: ["les consuls"], vocab: { mot: "consul, -is (m.)", sens: "consul" }, ambig3: true, tag: "roman" },
+    { p: 5, nom: "Galli", role: "Nominatif m. pl. (Sujet)", frAlts: ["les gaulois"], vocab: { mot: "Galli, -orum (m. pl.)", sens: "Gaulois" }, ambig3: false, tag: "gaul" },
+    { p: 5, nom: "Hostes", role: "Nominatif m. pl. (Sujet)", frAlts: ["les ennemis"], vocab: { mot: "hostis, hostis (m.)", sens: "ennemi" }, ambig3: true, tag: "enemy" }
+  ],
+
+  procObjects: {
+    urbem: { acc: "urbem", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["la ville"], vocab: { mot: "urbs, urbis (f.)", sens: "ville" } },
+    patriam: { acc: "patriam", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["la patrie"], poss: true, vocab: { mot: "patria, -ae (f.)", sens: "patrie" } },
+    pacem: { acc: "pacem", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["la paix"], vocab: { mot: "pax, pacis (f.)", sens: "paix" } },
+    fidem: { acc: "fidem", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["la loyauté", "la foi", "la confiance"], poss: true, vocab: { mot: "fides, fidei (f.)", sens: "loyauté / foi" } },
+    salutem: { acc: "salutem", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["le salut", "la sécurité"], vocab: { mot: "salus, salutis (f.)", sens: "salut / sécurité" } },
+    virtutem: { acc: "virtutem", role: "Accusatif f. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["le courage", "la vertu"], vocab: { mot: "virtus, virtutis (f.)", sens: "courage / vertu" } },
+    arma: { acc: "arma", role: "Accusatif n. pl. (C.O.D.)", num: "pl", ambig3: false, frAlts: ["les armes", "des armes"], vocab: { mot: "arma, -orum (n. pl.)", sens: "armes" } },
+    aurum: { acc: "aurum", role: "Accusatif n. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["de l'or", "l'or"], vocab: { mot: "aurum, -i (n.)", sens: "or" } },
+    bellum: { acc: "bellum", role: "Accusatif n. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["la guerre"], vocab: { mot: "bellum, -i (n.)", sens: "guerre" } },
+    verba: { acc: "verba", role: "Accusatif n. pl. (C.O.D.)", num: "pl", ambig3: false, frAlts: ["des paroles", "les paroles", "des mots", "les mots"], vocab: { mot: "verbum, -i (n.)", sens: "parole / mot" } },
+    hostes: { acc: "hostes", role: "Accusatif m. pl. (C.O.D.)", num: "pl", ambig3: true, frAlts: ["les ennemis"], vocab: { mot: "hostis, hostis (m.)", sens: "ennemi" } },
+    reges: { acc: "reges", role: "Accusatif m. pl. (C.O.D.)", num: "pl", ambig3: true, frAlts: ["les rois"], vocab: { mot: "rex, regis (m.)", sens: "roi" } },
+    cives: { acc: "cives", role: "Accusatif m. pl. (C.O.D.)", num: "pl", ambig3: true, frAlts: ["les citoyens"], vocab: { mot: "civis, civis (m.)", sens: "citoyen" } },
+    Gallos: { acc: "Gallos", role: "Accusatif m. pl. (C.O.D.)", num: "pl", ambig3: false, frAlts: ["les gaulois"], vocab: { mot: "Galli, -orum (m. pl.)", sens: "Gaulois" } },
+    Romanos: { acc: "Romanos", role: "Accusatif m. pl. (C.O.D.)", num: "pl", ambig3: false, frAlts: ["les romains"], vocab: { mot: "Romanus, -i (m.)", sens: "Romain" } },
+    ducem: { acc: "ducem", role: "Accusatif m. sg. (C.O.D.)", num: "sg", ambig3: false, frAlts: ["le chef", "le général"], vocab: { mot: "dux, ducis (m.)", sens: "chef / général" } }
+  },
+
+  procPatterns: [
+    { verbKey: "servo", subjTags: ["roman"], objs: ["urbem", "patriam", "pacem", "fidem", "salutem", "virtutem", "cives"] },
+    { verbKey: "libero", subjTags: ["roman"], objs: ["urbem", "patriam", "cives"] },
+    { verbKey: "vinco", subjTags: ["roman"], objs: ["hostes", "reges", "Gallos"] },
+    { verbKey: "vinco", subjTags: ["gaul", "enemy"], objs: ["Romanos", "ducem"] },
+    { verbKey: "facio", subjTags: ["roman", "gaul", "enemy"], objs: ["pacem", "bellum"] },
+    { verbKey: "dico", subjTags: ["roman", "gaul", "enemy"], objs: ["verba"] },
+    { verbKey: "do", subjTags: ["roman"], objs: ["pacem", "arma", "aurum", "salutem", "fidem"] },
+    { verbKey: "postulo", subjTags: ["gaul", "enemy"], objs: ["aurum", "pacem", "arma"] },
+    { verbKey: "postulo", subjTags: ["roman"], objs: ["pacem", "fidem", "salutem"] },
+    { verbKey: "expello", subjTags: ["roman"], objs: ["reges", "hostes", "Gallos"] }
+  ],
+
+  procPlaces: [
+    { prep: "in", acc: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", frAlts: ["dans le camp", "au camp"], vocab: { mot: "castra, -orum (n. pl.)", sens: "camp militaire (sens sg.)" } },
+    { prep: "in", acc: "urbem", role: "Accusatif f. sg. (C.C. Lieu, mouv.)", frAlts: ["dans la ville", "en ville"], vocab: { mot: "urbs, urbis (f.)", sens: "ville" } },
+    { prep: "in", acc: "patriam", role: "Accusatif f. sg. (C.C. Lieu, mouv.)", frAlts: ["dans la patrie", "dans sa patrie"], vocab: { mot: "patria, -ae (f.)", sens: "patrie" } }
+  ]
+};
+
+function randInt(max) { return Math.floor(Math.random() * max); }
+function pick(arr) { return arr[randInt(arr.length)]; }
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function shuffleNoMatch(arr) {
+  if (arr.length < 2) return arr.slice();
+  const orig = arr.map(x => JSON.stringify(x)).join("|");
+  for (let i = 0; i < 15; i++) {
+    const s = shuffle(arr);
+    if (s.map(x => JSON.stringify(x)).join("|") !== orig) return s;
+  }
+  return arr.slice().reverse();
+}
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function capitalize(str) {
+  const s = String(str || "");
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+}
+function normalizeFr(str) {
+  return String(str || "").toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").replace(/[.,!?;:«»"()]/g, " ").replace(/\s+/g, " ").trim();
+}
+function normalizeLatinKeepMacrons(str) {
+  return String(str || "").toLowerCase().normalize("NFC").replace(/[.,!?;:«»"()]/g, "").trim().replace(/\s+/g, " ");
+}
+function normalizeLatinLoose(str) {
+  return normalizeLatinKeepMacrons(str).replace(/[āă]/g, "a").replace(/[ēĕ]/g, "e").replace(/[īĭ]/g, "i").replace(/[ōŏ]/g, "o").replace(/[ūŭ]/g, "u");
+}
+function cartesianJoin(parts) {
+  let results = [""];
+  for (const opts of parts) {
+    const next = [];
+    for (const prefix of results) {
+      for (const opt of opts) {
+        const sep = (!prefix || prefix.endsWith("'") || prefix.endsWith(" ") || !opt) ? "" : " ";
+        next.push(prefix + sep + opt);
+      }
+    }
+    results = next;
+    if (results.length > 600) return results;
+  }
+  return results;
+}
+function possessiveAlts(obj, pIdx) {
+  if (!obj.poss) return obj.frAlts;
+  const possMap = { 0: "ma ", 1: "ta ", 2: "sa ", 3: "notre ", 4: "votre ", 5: "leur " };
+  const base = obj.frAlts.slice();
+  for (const alt of obj.frAlts) {
+    if (alt.startsWith("la ")) base.push(possMap[pIdx] + alt.slice(3));
+  }
+  return base;
+}
+function getVerbObj(key) {
+  return JALON_DATA.verbs.find(v => v.key === key) || JALON_DATA.extraVerbs.find(v => v.key === key);
+}
+function bindMacronButtons(container, inputEl) {
+  container.querySelectorAll(".macron-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (inputEl.disabled) return;
+      const ch = btn.dataset.char;
+      const start = inputEl.selectionStart ?? inputEl.value.length;
+      const end = inputEl.selectionEnd ?? inputEl.value.length;
+      inputEl.value = inputEl.value.slice(0, start) + ch + inputEl.value.slice(end);
+      inputEl.focus();
+      inputEl.setSelectionRange(start + ch.length, start + ch.length);
+    });
+  });
+}
+function renderMacronBarHTML(idPrefix) {
+  return `<div class="macron-bar" id="${idPrefix}-macron-bar"><span>Voyelles longues (macrons)&nbsp;:</span>${["ā", "ē", "ī", "ō", "ū"].map(c => `<button type="button" class="macron-btn" data-char="${c}" title="Insérer ${c}">${c}</button>`).join("")}</div>`;
+}
+
+class ProceduralEngine4eJ3 {
+  constructor(data) {
+    this.data = data;
+    this.history = { qcm: [], saisie: [], ver_simple: [], ver_complet: [], ver_mixte: [] };
+    this.lastUid = {};
+  }
+  remember(bucket, uid, maxHistory) {
+    const list = this.history[bucket];
+    list.push(uid);
+    while (list.length > maxHistory) list.shift();
+    this.lastUid[bucket] = uid;
+  }
+  generateUnique(bucket, maxHistory, generatorFn, maxTries = 40, filterFn = null) {
+    let candidate = null;
+    let fallback = null;
+    for (let i = 0; i < maxTries; i++) {
+      candidate = generatorFn();
+      if (!candidate) continue;
+      const matchesFilter = !filterFn || filterFn(candidate);
+      if (matchesFilter && !fallback) fallback = candidate;
+      if (matchesFilter && candidate.uid !== this.lastUid[bucket] && !this.history[bucket].includes(candidate.uid)) {
+        this.remember(bucket, candidate.uid, maxHistory);
+        return candidate;
+      }
+    }
+    const chosen = fallback || candidate;
+    this.remember(bucket, chosen.uid, maxHistory);
+    return chosen;
+  }
+  conjPerfDisplay(verb, personIdx) { return verb.stemDisplay + this.data.perfectEndings[personIdx].endDisplay; }
+  conjPerfPlain(verb, personIdx) { return verb.stem + this.data.perfectEndings[personIdx].end; }
+  pickQcmType(allowedTypes = null) {
+    const weights = [
+      { type: "person", w: 28 },
+      { type: "tense", w: 20 },
+      { type: "primitifs", w: 20 },
+      { type: "radical", w: 18 },
+      { type: "civ", w: 14 }
+    ].filter(x => !allowedTypes || allowedTypes.includes(x.type));
+    const total = weights.reduce((s, x) => s + x.w, 0);
+    let r = Math.random() * total;
+    for (const item of weights) {
+      r -= item.w;
+      if (r <= 0) return item.type;
+    }
+    return weights[0].type;
+  }
+  nextQcm(excludeVerbs = null, excludeTopics = null) {
+    const filterFn = item => {
+      if (excludeVerbs && item.verbKey && excludeVerbs.has(item.verbKey)) return false;
+      if (excludeTopics && item.topic && excludeTopics.has(item.topic)) return false;
+      return true;
+    };
+    return this.generateUnique("qcm", 12, () => {
+      const type = this.pickQcmType();
+      if (type === "civ") {
+        const c = pick(this.data.civQuestions);
+        const correctText = c.options[c.answer];
+        const opts = shuffle(c.options);
+        return { uid: `qcm4j3:${c.uid}`, topic: c.topic, tag: "Civilisation • Les Héros de la République", question: c.question, options: opts, optionLatin: false, answer: opts.indexOf(correctText), explanation: c.explanation };
+      }
+      if (type === "radical") {
+        const item = pick(this.data.radicalQuizItems);
+        const pool = ["En -V- / -U-", "Sigmatique (-s-)", "Redoublement", "Allongement vocalique"];
+        const options = shuffle(pool);
+        return { uid: `qcm4j3:rad:${item.verbKey}`, verbKey: item.verbKey, tag: "Typologie des 4 radicaux du parfait", question: `Quel est le type de radical du parfait pour <span class="latin">${item.form}</span> (<em>${item.inf}</em>)&nbsp;?`, options, optionLatin: false, answer: options.indexOf(item.type), explanation: item.exp };
+      }
+      if (type === "primitifs") {
+        const allVerbs = [...this.data.verbs, ...this.data.extraVerbs];
+        const verb = pick(allVerbs);
+        const correctPlain = `${verb.stem}i`;
+        const correctDisplay = `${verb.stemDisplay}ī`;
+        const options = shuffle([correctPlain, ...verb.primitifsDistractors]);
+        return { uid: `qcm4j3:prim:${verb.key}`, verbKey: verb.key, tag: "Temps primitifs (1re pers. du singulier du parfait)", question: `Quelle est la <strong>1<sup>re</sup> personne du singulier du parfait</strong> du verbe <span class="latin">${verb.inf}</span> (${verb.frInf})&nbsp;?`, options, optionLatin: true, answer: options.indexOf(correctPlain), explanation: `Temps primitifs&nbsp;: <span class="latin">${verb.lemma}</span> → 1<sup>re</sup> pers. du sg. du parfait&nbsp;: <span class="latin">${correctDisplay}</span>.` };
+      }
+      if (type === "tense") {
+        const verb = pick(this.data.verbs);
+        const pIdx = randInt(6);
+        const askPerfect = Math.random() < 0.5;
+        const form = askPerfect ? this.conjPerfDisplay(verb, pIdx) : verb.pres[pIdx];
+        const correct = askPerfect ? "Parfait de l'indicatif" : "Présent de l'indicatif";
+        const options = ["Présent de l'indicatif", "Parfait de l'indicatif"];
+        const pLabel = this.data.perfectEndings[pIdx].label;
+        const isVenHomograph = verb.key === "venio" && (pIdx === 2 || pIdx === 3);
+        const expNote = isVenHomograph
+          ? (askPerfect
+            ? `Attention à la longueur de la voyelle&nbsp;: <em>ē</em> long marque ici le parfait (<em>vēnit / vēnimus</em>) alors que le présent s'écrit avec <em>e</em> bref.`
+            : `Sans macron (<em>e</em> bref), <span class="latin">${form}</span> est ici la forme du <strong>présent</strong> (le parfait s'écrit <span class="latin">${this.conjPerfDisplay(verb, pIdx)}</span>).`)
+          : (askPerfect
+            ? `<span class="latin">${form}</span> utilise le radical du parfait <em>${verb.stemDisplay}-</em> + désinence <strong>-${this.data.perfectEndings[pIdx].endDisplay}</strong> (${pLabel}).`
+            : `<span class="latin">${form}</span> utilise le radical du présent de <em>${verb.inf}</em> (${pLabel}).`);
+        return { uid: `qcm4j3:tense:${verb.key}:${pIdx}:${askPerfect ? "pf" : "pr"}`, verbKey: verb.key, tag: "Présent ou Parfait ?", question: `À quel temps est conjuguée la forme <span class="latin">${form}</span> (<em>${verb.inf}</em>, ${verb.frInf})&nbsp;?`, options, optionLatin: false, answer: options.indexOf(correct), explanation: expNote };
+      }
+      const verb = pick(this.data.verbs);
+      const pIdx = randInt(6);
+      const form = this.conjPerfDisplay(verb, pIdx);
+      const correct = this.data.perfectEndings[pIdx].label;
+      const pool = this.data.perfectEndings.filter((_, i) => i !== pIdx).map(e => e.label);
+      const options = shuffle([correct, ...shuffle(pool).slice(0, 3)]);
+      return { uid: `qcm4j3:pers:${verb.key}:${pIdx}`, verbKey: verb.key, tag: "Analyser une forme verbale au parfait", question: `À quelle personne est conjugué <span class="latin">${form}</span> (<em>${verb.inf}</em>, ${verb.frInf})&nbsp;?`, options, optionLatin: false, answer: options.indexOf(correct), explanation: `<span class="latin">${form}</span> = radical du parfait <em>${verb.stemDisplay}-</em> + désinence <strong>-${this.data.perfectEndings[pIdx].endDisplay}</strong> (${correct}).` };
+    }, 45, filterFn);
+  }
+  nextSaisie(level = "essentiel", excludeVerbs = null) {
+    const filterFn = item => !excludeVerbs || !excludeVerbs.has(item.verbKey);
+    return this.generateUnique("saisie", 12, () => {
+      const verb = pick(this.data.verbs);
+      const pIdx = randInt(6);
+      const pObj = this.data.perfectEndings[pIdx];
+      const expectedDisplay = this.conjPerfDisplay(verb, pIdx);
+      const expectedPlain = this.conjPerfPlain(verb, pIdx);
+      const presForm = verb.pres[pIdx];
+      const isHomograph = normalizeLatinLoose(presForm) === normalizeLatinLoose(expectedPlain);
+      const hint = `Famille de radical&nbsp;: <strong>${verb.typeLabel}</strong>. Retrouve le 3<sup>e</sup> temps primitif de <em>${verb.inf}</em> («&nbsp;${verb.frInf}&nbsp;»), puis ajoute la désinence du parfait correspondant à <em>${pObj.pron}</em>.${isHomograph ? " <strong>Attention&nbsp;:</strong> ici seule la longueur du <em>e</em> distingue le parfait du présent (utilise le bouton <strong>ē</strong>)." : ""}`;
+      if (level === "complet") {
+        return { uid: `saisie4j3:tr:${verb.key}:${pIdx}`, verbKey: verb.key, tag: "Transposition Présent → Parfait", prompt: `Transpose <span class="latin">${presForm}</span> (présent de <em>${verb.inf}</em>) au <strong>parfait</strong> à la même personne&nbsp;:${isHomograph ? ' <span style="font-size:0.84rem; color:var(--gold); font-weight:600;">(distingue le parfait avec un macron&nbsp;!)</span>' : ""}`, expectedDisplay, expectedPlain, requiresMacron: isHomograph, homographVowel: isHomograph ? "ē" : null, hint, explanation: `<span class="latin">${presForm}</span> (présent) → <span class="latin">${expectedDisplay}</span> (parfait, ${pObj.label}). Temps primitifs&nbsp;: <em>${verb.lemma}</em>.` };
+      }
+      return { uid: `saisie4j3:conj:${verb.key}:${pIdx}`, verbKey: verb.key, tag: `Conjugaison au parfait • ${pObj.label}`, prompt: `Conjugue <span class="latin">${verb.inf}</span> (${verb.frInf}) au <strong>parfait</strong> à la <strong>${pObj.label}</strong> (<em>${pObj.pron}</em>)&nbsp;:`, expectedDisplay, expectedPlain, requiresMacron: false, homographVowel: null, hint, explanation: `Parfait de <em>${verb.inf}</em> à la ${pObj.label}&nbsp;: <span class="latin">${expectedDisplay}</span> (radical <em>${verb.stemDisplay}-</em> + <strong>-${pObj.endDisplay}</strong>).` };
+    }, 40, filterFn);
+  }
+  evaluateSaisie(item, rawInput) {
+    const keep = normalizeLatinKeepMacrons(rawInput);
+    const loose = normalizeLatinLoose(rawInput);
+    if (!loose) return { status: "empty" };
+    if (item.requiresMacron) {
+      if (loose === normalizeLatinLoose(item.expectedPlain)) {
+        if (keep.includes(item.homographVowel) && keep === normalizeLatinKeepMacrons(item.expectedDisplay).replace(/[īāōū]/g, m => ({ī:"i",ā:"a",ō:"o",ū:"u"}[m]))) return { status: "ok" };
+        if (keep === normalizeLatinKeepMacrons(item.expectedDisplay)) return { status: "ok" };
+        return { status: "macron_missing", message: `Sans macron, <span class="latin">${escapeHtml(rawInput.trim())}</span> est identique au <strong>présent</strong>&nbsp;! Au parfait, la voyelle du radical s'allonge&nbsp;: clique sur <strong>${item.homographVowel}</strong> pour écrire <span class="latin">${item.expectedDisplay}</span>.` };
+      }
+      return { status: "err" };
+    }
+    if (loose === normalizeLatinLoose(item.expectedPlain)) return { status: "ok" };
+    return { status: "err" };
+  }
+  buildProceduralSimple() {
+    const kind = pick(["trans", "trans", "trans", "trans", "venio", "duco", "sum"]);
+    if (kind === "venio") {
+      const verb = getVerbObj("venio");
+      const subj = pick(this.data.procSubjects);
+      const place = pick(this.data.procPlaces);
+      const vForm = this.conjPerfDisplay(verb, subj.p);
+      const invert = Math.random() < 0.5;
+      const tokens = [];
+      let latin = "";
+      if (subj.nom) {
+        if (invert) {
+          latin = `${capitalize(place.prep)} ${place.acc} ${subj.nom.toLowerCase()} ${vForm}.`;
+          tokens.push(
+            { display: capitalize(place.prep), role: "Préposition (+ acc.)", type: "inv" },
+            { display: place.acc, role: place.role, type: "acc" },
+            { display: subj.nom.toLowerCase(), role: subj.role, type: "nom" },
+            { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (venīre)`, type: "verbe" }
+          );
+        } else {
+          latin = `${subj.nom} ${place.prep} ${place.acc} ${vForm}.`;
+          tokens.push(
+            { display: subj.nom, role: subj.role, type: "nom" },
+            { display: place.prep, role: "Préposition (+ acc.)", type: "inv" },
+            { display: place.acc, role: place.role, type: "acc" },
+            { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (venīre)`, type: "verbe" }
+          );
+        }
+      } else {
+        latin = `${capitalize(place.prep)} ${place.acc} ${vForm}.`;
+        tokens.push(
+          { display: capitalize(place.prep), role: "Préposition (+ acc.)", type: "inv" },
+          { display: place.acc, role: place.role, type: "acc" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (venīre)`, type: "verbe" }
+        );
+      }
+      const subjFr = subj.nom ? subj.frAlts : [subj.fr];
+      const placeFr = place.acc === "patriam" && subj.p !== 2 ? [...place.frAlts, `dans ${{ 0: "ma ", 1: "ta ", 3: "notre ", 4: "votre ", 5: "leur " }[subj.p]}patrie`] : place.frAlts;
+      const validParts = [subjFr, verb.frPerfByP[subj.p], placeFr];
+      const presentParts = [subjFr, verb.frPresByP[subj.p], placeFr];
+      const vocab = [{ mot: `${place.prep} (+ acc.)`, sens: "dans / vers" }, place.vocab, { mot: "venio, -īre, vēnī", sens: "venir" }];
+      if (subj.nom) vocab.push(subj.vocab);
+      const refSubj = subj.nom ? capitalize(subj.frAlts[0]) : capitalize(subj.fr);
+      const refVerb = verb.frPerfByP[subj.p][0];
+      const ref = `${refSubj} ${refVerb.replace(/^(je |tu |nous |vous )/, "")} ${place.frAlts[0]}.`;
+      const cleanRef = subj.nom ? `${refSubj} ${refVerb} ${place.frAlts[0]}.` : `${capitalize(refVerb)} ${place.frAlts[0]}.`;
+      return { uid: `ver4j3:proc:venio:${subj.p}:${subj.nom || "imp"}:${place.acc}:${invert ? "i" : "n"}`, verbKeys: ["venio"], topic: subj.topic || null, latin, reference: cleanRef, invertedOrder: invert && Boolean(subj.nom), validNormalized: new Set(cartesianJoin(validParts).map(normalizeFr)), invertedNormalized: new Set(), presentNormalized: new Set(cartesianJoin(presentParts).map(normalizeFr)), tokens, vocab: shuffleNoMatch(vocab) };
+    }
+    if (kind === "duco") {
+      const verb = getVerbObj("duco");
+      const subj = pick(this.data.procSubjects.filter(s => s.tag === "roman"));
+      const objPool = subj.nom === "Romani" || subj.nom === "Romanus" ? ["hostes", "Gallos", "cives"] : subj.nom === "Cives" ? ["Gallos"] : ["cives", "hostes", "Romanos", "Gallos"];
+      const objKey = pick(objPool);
+      const obj = this.data.procObjects[objKey];
+      if (subj.ambig3 && obj.ambig3 && ((subj.p === 5 && obj.num === "pl") || (subj.p === 2 && obj.num === "sg"))) return null;
+      const vForm = this.conjPerfDisplay(verb, subj.p);
+      const invert = Math.random() < 0.55;
+      const tokens = [];
+      let latin = "";
+      if (subj.nom) {
+        if (invert) {
+          latin = `${capitalize(obj.acc)} ${subj.nom.toLowerCase()} in castra ${vForm}.`;
+          tokens.push(
+            { display: capitalize(obj.acc), role: obj.role, type: "acc" },
+            { display: subj.nom.toLowerCase(), role: subj.role, type: "nom" },
+            { display: "in", role: "Préposition (+ acc.)", type: "inv" },
+            { display: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", type: "acc" },
+            { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (dūcere)`, type: "verbe" }
+          );
+        } else {
+          latin = `${subj.nom} ${obj.acc} in castra ${vForm}.`;
+          tokens.push(
+            { display: subj.nom, role: subj.role, type: "nom" },
+            { display: obj.acc, role: obj.role, type: "acc" },
+            { display: "in", role: "Préposition (+ acc.)", type: "inv" },
+            { display: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", type: "acc" },
+            { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (dūcere)`, type: "verbe" }
+          );
+        }
+      } else {
+        latin = `${capitalize(obj.acc)} in castra ${vForm}.`;
+        tokens.push(
+          { display: capitalize(obj.acc), role: obj.role, type: "acc" },
+          { display: "in", role: "Préposition (+ acc.)", type: "inv" },
+          { display: "castra", role: "Accusatif n. pl. à sens sg. (C.C. Lieu, mouv.)", type: "acc" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (dūcere)`, type: "verbe" }
+        );
+      }
+      const placeFr = ["dans le camp", "au camp"];
+      const validParts = subj.nom ? [subj.frAlts, verb.frPerfByP[subj.p], obj.frAlts, placeFr] : [verb.frPerfByP[subj.p], obj.frAlts, placeFr];
+      const invParts = subj.nom ? [obj.frAlts, [...verb.frAltsSg, ...verb.frAltsPl], subj.frAlts, placeFr] : [];
+      const presentParts = subj.nom ? [subj.frAlts, verb.frPresByP[subj.p], obj.frAlts, placeFr] : [verb.frPresByP[subj.p], obj.frAlts, placeFr];
+      const vocab = [obj.vocab, { mot: "in (+ acc.)", sens: "dans / vers" }, { mot: "castra, -orum (n. pl.)", sens: "camp militaire (sens sg.)" }, { mot: "dūco, -ere, dūxī", sens: "conduire / mener" }];
+      if (subj.nom) vocab.push(subj.vocab);
+      const ref = subj.nom ? `${capitalize(subj.frAlts[0])} ${verb.frPerfByP[subj.p][0]} ${obj.frAlts[0]} dans le camp.` : `${capitalize(verb.frPerfByP[subj.p][0])} ${obj.frAlts[0]} dans le camp.`;
+      return { uid: `ver4j3:proc:duco:${subj.p}:${subj.nom || "imp"}:${objKey}:${invert ? "i" : "n"}`, verbKeys: ["duco"], topic: subj.topic || null, latin, reference: ref, invertedOrder: invert && Boolean(subj.nom), validNormalized: new Set(cartesianJoin(validParts).map(normalizeFr)), invertedNormalized: new Set(invParts.length ? cartesianJoin(invParts).map(normalizeFr) : []), presentNormalized: new Set(cartesianJoin(presentParts).map(normalizeFr)), tokens, vocab: shuffleNoMatch(vocab) };
+    }
+    if (kind === "sum") {
+      const verb = getVerbObj("sum");
+      const pairs = [
+        { p: 0, subj: null, attr: "consul", attrRole: "Nominatif m. sg. (Attribut)", attrFr: ["consul"], attrVoc: { mot: "consul, -is (m.)", sens: "consul" } },
+        { p: 1, subj: null, attr: "dux", attrRole: "Nominatif m. sg. (Attribut)", attrFr: ["chef", "le chef", "général", "le général"], attrVoc: { mot: "dux, ducis (m.)", sens: "chef / général" } },
+        { p: 3, subj: null, attr: "cives", attrRole: "Nominatif m. pl. (Attribut)", attrFr: ["citoyens", "des citoyens"], attrVoc: { mot: "civis, civis (m.)", sens: "citoyen" } },
+        { p: 4, subj: null, attr: "duces", attrRole: "Nominatif m. pl. (Attribut)", attrFr: ["chefs", "des chefs", "généraux"], attrVoc: { mot: "dux, ducis (m.)", sens: "chef / général" } },
+        { p: 2, subj: { nom: "Camillus", role: "Nominatif m. sg. (Sujet)", frAlts: ["camille"], vocab: { mot: "Camillus, -i (m.)", sens: "Camille" }, topic: "camille" }, attr: "dux", attrRole: "Nominatif m. sg. (Attribut)", attrFr: ["chef", "le chef", "un chef", "général", "un général"], attrVoc: { mot: "dux, ducis (m.)", sens: "chef / général" } },
+        { p: 2, subj: { nom: "Cincinnatus", role: "Nominatif m. sg. (Sujet)", frAlts: ["cincinnatus"], vocab: { mot: "Cincinnatus, -i (m.)", sens: "Cincinnatus" }, topic: "cincinnatus" }, attr: "consul", attrRole: "Nominatif m. sg. (Attribut)", attrFr: ["consul", "le consul", "un consul"], attrVoc: { mot: "consul, -is (m.)", sens: "consul" } },
+        { p: 2, subj: { nom: "Collatinus", role: "Nominatif m. sg. (Sujet)", frAlts: ["collatin"], vocab: { mot: "Collatinus, -i (m.)", sens: "Collatin" }, topic: "collatin" }, attr: "consul", attrRole: "Nominatif m. sg. (Attribut)", attrFr: ["consul", "le consul", "un consul"], attrVoc: { mot: "consul, -is (m.)", sens: "consul" } },
+        { p: 5, subj: { nom: "Romani", role: "Nominatif m. pl. (Sujet)", frAlts: ["les romains"], vocab: { mot: "Romanus, -i (m.)", sens: "Romain" } }, attr: "cives", attrRole: "Nominatif m. pl. (Attribut)", attrFr: ["des citoyens", "citoyens"], attrVoc: { mot: "civis, civis (m.)", sens: "citoyen" } }
+      ];
+      const item = pick(pairs);
+      const vForm = this.conjPerfDisplay(verb, item.p);
+      const tokens = [];
+      let latin = "";
+      if (item.subj) {
+        latin = `${item.subj.nom} ${item.attr} ${vForm}.`;
+        tokens.push(
+          { display: item.subj.nom, role: item.subj.role, type: "nom" },
+          { display: item.attr, role: item.attrRole, type: "nom" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[item.p].label.replace("pers. du ", "")} (esse)`, type: "verbe" }
+        );
+      } else {
+        latin = `${capitalize(item.attr)} ${vForm}.`;
+        tokens.push(
+          { display: capitalize(item.attr), role: item.attrRole, type: "nom" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[item.p].label.replace("pers. du ", "")} (esse)`, type: "verbe" }
+        );
+      }
+      const validParts = item.subj ? [item.subj.frAlts, verb.frPerfByP[item.p], item.attrFr] : [verb.frPerfByP[item.p], item.attrFr];
+      const presentParts = item.subj ? [item.subj.frAlts, verb.frPresByP[item.p], item.attrFr] : [verb.frPresByP[item.p], item.attrFr];
+      const vocab = [item.attrVoc, { mot: "sum, esse, fuī", sens: "être" }];
+      if (item.subj) vocab.push(item.subj.vocab);
+      const ref = item.subj ? `${capitalize(item.subj.frAlts[0])} ${verb.frPerfByP[item.p][0]} ${item.attrFr[0]}.` : `${capitalize(verb.frPerfByP[item.p][0])} ${item.attrFr[0]}.`;
+      return { uid: `ver4j3:proc:sum:${item.p}:${item.subj ? item.subj.nom : "imp"}:${item.attr}`, verbKeys: ["sum"], topic: item.subj ? (item.subj.topic || null) : null, latin, reference: ref, invertedOrder: false, validNormalized: new Set(cartesianJoin(validParts).map(normalizeFr)), invertedNormalized: new Set(), presentNormalized: new Set(cartesianJoin(presentParts).map(normalizeFr)), tokens, vocab: shuffleNoMatch(vocab) };
+    }
+    const pat = pick(this.data.procPatterns);
+    const verb = getVerbObj(pat.verbKey);
+    const subj = pick(this.data.procSubjects.filter(s => pat.subjTags.includes(s.tag)));
+    const objKey = pick(pat.objs);
+    const obj = this.data.procObjects[objKey];
+    if (subj.nom && subj.ambig3 && obj.ambig3 && ((subj.p === 5 && obj.num === "pl") || (subj.p === 2 && obj.num === "sg"))) return null;
+    if (subj.nom === "Cives" && objKey === "cives") return null;
+    if (subj.nom === "Romani" && objKey === "Romanos") return null;
+    if (subj.nom === "Galli" && objKey === "Gallos") return null;
+    if ((subj.nom === "Dux" || subj.nom === "Consul") && objKey === "ducem") return null;
+    const vForm = this.conjPerfDisplay(verb, subj.p);
+    const invert = subj.nom ? (Math.random() < 0.55) : false;
+    const tokens = [];
+    let latin = "";
+    if (subj.nom) {
+      if (invert) {
+        latin = `${capitalize(obj.acc)} ${subj.nom.toLowerCase()} ${vForm}.`;
+        tokens.push(
+          { display: capitalize(obj.acc), role: obj.role, type: "acc" },
+          { display: subj.nom.toLowerCase(), role: subj.role, type: "nom" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (${verb.inf})`, type: "verbe" }
+        );
+      } else {
+        latin = `${subj.nom} ${obj.acc} ${vForm}.`;
+        tokens.push(
+          { display: subj.nom, role: subj.role, type: "nom" },
+          { display: obj.acc, role: obj.role, type: "acc" },
+          { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (${verb.inf})`, type: "verbe" }
+        );
+      }
+    } else {
+      latin = `${capitalize(obj.acc)} ${vForm}.`;
+      tokens.push(
+        { display: capitalize(obj.acc), role: obj.role, type: "acc" },
+        { display: vForm, role: `Parfait ${this.data.perfectEndings[subj.p].label.replace("pers. du ", "")} (${verb.inf})`, type: "verbe" }
+      );
+    }
+    const objAlts = possessiveAlts(obj, subj.p);
+    const verbAlts = verb.frPerfByP[subj.p];
+    const presAlts = verb.frPresByP[subj.p];
+    const validParts = subj.nom ? [subj.frAlts, verbAlts, objAlts] : [verbAlts, objAlts];
+    const invParts = subj.nom ? [obj.frAlts, [...verb.frAltsSg, ...verb.frAltsPl], subj.frAlts] : [];
+    const presentParts = subj.nom ? [subj.frAlts, presAlts, objAlts] : [presAlts, objAlts];
+    const vocab = [obj.vocab, { mot: `${verb.lemma.split(",")[0]}, -${verb.inf.slice(-3)}, ${verb.stemDisplay}ī`, sens: verb.frInf }];
+    if (subj.nom) vocab.push(subj.vocab);
+    const ref = subj.nom ? `${capitalize(subj.frAlts[0])} ${verbAlts[0]} ${obj.frAlts[0]}.` : `${capitalize(verbAlts[0])} ${obj.frAlts[0]}.`;
+    return { uid: `ver4j3:proc:${verb.key}:${subj.p}:${subj.nom || "imp"}:${objKey}:${invert ? "i" : "n"}`, verbKeys: [verb.key], topic: subj.topic || null, latin, reference: ref, invertedOrder: invert, validNormalized: new Set(cartesianJoin(validParts).map(normalizeFr)), invertedNormalized: new Set(invParts.length ? cartesianJoin(invParts).map(normalizeFr) : []), presentNormalized: new Set(cartesianJoin(presentParts).map(normalizeFr)), tokens, vocab: shuffleNoMatch(vocab) };
+  }
+  hydrateFixed(item) {
+    const validNormalized = new Set(cartesianJoin(item.validParts).map(normalizeFr));
+    const invertedNormalized = new Set(item.invertedParts && item.invertedParts.length ? cartesianJoin(item.invertedParts).map(normalizeFr) : []);
+    const presentNormalized = new Set(item.presentParts && item.presentParts.length ? cartesianJoin(item.presentParts).map(normalizeFr) : []);
+    return { uid: `ver4j3:${item.uid}`, verbKeys: item.verbKeys || [], topic: item.topic || null, latin: item.latin, reference: item.reference, note: item.note || null, invertedOrder: Boolean(item.invertedOrder), validNormalized, invertedNormalized, presentNormalized, tokens: item.tokens, vocab: shuffleNoMatch(item.vocab) };
+  }
+  nextVersion(difficulty = "mixte", excludeVerbs = null, excludeTopics = null) {
+    const bucket = difficulty === "simple" ? "ver_simple" : difficulty === "complet" ? "ver_complet" : "ver_mixte";
+    const maxHistory = difficulty === "complet" ? Math.max(1, this.data.fixedSentences.length - 1) : 14;
+    const filterFn = item => {
+      if (excludeVerbs && item.verbKeys && item.verbKeys.some(k => excludeVerbs.has(k))) return false;
+      if (excludeTopics && item.topic && excludeTopics.has(item.topic)) return false;
+      return true;
+    };
+    return this.generateUnique(bucket, maxHistory, () => {
+      if (difficulty === "simple") return this.buildProceduralSimple();
+      if (difficulty === "complet") return this.hydrateFixed(pick(this.data.fixedSentences));
+      if (Math.random() < 0.6) return this.buildProceduralSimple();
+      return this.hydrateFixed(pick(this.data.fixedSentences));
+    }, 45, filterFn);
+  }
+  evaluateVersion(sentenceObj, userRaw) {
+    const norm = normalizeFr(userRaw);
+    if (!norm) return { status: "empty" };
+    if (sentenceObj.validNormalized.has(norm)) return { status: "ok" };
+    if (sentenceObj.invertedNormalized && sentenceObj.invertedNormalized.has(norm)) return { status: "inversion" };
+    if (sentenceObj.presentNormalized && sentenceObj.presentNormalized.has(norm)) return { status: "tense" };
+    return { status: "err" };
+  }
+}
+
+const engine = new ProceduralEngine4eJ3(JALON_DATA);
+const sessionStats = { success: 0, streak: 0 };
+let activeTab = "qcm";
+let defiInProgress = false;
+
+function recordResult(isCorrect, usedHint = false) {
+  if (isCorrect) {
+    sessionStats.success++;
+    if (!usedHint) sessionStats.streak++;
+    else sessionStats.streak = 0;
+  } else {
+    sessionStats.streak = 0;
+  }
+  document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+  document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+}
+
+function updateMemoLock() {
+  const btn = document.getElementById("btn-toggle-memo");
+  const panel = document.getElementById("memo-panel");
+  const shouldLock = activeTab === "defi" && defiInProgress;
+  if (shouldLock) {
+    panel.classList.remove("open");
+    btn.disabled = true;
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = "🔒 Mémo verrouillé";
+    btn.title = "Le Mémo Express est verrouillé pendant le Défi 10 Questions.";
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = "📖 Mémo Express";
+    btn.title = "Afficher ou masquer le mémo grammatical";
+  }
+}
+
+function renderDecodageHTML(tokens) {
+  const pills = tokens.map(t => `<span class="gram-pill ${t.type}"><span class="gp-word">${t.display}</span><span class="gp-role">${t.role}</span></span>`).join("");
+  return `<div class="decodage-wrap"><div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div><div class="decodage-pills">${pills}</div></div>`;
+}
+
+function initMemo() {
+  document.getElementById("memo-keys").innerHTML = JALON_DATA.memo.cles.map(c => `<div class="cas-card ${c.type}"><div class="cas-ending">${c.ending}</div><div class="cas-name">${c.name}</div><div class="cas-desc">${c.desc}</div></div>`).join("");
+  document.getElementById("memo-table-body").innerHTML = JALON_DATA.conjugationTable.map(d => `<tr><td><strong>${d.label}</strong></td><td class="latin">${d.ending}</td><td class="latin">${d.modelForm}</td><td class="latin">${d.esseForm}</td></tr>`).join("");
+  document.getElementById("memo-lexique-noms").innerHTML = JALON_DATA.nouns.map(n => `<span class="lexique-pill"><span class="latin">${n.lemma}</span> (${n.gender})&nbsp;: ${n.frSg}</span>`).join("");
+  document.getElementById("memo-lexique-verbes").innerHTML = JALON_DATA.verbs.map(v => `<span class="lexique-pill"><span class="latin">${v.lemma}</span>&nbsp;: ${v.frInf}</span>`).join("");
+  document.getElementById("memo-lexique-comp").innerHTML = JALON_DATA.extraVerbs.map(v => `<span class="lexique-pill"><span class="latin">${v.lemma}</span>&nbsp;: ${v.frInf}</span>`).join("");
+  const btn = document.getElementById("btn-toggle-memo");
+  const panel = document.getElementById("memo-panel");
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    const isOpen = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+function focusActiveInput() {
+  let inputId = null;
+  if (activeTab === "saisie") inputId = "saisie-input";
+  else if (activeTab === "version") inputId = "version-input";
+  else if (activeTab === "defi") inputId = "defi-input";
+  if (!inputId) return;
+  const el = document.getElementById(inputId);
+  if (el && !el.disabled) el.focus();
+}
+
+function initTabs() {
+  const btns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".mode-panel");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.mode;
+      btns.forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+      updateMemoLock();
+      setTimeout(focusActiveInput, 30);
+    });
+  });
+}
+
+let qcmCount = 0;
+let qcmAnswered = false;
+function renderNextQcm() {
+  qcmCount++;
+  qcmAnswered = false;
+  document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+  const item = engine.nextQcm();
+  const container = document.getElementById("qcm-container");
+  const optClass = item.optionLatin ? "option-btn latin-opt" : "option-btn";
+  container.innerHTML = `<div class="question-card"><span class="question-tag">${item.tag}</span><div class="question-prompt">${item.question}</div><div class="options-grid">${item.options.map((opt, i) => `<button type="button" class="${optClass}" data-idx="${i}">${opt}</button>`).join("")}</div><div class="feedback-box" id="qcm-feedback"></div><div class="next-row"><span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span><button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button></div></div>`;
+  const btns = container.querySelectorAll(".option-btn");
+  const fb = document.getElementById("qcm-feedback");
+  const nextBtn = document.getElementById("qcm-next");
+  const kbd = document.getElementById("qcm-kbd");
+  btns.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      if (qcmAnswered) return;
+      qcmAnswered = true;
+      const isOk = i === item.answer;
+      btns.forEach((b, j) => {
+        b.disabled = true;
+        if (j === item.answer) b.classList.add("correct");
+      });
+      if (!isOk) btn.classList.add("wrong");
+      recordResult(isOk, false);
+      fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+      fb.innerHTML = `<div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div><div>${item.explanation}</div>`;
+      nextBtn.style.display = "inline-block";
+      kbd.style.display = "inline";
+    });
+  });
+  nextBtn.addEventListener("click", renderNextQcm);
+}
+
+let saisieLevel = "essentiel";
+let saisieAnswered = false;
+let saisieUsedHint = false;
+function initSaisieControls() {
+  const btns = document.querySelectorAll("#saisie-level-ctrl .seg-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      saisieLevel = btn.dataset.level;
+      btns.forEach(b => b.classList.toggle("active", b === btn));
+      renderNextSaisie();
+    });
+  });
+}
+function renderNextSaisie() {
+  saisieAnswered = false;
+  saisieUsedHint = false;
+  const item = engine.nextSaisie(saisieLevel);
+  const container = document.getElementById("saisie-container");
+  container.innerHTML = `<div class="question-card"><span class="question-tag">${item.tag}</span><div class="question-prompt">${item.prompt}</div><div class="input-row"><input type="text" class="text-input" id="saisie-input" placeholder="Tape la forme latine ici..." autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button></div>${renderMacronBarHTML("saisie")}<div class="helper-row"><button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice (série non incrémentée)</button></div><div class="hint-box" id="saisie-hint-box">${item.hint}</div><div class="feedback-box" id="saisie-feedback"></div><div class="next-row"><span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span><button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button></div></div>`;
+  const input = document.getElementById("saisie-input");
+  const checkBtn = document.getElementById("saisie-check");
+  const hintBtn = document.getElementById("saisie-hint-btn");
+  const hintBox = document.getElementById("saisie-hint-box");
+  const fb = document.getElementById("saisie-feedback");
+  const nextBtn = document.getElementById("saisie-next");
+  const kbd = document.getElementById("saisie-kbd");
+  bindMacronButtons(container, input);
+  hintBtn.addEventListener("click", () => {
+    saisieUsedHint = true;
+    hintBox.classList.add("visible");
+    hintBtn.disabled = true;
+    input.focus();
+  });
+  function validate() {
+    if (saisieAnswered) return;
+    const evalRes = engine.evaluateSaisie(item, input.value);
+    if (evalRes.status === "empty") { input.focus(); return; }
+    if (evalRes.status === "macron_missing") {
+      fb.className = "feedback-box visible warn";
+      fb.innerHTML = `<div class="feedback-title">⚠️ Attention à l'homographe présent / parfait&nbsp;!</div><div>${evalRes.message}</div>`;
+      input.focus();
+      return;
+    }
+    saisieAnswered = true;
+    const isOk = evalRes.status === "ok";
+    input.disabled = true;
+    checkBtn.disabled = true;
+    hintBtn.disabled = true;
+    container.querySelectorAll(".macron-btn").forEach(b => b.disabled = true);
+    recordResult(isOk, saisieUsedHint);
+    fb.className = `feedback-box visible ${isOk ? (saisieUsedHint ? "warn" : "ok") : "err"}`;
+    fb.innerHTML = `<div class="feedback-title">${isOk ? (saisieUsedHint ? `✅ Correct avec indice (<span class="latin">${item.expectedDisplay}</span>) — la série repart à 0.` : `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expectedDisplay}</span>).`) : `❌ La forme attendue était&nbsp;: <span class="latin">${item.expectedDisplay}</span>.`}</div><div>${item.explanation}</div>`;
+    nextBtn.style.display = "inline-block";
+    kbd.style.display = "inline";
+  }
+  checkBtn.addEventListener("click", validate);
+  nextBtn.addEventListener("click", renderNextSaisie);
+  if (activeTab === "saisie") input.focus();
+}
+
+let versionDiff = "mixte";
+let versionAnswered = false;
+function initVersionControls() {
+  const btns = document.querySelectorAll("#version-diff-ctrl .seg-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      versionDiff = btn.dataset.diff;
+      btns.forEach(b => b.classList.toggle("active", b === btn));
+      renderNextVersion();
+    });
+  });
+}
+function renderNextVersion() {
+  versionAnswered = false;
+  const item = engine.nextVersion(versionDiff);
+  const container = document.getElementById("version-container");
+  const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+  container.innerHTML = `<div class="question-card"><span class="question-tag">Version latine • Analyse les terminaisons</span><div class="question-prompt">Traduis cette phrase latine en français (au passé composé ou au passé simple)&nbsp;:</div><div class="latin-display">${item.latin}</div><div class="input-row"><input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off"><button type="button" class="btn btn-primary" id="version-check">Vérifier</button></div><div class="helper-row"><button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire (lemmes mélangés)</button></div><div class="hint-box" id="version-vocab-box"><strong>Vocabulaire (dans le désordre, formes de dictionnaire)&nbsp;:</strong> ${vocabHTML}</div><div class="feedback-box" id="version-feedback"></div><div class="next-row"><span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span><button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button></div></div>`;
+  const input = document.getElementById("version-input");
+  const checkBtn = document.getElementById("version-check");
+  const vocabBtn = document.getElementById("version-vocab-btn");
+  const vocabBox = document.getElementById("version-vocab-box");
+  const fb = document.getElementById("version-feedback");
+  const nextBtn = document.getElementById("version-next");
+  const kbd = document.getElementById("version-kbd");
+  vocabBtn.addEventListener("click", () => {
+    vocabBox.classList.add("visible");
+    vocabBtn.disabled = true;
+    input.focus();
+  });
+  function validate() {
+    if (versionAnswered) return;
+    const evalRes = engine.evaluateVersion(item, input.value);
+    if (evalRes.status === "empty") { input.focus(); return; }
+    versionAnswered = true;
+    input.disabled = true;
+    checkBtn.disabled = true;
+    vocabBtn.disabled = true;
+    recordResult(evalRes.status === "ok", false);
+    const decodageHTML = renderDecodageHTML(item.tokens);
+    const noteHTML = item.note ? `<div class="culture-note">${item.note}</div>` : "";
+    const invTag = item.invertedOrder ? `<div style="margin-top:4px; font-size:0.82rem;"><em>Remarque&nbsp;:</em> dans cette phrase, le <strong>C.O.D.</strong> était placé avant le sujet — il fallait lire les terminaisons&nbsp;!</div>` : "";
+    if (evalRes.status === "ok") {
+      fb.className = "feedback-box visible ok";
+      fb.innerHTML = `<div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div><div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${invTag}${decodageHTML}${noteHTML}`;
+    } else if (evalRes.status === "inversion") {
+      fb.className = "feedback-box visible warn";
+      fb.innerHTML = `<div class="feedback-title">⚠️ Piège de l'ordre des mots&nbsp;: tu as inversé le Sujet et le C.O.D.&nbsp;!</div><div>En latin, ce n'est pas la place qui décide, mais la terminaison&nbsp;: repère le <strong>Nominatif</strong> (Sujet), l'<strong>Accusatif</strong> (C.O.D., souvent en <em>-m / -es</em> ou neutre pl. <em>-a</em>) et la personne du parfait (<em>-ī, -istī, -it, -imus, -istis, -ērunt</em>).</div><div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${decodageHTML}${noteHTML}`;
+    } else if (evalRes.status === "tense") {
+      fb.className = "feedback-box visible warn";
+      fb.innerHTML = `<div class="feedback-title">⚠️ Bon sens, mais erreur de temps&nbsp;: tu as traduit au présent&nbsp;!</div><div>Les verbes de cette phrase sont au <strong>parfait</strong> (désinences <em>-ī, -istī, -it, -imus, -istis, -ērunt</em>)&nbsp;: il faut traduire au <strong>passé composé</strong> ou au <strong>passé simple</strong>.</div><div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${decodageHTML}${noteHTML}`;
+    } else {
+      fb.className = "feedback-box visible err";
+      fb.innerHTML = `<div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div><div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${invTag}${decodageHTML}${noteHTML}`;
+    }
+    nextBtn.style.display = "inline-block";
+    kbd.style.display = "inline";
+  }
+  checkBtn.addEventListener("click", validate);
+  nextBtn.addEventListener("click", renderNextVersion);
+  if (activeTab === "version") input.focus();
+}
+
+const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+function startDefi() {
+  const usedVerbs = new Set();
+  const usedTopics = new Set();
+  const list = [];
+  const track = (verbKeyOrList, topic) => {
+    if (Array.isArray(verbKeyOrList)) verbKeyOrList.forEach(k => usedVerbs.add(k));
+    else if (verbKeyOrList) usedVerbs.add(verbKeyOrList);
+    if (topic) usedTopics.add(topic);
+  };
+  for (let i = 0; i < 3; i++) {
+    const v = engine.nextVersion(i === 2 ? "complet" : "simple", usedVerbs, usedTopics);
+    track(v.verbKeys, v.topic);
+    list.push({ kind: "version", data: v });
+  }
+  for (let i = 0; i < 3; i++) {
+    const s = engine.nextSaisie(i === 2 ? "complet" : "essentiel", usedVerbs);
+    track(s.verbKey, null);
+    list.push({ kind: "saisie", data: s });
+  }
+  for (let i = 0; i < 4; i++) {
+    const q = engine.nextQcm(usedVerbs, usedTopics);
+    track(q.verbKey, q.topic);
+    list.push({ kind: "qcm", data: q });
+  }
+  defiState.questions = shuffle(list);
+  defiState.idx = 0;
+  defiState.score = 0;
+  defiState.errors = [];
+  defiInProgress = true;
+  updateMemoLock();
+  renderDefiQuestion();
+}
+function renderDefiQuestion() {
+  const total = defiState.questions.length;
+  const container = document.getElementById("defi-container");
+  if (defiState.idx >= total) {
+    defiInProgress = false;
+    updateMemoLock();
+    renderDefiSummary();
+    return;
+  }
+  const num = defiState.idx + 1;
+  document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+  document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+  const qObj = defiState.questions[defiState.idx];
+  if (qObj.kind === "qcm") {
+    const item = qObj.data;
+    const optClass = item.optionLatin ? "option-btn latin-opt" : "option-btn";
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • QCM (${item.tag})</span><div class="question-prompt">${item.question}</div><div class="options-grid">${item.options.map((opt, i) => `<button type="button" class="${optClass}" data-idx="${i}">${opt}</button>`).join("")}</div></div>`;
+    container.querySelectorAll(".option-btn").forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        const isOk = i === item.answer;
+        recordResult(isOk, false);
+        if (isOk) defiState.score++;
+        else defiState.errors.push({ question: item.question, userAnswer: item.options[i], solution: item.options[item.answer], explanation: item.explanation });
+        defiState.idx++;
+        renderDefiQuestion();
+      });
+    });
+  } else if (qObj.kind === "saisie") {
+    const item = qObj.data;
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • Gymnastique des formes</span><div class="question-prompt">${item.prompt}</div><div class="input-row"><input type="text" class="text-input" id="defi-input" placeholder="Tape la forme latine..." autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button></div>${renderMacronBarHTML("defi")}</div>`;
+    const input = document.getElementById("defi-input");
+    bindMacronButtons(container, input);
+    document.getElementById("defi-submit").addEventListener("click", () => {
+      const raw = input.value.trim();
+      const evalRes = engine.evaluateSaisie(item, raw);
+      if (evalRes.status === "empty") { input.focus(); return; }
+      const isOk = evalRes.status === "ok";
+      recordResult(isOk, false);
+      if (isOk) defiState.score++;
+      else defiState.errors.push({ question: item.prompt, userAnswer: raw, solution: item.expectedDisplay, explanation: evalRes.status === "macron_missing" ? evalRes.message : item.explanation });
+      defiState.idx++;
+      renderDefiQuestion();
+    });
+    if (activeTab === "defi") input.focus();
+  } else {
+    const item = qObj.data;
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • Version (Latin → Français)</span><div class="question-prompt">Traduis cette phrase en français (passé composé ou passé simple)&nbsp;:</div><div class="latin-display">${item.latin}</div><div class="input-row"><input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off"><button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button></div></div>`;
+    const input = document.getElementById("defi-input");
+    document.getElementById("defi-submit").addEventListener("click", () => {
+      const raw = input.value.trim();
+      const evalRes = engine.evaluateVersion(item, raw);
+      if (evalRes.status === "empty") { input.focus(); return; }
+      const isOk = evalRes.status === "ok";
+      recordResult(isOk, false);
+      if (isOk) defiState.score++;
+      else defiState.errors.push({
+        question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`,
+        userAnswer: raw,
+        solution: item.reference,
+        explanation: evalRes.status === "inversion" ? "Piège de l'ordre des mots&nbsp;: tu as inversé le Sujet et le C.O.D. Repère le Nominatif et l'Accusatif." : evalRes.status === "tense" ? "Tu as traduit au présent&nbsp;! Les verbes sont au parfait (passé simple ou passé composé)." : "Repère bien le radical et les désinences du parfait (<em>-ī, -istī, -it, -imus, -istis, -ērunt</em>) ainsi que le rôle de chaque cas."
+      });
+      defiState.idx++;
+      renderDefiQuestion();
+    });
+    if (activeTab === "defi") input.focus();
+  }
+}
+function renderDefiSummary() {
+  const score = defiState.score;
+  const total = defiState.questions.length || LIVRET_TOTAL;
+  const livretStatus = syncLivretProgress(score, total);
+  document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+  document.getElementById("defi-progress-fill").style.width = "100%";
+  let honor = "Apprenti Décodeur";
+  let msg = "Tu es sur la bonne voie&nbsp;! Relis tes erreurs ci-dessous puis lance un nouveau défi.";
+  if (score >= 9) {
+    honor = "Maître du Latium 🏆";
+    msg = "Optime&nbsp;! Tu maîtrises parfaitement le parfait de l'indicatif actif, les 4 types de radicaux et les héros de la République romaine.";
+  } else if (score >= 7) {
+    honor = "Décodeur Confirmé ⭐";
+    msg = "Bene&nbsp;! Très bon résultat, encore un petit effort pour atteindre le sans-faute.";
+  }
+  let livretBannerHTML = "";
+  if (livretStatus.passed) {
+    const unlockState = livretStatus.alreadyPassed ? "reste débloqué" : "est désormais débloqué";
+    livretBannerHTML = `<div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><strong>🔓 Défi validé (${score}&nbsp;/&nbsp;${total})&nbsp;!</strong> Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${LIVRET_NEXT_TITLE}</strong> ${unlockState}.</div>`;
+  } else if (livretStatus.alreadyPassed) {
+    livretBannerHTML = `<div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><strong>Défi non validé sur cet essai (${score}&nbsp;/&nbsp;${total})</strong>, mais tu avais déjà réussi ce défi&nbsp;: le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${LIVRET_NEXT_TITLE}</strong> reste accessible.</div>`;
+  } else {
+    livretBannerHTML = `<div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><strong>🔒 Jalon suivant verrouillé&nbsp;:</strong> il faut obtenir au moins <strong>${LIVRET_SEUIL}&nbsp;/&nbsp;10</strong> au défi final pour débloquer le <strong>Jalon ${LIVRET_JALON_ID + 1} (${LIVRET_NEXT_TITLE})</strong>.</div>`;
+  }
+  const nextJalonBtnHTML = LIVRET_NEXT_FILE && (livretStatus.passed || livretStatus.alreadyPassed)
+    ? `<a href="${LIVRET_NEXT_FILE}" class="btn btn-primary">Jalon ${LIVRET_JALON_ID + 1}&nbsp;: ${LIVRET_NEXT_TITLE} ➜</a>`
+    : "";
+  const errorsHTML = defiState.errors.length === 0
+    ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+    : `<div class="errors-list"><h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des erreurs (${defiState.errors.length})&nbsp;:</h3>${defiState.errors.map(err => `<div class="error-recap-card"><div class="er-q">${err.question}</div><div class="er-user">Ta réponse&nbsp;: ${escapeHtml(err.userAnswer)}</div><div class="er-sol">Bonne réponse&nbsp;: ${escapeHtml(err.solution)}</div><div class="er-exp">💡 ${err.explanation}</div></div>`).join("")}</div>`;
+  document.getElementById("defi-container").innerHTML = `<div class="question-card defi-summary"><div class="score-circle"><span class="score-num">${score}</span><span class="score-den">sur ${total}</span></div><div class="honor-title">${honor}</div><p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>${livretBannerHTML}<div class="defi-nav-actions"><button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button><a href="${livretStatus.returnUrl}" class="btn btn-gold">← Retour à l’accueil</a>${nextJalonBtnHTML}</div>${errorsHTML}</div>`;
+  document.getElementById("defi-restart").addEventListener("click", startDefi);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (activeTab === "qcm") {
+    const nextBtn = document.getElementById("qcm-next");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+  } else if (activeTab === "saisie") {
+    const nextBtn = document.getElementById("saisie-next");
+    const checkBtn = document.getElementById("saisie-check");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+    else if (checkBtn && !checkBtn.disabled) { e.preventDefault(); checkBtn.click(); }
+  } else if (activeTab === "version") {
+    const nextBtn = document.getElementById("version-next");
+    const checkBtn = document.getElementById("version-check");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+    else if (checkBtn && !checkBtn.disabled) { e.preventDefault(); checkBtn.click(); }
+  } else if (activeTab === "defi") {
+    const submitBtn = document.getElementById("defi-submit");
+    if (submitBtn) { e.preventDefault(); submitBtn.click(); }
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  markJalonOpened();
+  initMemo();
+  initTabs();
+  initSaisieControls();
+  initVersionControls();
+  renderNextQcm();
+  renderNextSaisie();
+  renderNextVersion();
+  startDefi();
+});
+</script>
+</body>
+</html>

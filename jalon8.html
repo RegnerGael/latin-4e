@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 4e — Jalon 8 : Roma contra Carthaginem (Subordonnées de temps &amp; de cause)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn-home:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #ffffff;
+}
+.defi-nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.defi-nav-actions a.btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Latin 4<sup>e</sup> — Jalon 8&nbsp;: <em>Roma contra Carthaginem</em></h1>
+                </div>
+                <div class="header-stats">
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false">📖 Mémo Express</button>
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+            <div class="memo-grid" id="memo-keys"></div>
+            <div class="memo-columns">
+                <div class="memo-box">
+                    <h3>Tableau des conjonctions &amp; liaisons (+ indicatif)</h3>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Mot-outil</th>
+                                <th>Nature &amp; Sens</th>
+                                <th>Nuance d'emploi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="memo-table-body"></tbody>
+                    </table>
+                </div>
+                <div class="memo-box">
+                    <h3>Lexique &amp; repères officiels du Jalon 8 (4<sup>e</sup>)</h3>
+                    <div class="lexique-scroll">
+                        <div class="lexique-list" id="memo-lexique"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" data-mode="qcm" role="tab" aria-selected="true">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="saisie" role="tab" aria-selected="false">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="version" role="tab" aria-selected="false">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" data-mode="defi" role="tab" aria-selected="false">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- MODE 1 : QCM GUIDÉ -->
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Mode 1&nbsp;:</strong> QCM Guidé (<em>cum, postquam, quia, quod, autem</em>, syntaxe, lexique &amp; Guerres Puniques)</span>
+                    <span class="streak-badge" id="qcm-counter">Question n°&nbsp;1</span>
+                </div>
+                <div id="qcm-container"></div>
+            </section>
+
+            <!-- MODE 2 : GYMNASTIQUE DES FORMES -->
+            <section id="panel-saisie" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Niveau&nbsp;:</strong></span>
+                    <div class="segmented-control" id="saisie-level-ctrl">
+                        <button type="button" class="seg-btn active" data-level="essentiel">Essentiel (Conjonctions &amp; Analyse)</button>
+                        <button type="button" class="seg-btn" data-level="complet">Complet (Assemblage &amp; Thème)</button>
+                    </div>
+                </div>
+                <div id="saisie-container"></div>
+            </section>
+
+            <!-- MODE 3 : ATELIER VERSION -->
+            <section id="panel-version" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Difficulté&nbsp;:</strong></span>
+                    <div class="segmented-control" id="version-diff-ctrl">
+                        <button type="button" class="seg-btn" data-diff="simple">Simple (Combinatoire)</button>
+                        <button type="button" class="seg-btn" data-diff="complet">Complet (Nepos, Tite-Live &amp; Récit)</button>
+                        <button type="button" class="seg-btn active" data-diff="mixte">Mixte</button>
+                    </div>
+                </div>
+                <div id="version-container"></div>
+            </section>
+
+            <!-- MODE 4 : DÉFI 10 QUESTIONS -->
+            <section id="panel-defi" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM • 3 Manipulations • 3 Versions</span>
+                    <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="defi-progress-fill"></div>
+                </div>
+                <div id="defi-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+/* 1. UTILITAIRES DE NORMALISATION, SÉCURITÉ & TIRAGE SANS REMISE */
+function randInt(max) { return Math.floor(Math.random() * max); }
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = randInt(i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function escapeHTML(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function capFirst(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ""; }
+function lowerFirstLatin(str) {
+  if (!str) return "";
+  const proper = /^(Romani|Romanis|Romanorum|Romam|Roma|Poeni|Poenos|Poenis|Carthago|Carthaginem|Carthaginienses|Hannibal|Hannibalem|Scipio|Scipionem|Fabius|Cato|Italia|Italiam|Africa|Africam|Hispania|Hispaniam|Sicilia|Siciliam|Alpes|Cannas|Zamam|Saguntum|Hamilcar)\b/;
+  if (proper.test(str)) return str;
+  return str.charAt(0).toLowerCase() + str.slice(1);
+}
+function normalizeFr(str) {
+  return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").replace(/\b(qu|d|l|n|s)'\s*/g, "$1' ").replace(/[.,!?;:«»"()–—-]/g, " ").replace(/\s+/g, " ").trim();
+}
+function normalizeLatin(str) {
+  return String(str || "").toLowerCase().replace(/[,;!?.]/g, " ").replace(/[āēīōū]/g, m => ({ ā: "a", ē: "e", ī: "i", ō: "o", ū: "u" }[m])).replace(/\s+/g, " ").trim();
+}
+class Deck {
+  constructor(items) { this.source = items.slice(); this.queue = []; this.lastKey = null; }
+  size() { return this.source.length; }
+  next(keyFn = item => item.uid || JSON.stringify(item)) {
+    if (this.source.length === 0) return null;
+    if (this.queue.length === 0) {
+      this.queue = shuffle(this.source);
+      if (this.queue.length > 1 && keyFn(this.queue[0]) === this.lastKey) {
+        const swapIdx = 1 + randInt(this.queue.length - 1);
+        [this.queue[0], this.queue[swapIdx]] = [this.queue[swapIdx], this.queue[0]];
+      }
+    }
+    const item = this.queue.shift();
+    this.lastKey = keyFn(item);
+    return item;
+  }
+}
+
+/* 2. DONNÉES PÉDAGOGIQUES DU JALON 8 (CORRIGÉES & ENRICHIES) */
+const JALON_DATA = {
+  memo: {
+    cles: [
+      { type: "nom", ending: "CUM / POSTQUAM", name: "SUBORDONNÉES TEMPORELLES", desc: "<strong>cum</strong> (+ indic.) = quand, lorsque (<em>simultanéité</em>) • <strong>postquam</strong> (+ indic., souvent parfait) = après que, une fois que (<em>antériorité</em>)." },
+      { type: "acc", ending: "QUIA / QUOD", name: "SUBORDONNÉES CAUSALES", desc: "<strong>quia</strong> (+ indic.) = parce que (<em>fait réel</em>) • <strong>quod</strong> (+ indic.) = parce que, du fait que (<em>explication objective</em>)." },
+      { type: "conj", ending: "PRINCIPALE / SUB.", name: "MÉTHODE D'ANALYSE", desc: "1. Repérer la conjonction • 2. Isoler le <strong>verbe subordonné</strong> • 3. Identifier le <strong>verbe principal</strong> • <em>autem</em> (2<sup>e</sup> place) = or, mais." }
+    ]
+  },
+  conjTable: [
+    { mot: "cum (+ indic.)", sens: "Temporelle : quand, lorsque", nuance: "Simultanéité ou circonstance temporelle pure" },
+    { mot: "postquam (+ indic.)", sens: "Temporelle : après que, une fois que", nuance: "Antériorité (action 1), très souvent + parfait" },
+    { mot: "quia (+ indic.)", sens: "Causale : parce que", nuance: "Cause réelle énoncée comme un fait objectif" },
+    { mot: "quod (+ indic.)", sens: "Causale : parce que, du fait que", nuance: "Cause explicative ou justification factuelle" },
+    { mot: "autem (postpositif)", sens: "Coordination : or, mais, d'autre part", nuance: "Toujours placé en 2e position dans la proposition" }
+  ],
+  vocabOfficiel: [
+    { latin: "bellum, belli (n.)", fr: "la guerre", lemma: "bellum", hint: "Nom neutre de la 2e déclinaison (cf. belliqueux)." },
+    { latin: "pax, pacis (f.)", fr: "la paix", lemma: "pax", hint: "Nom féminin de la 3e déclinaison (cf. pacifique)." },
+    { latin: "copiae, copiarum (f. pl.)", fr: "les troupes, les forces", lemma: "copiae", hint: "Nom féminin employé au pluriel (1re déclinaison)." },
+    { latin: "imperator, imperatoris (m.)", fr: "le général en chef", lemma: "imperator", hint: "Nom masculin de la 3e déclinaison (cf. empereur)." },
+    { latin: "clades, cladis (f.)", fr: "le désastre, la défaite", lemma: "clades", hint: "Nom féminin de la 3e déclinaison : cl..., cladis." },
+    { latin: "bellum gerere (3)", fr: "faire la guerre", lemma: "bellum gerere", hint: "Expression officielle : bellum + verbe de la 3e conjugaison." },
+    { latin: "delere (2)", fr: "détruire", lemma: "delere", hint: "Verbe de la 2e conjugaison : Carthago ...nda est." }
+  ],
+  vocabComplementaire: [
+    { latin: "hostis, hostis (m.)", fr: "l'ennemi (public)", lemma: "hostis", hint: "Nom masculin de la 3e déclinaison (cf. hostile)." },
+    { latin: "dux, ducis (m.)", fr: "le chef, le guide", lemma: "dux", hint: "Nom masculin de la 3e déclinaison (cf. conduire)." },
+    { latin: "acies, aciei (f.)", fr: "la ligne de bataille", lemma: "acies", hint: "Nom féminin de la 5e déclinaison : in acie." },
+    { latin: "fortitudo, fortitudinis (f.)", fr: "le courage, la bravoure", lemma: "fortitudo", hint: "Nom féminin de la 3e déclinaison formé sur fortis." },
+    { latin: "consilium, consilii (n.)", fr: "le projet, le plan, la décision", lemma: "consilium", hint: "Nom neutre de la 2e déclinaison (cf. conseil)." },
+    { latin: "tuba, tubae (f.)", fr: "la trompette militaire", lemma: "tuba", hint: "Nom féminin de la 1re déclinaison : tuba sonat." },
+    { latin: "proelium, proelii (n.)", fr: "le combat, la bataille", lemma: "proelium", hint: "Nom neutre de la 2e déclinaison : multis proeliis." },
+    { latin: "vincere (3)", fr: "vaincre", lemma: "vincere", hint: "Verbe de la 3e conjugaison (parfait : vicit)." },
+    { latin: "timere (2)", fr: "craindre, avoir peur", lemma: "timere", hint: "Verbe de la 2e conjugaison (cf. timide)." },
+    { latin: "gaudere (2)", fr: "se réjouir", lemma: "gaudere", hint: "Verbe de la 2e conjugaison (ex. : cives gaudent)." }
+  ],
+  repereDates: [
+    { latin: "-264 / -241", fr: "1re Guerre Punique (Sicile)" },
+    { latin: "-218 / -202", fr: "2e Guerre Punique (Hannibal)" },
+    { latin: "-216", fr: "Bataille de Cannes" },
+    { latin: "-202", fr: "Bataille de Zama (Scipion)" },
+    { latin: "-149 / -146", fr: "3e Guerre Punique (destruction)" }
+  ],
+  combinatorial: {
+    cumPresAlerte: {
+      conj: "cum", acceptedConjs: ["cum"], distractors: ["postquam", "quia", "autem"], nature: "Subordonnée temporelle de simultanéité",
+      subClauses: [
+        { id: "tuba_sonat", lat: "tuba sonat", verb: "sonat", fr: "la trompette sonne", groups: [["trompette", "trompe"], ["sonne", "retentit", "resonne"]], tokens: [{ display: "tuba", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "sonat", role: "V. sub. présent (sonne)", type: "verbe" }], vocab: [{ mot: "tuba", sens: "la trompette" }, { mot: "sonat", sens: "sonne" }] },
+        { id: "dux_signum", lat: "dux signum dat", verb: "dat", fr: "le chef donne le signal", groups: [["chef", "general", "commandant"], ["donne"], ["signal", "ordre"]], tokens: [{ display: "dux", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "signum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "dat", role: "V. sub. présent (donne)", type: "verbe" }], vocab: [{ mot: "dux", sens: "le chef" }, { mot: "signum dat", sens: "donne le signal" }] },
+        { id: "imp_signum", lat: "imperator signum dat", verb: "dat", fr: "le général donne le signal", groups: [["general", "commandant", "chef"], ["donne"], ["signal", "ordre"]], tokens: [{ display: "imperator", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "signum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "dat", role: "V. sub. présent (donne)", type: "verbe" }], vocab: [{ mot: "imperator", sens: "le général en chef" }, { mot: "signum dat", sens: "donne le signal" }] },
+        { id: "hostis_appr", lat: "hostis appropinquat", verb: "appropinquat", fr: "l'ennemi s'approche", groups: [["ennemi"], ["approche"]], tokens: [{ display: "hostis", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "appropinquat", role: "V. sub. présent (s'approche)", type: "verbe" }], vocab: [{ mot: "hostis", sens: "l'ennemi" }, { mot: "appropinquat", sens: "s'approche" }] },
+        { id: "hostes_appr", lat: "hostes appropinquant", verb: "appropinquant", fr: "les ennemis s'approchent", groups: [["ennemis"], ["approchent"]], tokens: [{ display: "hostes", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "appropinquant", role: "V. sub. présent (s'approchent)", type: "verbe" }], vocab: [{ mot: "hostes", sens: "les ennemis" }, { mot: "appropinquant", sens: "s'approchent" }] },
+        { id: "copiae_adv", lat: "copiae hostium adveniunt", verb: "adveniunt", fr: "les troupes des ennemis arrivent", groups: [["troupes", "forces", "armees"], ["ennemis", "ennemies"], ["arrivent", "surviennent"]], tokens: [{ display: "copiae", role: "Nom. f. pl. (Sujet)", type: "nom" }, { display: "hostium", role: "Gén. m. pl. (des ennemis)", type: "cc" }, { display: "adveniunt", role: "V. sub. présent (arrivent)", type: "verbe" }], vocab: [{ mot: "copiae", sens: "les troupes" }, { mot: "adveniunt", sens: "arrivent" }] }
+      ],
+      mainClauses: [
+        { id: "miles_arma", lat: "miles arma capit", verb: "capit", fr: "le soldat prend ses armes", groups: [["soldat"], ["prend", "saisit"], ["armes"]], tokens: [{ display: "miles", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "arma", role: "Acc. n. pl. (C.O.D.)", type: "acc" }, { display: "capit", role: "V. principal présent (prend)", type: "verbe" }], vocab: [{ mot: "miles", sens: "le soldat" }, { mot: "arma capit", sens: "prend ses/les armes" }] },
+        { id: "milites_arma", lat: "milites arma capiunt", verb: "capiunt", fr: "les soldats prennent leurs armes", groups: [["soldats"], ["prennent", "saisissent"], ["armes"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "arma", role: "Acc. n. pl. (C.O.D.)", type: "acc" }, { display: "capiunt", role: "V. principal présent (prennent)", type: "verbe" }], vocab: [{ mot: "milites", sens: "les soldats" }, { mot: "arma capiunt", sens: "prennent leurs/les armes" }] },
+        { id: "miles_patria", lat: "miles pro patria pugnat", verb: "pugnat", fr: "le soldat combat pour la patrie", groups: [["soldat"], ["combat", "lutte", "bat"], ["patrie"]], tokens: [{ display: "miles", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "pro patria", role: "Abl. f. sg. (pour la patrie)", type: "cc" }, { display: "pugnat", role: "V. principal présent (combat)", type: "verbe" }], vocab: [{ mot: "pro patria", sens: "pour la patrie" }, { mot: "pugnat", sens: "combat" }] },
+        { id: "milites_pugnant", lat: "milites in acie pugnant", verb: "pugnant", fr: "les soldats combattent dans la ligne de bataille", groups: [["soldats"], ["combattent", "luttent", "battent"], ["bataille", "ligne"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "in acie", role: "Abl. f. sg. (en ligne de bataille)", type: "cc" }, { display: "pugnant", role: "V. principal présent (combattent)", type: "verbe" }], vocab: [{ mot: "in acie", sens: "dans la ligne de bataille" }, { mot: "pugnant", sens: "combattent" }] },
+        { id: "cives_muniunt", lat: "cives urbem muniunt", verb: "muniunt", fr: "les citoyens fortifient la ville", groups: [["citoyens"], ["fortifient", "defendent", "protegent"], ["ville", "cite"]], tokens: [{ display: "cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "muniunt", role: "V. principal présent (fortifient)", type: "verbe" }], vocab: [{ mot: "cives", sens: "les citoyens" }, { mot: "urbem muniunt", sens: "fortifient la ville" }] },
+        { id: "romani_bellum", lat: "Romani bellum gerunt", verb: "gerunt", fr: "les Romains font la guerre", groups: [["romains"], ["font", "menent"], ["guerre"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "gerunt", role: "V. principal présent (font)", type: "verbe" }], vocab: [{ mot: "bellum gerunt", sens: "font la guerre" }] },
+        { id: "milites_defendunt", lat: "milites castra defendunt", verb: "defendunt", fr: "les soldats défendent le camp", groups: [["soldats"], ["defendent", "protegent"], ["camp"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "castra", role: "Acc. n. pl. (le camp)", type: "acc" }, { display: "defendunt", role: "V. principal présent (défendent)", type: "verbe" }], vocab: [{ mot: "castra", sens: "le camp" }, { mot: "defendunt", sens: "défendent" }] }
+      ]
+    },
+    cumImparf: {
+      conj: "cum", acceptedConjs: ["cum"], distractors: ["postquam", "quod", "autem"], nature: "Subordonnée temporelle de simultanéité",
+      subClauses: [
+        { id: "poeni_vastabant", lat: "Poeni Italiam vastabant", verb: "vastabant", fr: "les Carthaginois dévastaient l'Italie", groups: [["carthaginois", "puniques"], ["devastaient", "ravageaient", "pillaient"], ["italie"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (les Carthaginois)", type: "nom" }, { display: "Italiam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "vastabant", role: "V. sub. imparfait (dévastaient)", type: "verbe" }], vocab: [{ mot: "Poeni", sens: "les Carthaginois" }, { mot: "vastabant", sens: "dévastaient / ravageaient" }] },
+        { id: "hannibal_gerebat", lat: "Hannibal in Italia bellum gerebat", verb: "gerebat", fr: "Hannibal faisait la guerre en Italie", groups: [["hannibal"], ["faisait", "menait"], ["guerre"], ["italie"]], tokens: [{ display: "Hannibal", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "in Italia", role: "Abl. f. sg. (en Italie)", type: "cc" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "gerebat", role: "V. sub. imparfait (faisait)", type: "verbe" }], vocab: [{ mot: "bellum gerebat", sens: "faisait la guerre" }] },
+        { id: "poeni_urbem", lat: "Poeni urbem petebant", verb: "petebant", fr: "les Carthaginois attaquaient la ville", groups: [["carthaginois", "puniques"], ["attaquaient", "marchaient", "cherchaient", "gagnaient"], ["ville", "cite"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (les Carthaginois)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petebant", role: "V. sub. imparfait (attaquaient)", type: "verbe" }], vocab: [{ mot: "Poeni", sens: "les Carthaginois" }, { mot: "petebant", sens: "attaquaient" }] },
+        { id: "hostes_oppugnabant", lat: "hostes castra oppugnabant", verb: "oppugnabant", fr: "les ennemis assiégeaient le camp", groups: [["ennemis"], ["assiegeaient", "attaquaient", "assaillaient"], ["camp"]], tokens: [{ display: "hostes", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "castra", role: "Acc. n. pl. (le camp)", type: "acc" }, { display: "oppugnabant", role: "V. sub. imparfait (assiégeaient)", type: "verbe" }], vocab: [{ mot: "castra", sens: "le camp" }, { mot: "oppugnabant", sens: "assiégeaient / attaquaient" }] }
+      ],
+      mainClauses: [
+        { id: "romani_muniebant", lat: "Romani urbem muniebant", verb: "muniebant", fr: "les Romains fortifiaient la ville", groups: [["romains"], ["fortifiaient", "defendaient"], ["ville", "cite"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "muniebant", role: "V. principal imparfait (fortifiaient)", type: "verbe" }], vocab: [{ mot: "muniebant", sens: "fortifiaient" }] },
+        { id: "senatus_mittebat", lat: "senatus novas copias mittebat", verb: "mittebat", fr: "le Sénat envoyait de nouvelles troupes", groups: [["senat"], ["envoyait"], ["nouvelles"], ["troupes", "forces"]], tokens: [{ display: "senatus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "novas copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "mittebat", role: "V. principal imparfait (envoyait)", type: "verbe" }], vocab: [{ mot: "novas copias", sens: "de nouvelles troupes" }, { mot: "mittebat", sens: "envoyait" }] },
+        { id: "fabius_vitabat", lat: "Fabius proelium vitabat", verb: "vitabat", fr: "Fabius évitait la bataille", groups: [["fabius"], ["evitait"], ["bataille", "combat"]], tokens: [{ display: "Fabius", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "proelium", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "vitabat", role: "V. principal imparfait (évitait)", type: "verbe" }], vocab: [{ mot: "proelium", sens: "le combat, la bataille" }, { mot: "vitabat", sens: "évitait" }] },
+        { id: "cives_timebant", lat: "cives cladem timebant", verb: "timebant", fr: "les citoyens craignaient un désastre", groups: [["citoyens"], ["craignaient", "redoutaient", "peur"], ["desastre", "defaite"]], tokens: [{ display: "cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "cladem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "timebant", role: "V. principal imparfait (craignaient)", type: "verbe" }], vocab: [{ mot: "cladem", sens: "un désastre, une défaite" }, { mot: "timebant", sens: "craignaient" }] },
+        { id: "milites_resistebant", lat: "milites fortiter resistebant", verb: "resistebant", fr: "les soldats résistaient courageusement", groups: [["soldats"], ["resistaient"], ["courageusement", "bravement", "vaillamment", "fortement"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "fortiter", role: "Adverbe (courageusement)", type: "cc" }, { display: "resistebant", role: "V. principal imparfait (résistaient)", type: "verbe" }], vocab: [{ mot: "fortiter", sens: "courageusement" }, { mot: "resistebant", sens: "résistaient" }] }
+      ]
+    },
+    postquamVictoire: {
+      conj: "postquam", acceptedConjs: ["postquam"], distractors: ["cum", "quia", "autem"], nature: "Subordonnée temporelle d'antériorité",
+      subClauses: [
+        { id: "imp_vicit", lat: "imperator hostes vicit", verb: "vicit", fr: "le général eut vaincu les ennemis", tag: "win", groups: [["general", "commandant", "chef"], ["vaincu", "vainquit", "battu", "battit", "defait"], ["ennemis"]], orderRegex: /(general|commandant|chef).*(vainc|batt|defa).*ennemis/, tokens: [{ display: "imperator", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "hostes", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "vicit", role: "V. sub. parfait (eut vaincu)", type: "verbe" }], vocab: [{ mot: "imperator", sens: "le général en chef" }, { mot: "vicit", sens: "vainquit / a vaincu" }] },
+        { id: "scipio_vicit", lat: "Scipio Poenos vicit", verb: "vicit", fr: "Scipion eut vaincu les Carthaginois", tag: "win", groups: [["scipion"], ["vaincu", "vainquit", "battu", "battit", "defait"], ["carthaginois", "puniques"]], orderRegex: /scipion.*(vainc|batt|defa).*(carthaginois|puniques)/, tokens: [{ display: "Scipio", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "Poenos", role: "Acc. m. pl. (les Carthaginois)", type: "acc" }, { display: "vicit", role: "V. sub. parfait (eut vaincu)", type: "verbe" }], vocab: [{ mot: "Poenos", sens: "les Carthaginois" }, { mot: "vicit", sens: "vainquit / a vaincu" }] },
+        { id: "romani_deleverunt", lat: "Romani Carthaginem deleverunt", verb: "deleverunt", fr: "les Romains eurent détruit Carthage", tag: "destroy", groups: [["romains"], ["detruit", "detruisirent", "rase", "raserent"], ["carthage"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "Carthaginem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "deleverunt", role: "V. sub. parfait (eurent détruit)", type: "verbe" }], vocab: [{ mot: "deleverunt", sens: "détruisirent / ont détruit" }] },
+        { id: "copiae_carth", lat: "copiae Carthaginem venerunt", verb: "venerunt", fr: "les troupes furent venues à Carthage", tag: "arrive", groups: [["troupes", "forces"], ["venues", "vinrent", "arrivees", "arriverent"], ["carthage"]], tokens: [{ display: "copiae", role: "Nom. f. pl. (les troupes)", type: "nom" }, { display: "Carthaginem", role: "Acc. f. sg. (à Carthage)", type: "cc" }, { display: "venerunt", role: "V. sub. parfait (furent venues)", type: "verbe" }], vocab: [{ mot: "copiae", sens: "les troupes" }, { mot: "venerunt", sens: "vinrent / sont venues" }] },
+        { id: "dux_pacem", lat: "dux pacem fecit", verb: "fecit", fr: "le chef eut fait la paix", tag: "peace", groups: [["chef", "general"], ["fait", "fit", "conclu", "conclut", "signe", "signa"], ["paix"]], tokens: [{ display: "dux", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "fecit", role: "V. sub. parfait (eut fait)", type: "verbe" }], vocab: [{ mot: "pacem fecit", sens: "fit / conclut la paix" }] },
+        { id: "romani_finiverunt", lat: "Romani bellum finiverunt", verb: "finiverunt", fr: "les Romains eurent achevé la guerre", tag: "endwar", groups: [["romains"], ["acheve", "acheverent", "fini", "finirent", "termine", "terminerent"], ["guerre"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "finiverunt", role: "V. sub. parfait (eurent achevé)", type: "verbe" }], vocab: [{ mot: "bellum finiverunt", sens: "achevèrent / terminèrent la guerre" }] }
+      ],
+      mainClauses: [
+        { id: "pax_facta", lat: "pax facta est", verb: "facta est", fr: "la paix fut faite", excludeSubTags: ["peace"], groups: [["paix"], ["faite", "conclue", "signee", "etablie"]], tokens: [{ display: "pax", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "facta est", role: "V. principal parfait passif (fut faite)", type: "verbe" }], vocab: [{ mot: "pax facta est", sens: "la paix fut faite" }] },
+        { id: "cives_gavisi", lat: "cives gavisi sunt", verb: "gavisi sunt", fr: "les citoyens se réjouirent", excludeSubTags: [], groups: [["citoyens"], ["rejouirent", "rejouis", "joyeux"]], tokens: [{ display: "cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "gavisi sunt", role: "V. principal parfait (se réjouirent)", type: "verbe" }], vocab: [{ mot: "gavisi sunt", sens: "se réjouirent" }] },
+        { id: "romani_laudaverunt", lat: "Romani imperatorem laudaverunt", verb: "laudaverunt", fr: "les Romains louèrent le général", excludeSubTags: ["peace", "arrive"], groups: [["romains"], ["louerent", "loue", "feliciterent", "felicite", "acclamerent", "acclame"], ["general", "chef", "commandant"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "imperatorem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "laudaverunt", role: "V. principal parfait (louèrent)", type: "verbe" }], vocab: [{ mot: "imperatorem", sens: "le général" }, { mot: "laudaverunt", sens: "louèrent / félicitèrent" }] },
+        { id: "milites_redierunt", lat: "milites Romam redierunt", verb: "redierunt", fr: "les soldats revinrent à Rome", excludeSubTags: ["arrive"], groups: [["soldats"], ["revinrent", "revenus", "retournerent", "retournes", "rentrerent", "rentres"], ["rome"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "Romam", role: "Acc. f. sg. (à Rome)", type: "cc" }, { display: "redierunt", role: "V. principal parfait (revinrent)", type: "verbe" }], vocab: [{ mot: "Romam", sens: "à Rome" }, { mot: "redierunt", sens: "revinrent / retournèrent" }] },
+        { id: "populus_celebravit", lat: "populus victoriam celebravit", verb: "celebravit", fr: "le peuple célébra la victoire", excludeSubTags: ["peace", "arrive"], groups: [["peuple"], ["celebra", "celebre", "feta", "fete"], ["victoire"]], tokens: [{ display: "populus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "victoriam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "celebravit", role: "V. principal parfait (célébra)", type: "verbe" }], vocab: [{ mot: "populus", sens: "le peuple" }, { mot: "celebravit", sens: "célébra" }] },
+        { id: "bellum_confectum", lat: "bellum confectum est", verb: "confectum est", fr: "la guerre fut achevée", excludeSubTags: ["endwar", "arrive"], groups: [["guerre"], ["achevee", "terminee", "finie"]], tokens: [{ display: "bellum", role: "Nom. n. sg. (Sujet)", type: "nom" }, { display: "confectum est", role: "V. principal parfait passif (fut achevée)", type: "verbe" }], vocab: [{ mot: "bellum", sens: "la guerre" }, { mot: "confectum est", sens: "fut achevée / terminée" }] }
+      ]
+    },
+    postquamCampagne: {
+      conj: "postquam", acceptedConjs: ["postquam"], distractors: ["cum", "quod", "autem"], nature: "Subordonnée temporelle d'antériorité",
+      subClauses: [
+        { id: "dux_dedit", lat: "dux signum dedit", verb: "dedit", fr: "le chef eut donné le signal", tag: "order", groups: [["chef", "general"], ["donne", "donna"], ["signal", "ordre"]], tokens: [{ display: "dux", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "signum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "dedit", role: "V. sub. parfait (eut donné)", type: "verbe" }], vocab: [{ mot: "signum dedit", sens: "donna le signal" }] },
+        { id: "imp_pervenit", lat: "imperator pervenit", verb: "pervenit", fr: "le général fut arrivé", tag: "order", groups: [["general", "chef", "commandant"], ["arrive", "arriva", "parvenu", "parvint"]], tokens: [{ display: "imperator", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "pervenit", role: "V. sub. parfait (fut arrivé)", type: "verbe" }], vocab: [{ mot: "imperator", sens: "le général en chef" }, { mot: "pervenit", sens: "arriva / est arrivé" }] },
+        { id: "hostes_appr_pf", lat: "hostes appropinquaverunt", verb: "appropinquaverunt", fr: "les ennemis se furent approchés", tag: "threat", groups: [["ennemis"], ["approches", "approcherent"]], tokens: [{ display: "hostes", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "appropinquaverunt", role: "V. sub. parfait (se furent approchés)", type: "verbe" }], vocab: [{ mot: "hostes", sens: "les ennemis" }, { mot: "appropinquaverunt", sens: "s'approchèrent" }] },
+        { id: "hannibal_alpes", lat: "Hannibal Alpes superavit", verb: "superavit", fr: "Hannibal eut franchi les Alpes", tag: "hannibal", groups: [["hannibal"], ["franchi", "franchit", "traverse", "traversa", "surmonte", "surmonta"], ["alpes"]], tokens: [{ display: "Hannibal", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "Alpes", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "superavit", role: "V. sub. parfait (eut franchi)", type: "verbe" }], vocab: [{ mot: "superavit", sens: "franchit / a franchi" }] },
+        { id: "hannibal_imp", lat: "Hannibal imperator factus est", verb: "factus est", fr: "Hannibal fut devenu général", tag: "hannibal_init", groups: [["hannibal"], ["devenu", "devint", "fait", "nomme", "elu"], ["general", "commandant", "chef"]], tokens: [{ display: "Hannibal", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "imperator", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "factus est", role: "V. sub. parfait (fut devenu)", type: "verbe" }], vocab: [{ mot: "imperator factus est", sens: "fut fait / devint général" }] },
+        { id: "poeni_paraverunt", lat: "Poeni bellum paraverunt", verb: "paraverunt", fr: "les Carthaginois eurent préparé la guerre", tag: "threat", groups: [["carthaginois", "puniques"], ["prepare", "preparerent"], ["guerre"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "paraverunt", role: "V. sub. parfait (eurent préparé)", type: "verbe" }], vocab: [{ mot: "Poeni", sens: "les Carthaginois" }, { mot: "paraverunt", sens: "préparèrent" }] }
+      ],
+      mainClauses: [
+        { id: "milites_pugn_pf", lat: "milites pugnaverunt", verb: "pugnaverunt", fr: "les soldats combattirent", allowedSubTags: ["order", "threat"], groups: [["soldats"], ["combattirent", "combattu", "lutterent", "lutte", "battirent"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "pugnaverunt", role: "V. principal parfait (combattirent)", type: "verbe" }], vocab: [{ mot: "pugnaverunt", sens: "combattirent / ont combattu" }] },
+        { id: "milites_cucurrerunt", lat: "milites cucurrerunt", verb: "cucurrerunt", fr: "les soldats coururent", allowedSubTags: ["order"], groups: [["soldats"], ["coururent", "couru", "elancerent", "elances", "accoururent"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "cucurrerunt", role: "V. principal parfait (coururent)", type: "verbe" }], vocab: [{ mot: "cucurrerunt", sens: "coururent" }] },
+        { id: "milites_impetum", lat: "milites impetum fecerunt", verb: "fecerunt", fr: "les soldats lancèrent l'assaut", allowedSubTags: ["order"], groups: [["soldats"], ["lancerent", "lance", "firent", "fait", "menerent"], ["assaut", "attaque", "charge"]], tokens: [{ display: "milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "impetum", role: "Acc. m. sg. (l'assaut)", type: "acc" }, { display: "fecerunt", role: "V. principal parfait (lancèrent)", type: "verbe" }], vocab: [{ mot: "impetum fecerunt", sens: "lancèrent l'assaut / firent une attaque" }] },
+        { id: "cives_muniv", lat: "cives urbem muniverunt", verb: "muniverunt", fr: "les citoyens fortifièrent la ville", allowedSubTags: ["threat", "hannibal"], groups: [["citoyens"], ["fortifierent", "fortifie", "defendirent"], ["ville", "cite"]], tokens: [{ display: "cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "muniverunt", role: "V. principal parfait (fortifièrent)", type: "verbe" }], vocab: [{ mot: "muniverunt", sens: "fortifièrent" }] },
+        { id: "romani_parav", lat: "Romani copias paraverunt", verb: "paraverunt", fr: "les Romains préparèrent des troupes", allowedSubTags: ["threat", "hannibal", "hannibal_init"], groups: [["romains"], ["preparerent", "prepare", "leverent", "leve", "rassemblerent"], ["troupes", "forces"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "paraverunt", role: "V. principal parfait (préparèrent)", type: "verbe" }], vocab: [{ mot: "copias", sens: "des troupes" }, { mot: "paraverunt", sens: "préparèrent" }] },
+        { id: "senatus_misit", lat: "senatus legiones misit", verb: "misit", fr: "le Sénat envoya des légions", allowedSubTags: ["threat", "hannibal", "hannibal_init"], groups: [["senat"], ["envoya", "envoye"], ["legions", "troupes"]], tokens: [{ display: "senatus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "legiones", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "misit", role: "V. principal parfait (envoya)", type: "verbe" }], vocab: [{ mot: "senatus", sens: "le Sénat" }, { mot: "misit", sens: "envoya" }] },
+        { id: "in_italiam_perv", lat: "in Italiam pervenit", verb: "pervenit", fr: "il arriva en Italie", allowedSubTags: ["hannibal"], groups: [["il"], ["arriva", "arrive", "parvint", "parvenu"], ["italie"]], tokens: [{ display: "in Italiam", role: "Acc. f. sg. (en Italie)", type: "cc" }, { display: "pervenit", role: "V. principal parfait (il arriva)", type: "verbe" }], vocab: [{ mot: "in Italiam", sens: "en Italie" }, { mot: "pervenit", sens: "arriva" }] },
+        { id: "in_italiam_cont", lat: "in Italiam contendit", verb: "contendit", fr: "il se dirigea vers l'Italie", allowedSubTags: ["hannibal_init"], groups: [["il"], ["dirigea", "dirige", "marcha", "marche", "gagna", "alla"], ["italie"]], tokens: [{ display: "in Italiam", role: "Acc. f. sg. (vers l'Italie)", type: "cc" }, { display: "contendit", role: "V. principal parfait (il se dirigea)", type: "verbe" }], vocab: [{ mot: "contendit", sens: "se dirigea / marcha" }] },
+        { id: "saguntum_opp", lat: "Saguntum oppugnavit", verb: "oppugnavit", fr: "il assiégea Sagonte", allowedSubTags: ["hannibal_init"], groups: [["il"], ["assiegea", "assiege", "attaqua", "attaque"], ["sagonte"]], tokens: [{ display: "Saguntum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "oppugnavit", role: "V. principal parfait (il assiégea)", type: "verbe" }], vocab: [{ mot: "oppugnavit", sens: "assiégea / attaqua" }] }
+      ]
+    },
+    causalePresentDanger: {
+      conjs: ["quia", "quod"], acceptedConjs: ["quia", "quod"], distractors: ["cum", "postquam", "autem"], nature: "Subordonnée causale",
+      mainClauses: [
+        { id: "milites_timent", lat: "Milites timent", verb: "timent", fr: "Les soldats craignent", groups: [["soldats"], ["craignent", "peur", "redoutent"]], tokens: [{ display: "Milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "timent", role: "V. principal présent (craignent)", type: "verbe" }], vocab: [{ mot: "timent", sens: "craignent / ont peur" }] },
+        { id: "cives_muniunt_c", lat: "Cives urbem muniunt", verb: "muniunt", fr: "Les citoyens fortifient la ville", groups: [["citoyens"], ["fortifient", "defendent"], ["ville", "cite"]], tokens: [{ display: "Cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "muniunt", role: "V. principal présent (fortifient)", type: "verbe" }], vocab: [{ mot: "urbem muniunt", sens: "fortifient la ville" }] },
+        { id: "romani_parant_c", lat: "Romani bellum parant", verb: "parant", fr: "Les Romains préparent la guerre", groups: [["romains"], ["preparent"], ["guerre"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "parant", role: "V. principal présent (préparent)", type: "verbe" }], vocab: [{ mot: "bellum parant", sens: "préparent la guerre" }] },
+        { id: "senatus_mittit_c", lat: "Senatus copias mittit", verb: "mittit", fr: "Le Sénat envoie des troupes", groups: [["senat"], ["envoie"], ["troupes", "forces"]], tokens: [{ display: "Senatus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "mittit", role: "V. principal présent (envoie)", type: "verbe" }], vocab: [{ mot: "copias", sens: "des troupes" }, { mot: "mittit", sens: "envoie" }] },
+        { id: "cives_pacem_c", lat: "Cives pacem petunt", verb: "petunt", fr: "Les citoyens demandent la paix", groups: [["citoyens"], ["demandent", "reclament", "cherchent"], ["paix"]], tokens: [{ display: "Cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petunt", role: "V. principal présent (demandent)", type: "verbe" }], vocab: [{ mot: "pacem petunt", sens: "demandent la paix" }] }
+      ],
+      subClauses: [
+        { id: "hostis_appr_c", lat: "hostis appropinquat", verb: "appropinquat", fr: "l'ennemi s'approche", groups: [["ennemi"], ["approche"]], tokens: [{ display: "hostis", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "appropinquat", role: "V. sub. présent (s'approche)", type: "verbe" }], vocab: [{ mot: "hostis", sens: "l'ennemi" }, { mot: "appropinquat", sens: "s'approche" }] },
+        { id: "poeni_urbem_pr", lat: "Poeni urbem petunt", verb: "petunt", fr: "les Carthaginois attaquent la ville", excludeMainIds: ["cives_pacem_c"], groups: [["carthaginois", "puniques"], ["attaquent", "marchent", "gagnent"], ["ville", "cite"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petunt", role: "V. sub. présent (attaquent)", type: "verbe" }], vocab: [{ mot: "Poeni", sens: "les Carthaginois" }, { mot: "petunt", sens: "attaquent" }] },
+        { id: "hostis_copias", lat: "hostis ingentes copias habet", verb: "habet", fr: "l'ennemi a d'immenses troupes", groups: [["ennemi"], ["a", "possede", "dispose"], ["immenses", "grandes", "nombreuses", "enormes"], ["troupes", "forces"]], tokens: [{ display: "hostis", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "ingentes copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "habet", role: "V. sub. présent (a)", type: "verbe" }], vocab: [{ mot: "ingentes copias", sens: "d'immenses troupes" }, { mot: "habet", sens: "a" }] },
+        { id: "bellum_longum", lat: "bellum longum est", verb: "est", fr: "la guerre est longue", excludeMainIds: ["romani_parant_c"], groups: [["guerre"], ["est"], ["longue"]], tokens: [{ display: "bellum", role: "Nom. n. sg. (Sujet)", type: "nom" }, { display: "longum", role: "Nom. n. sg. (Attribut)", type: "nom" }, { display: "est", role: "V. sub. présent (est)", type: "verbe" }], vocab: [{ mot: "bellum", sens: "la guerre" }, { mot: "longum", sens: "longue" }] },
+        { id: "clades_magna", lat: "clades magna est", verb: "est", fr: "le désastre est grand", excludeMainIds: ["romani_parant_c"], groups: [["desastre", "defaite"], ["est"], ["grand", "grande", "lourd", "lourde"]], tokens: [{ display: "clades", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "magna", role: "Nom. f. sg. (Attribut)", type: "nom" }, { display: "est", role: "V. sub. présent (est)", type: "verbe" }], vocab: [{ mot: "clades", sens: "le désastre, la défaite" }] },
+        { id: "hostes_vastant", lat: "hostes agros vastant", verb: "vastant", fr: "les ennemis dévastent les champs", groups: [["ennemis"], ["devastent", "ravagent", "pillent"], ["champs", "terres", "campagnes"]], tokens: [{ display: "hostes", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "agros", role: "Acc. m. pl. (les champs)", type: "acc" }, { display: "vastant", role: "V. sub. présent (dévastent)", type: "verbe" }], vocab: [{ mot: "agros", sens: "les champs / les terres" }, { mot: "vastant", sens: "dévastent" }] }
+      ]
+    },
+    causalePresentJoie: {
+      conjs: ["quia", "quod"], acceptedConjs: ["quia", "quod"], distractors: ["cum", "postquam", "autem"], nature: "Subordonnée causale",
+      mainClauses: [
+        { id: "cives_gaudent", lat: "Cives gaudent", verb: "gaudent", fr: "Les citoyens se réjouissent", groups: [["citoyens"], ["rejouissent", "joyeux", "heureux"]], tokens: [{ display: "Cives", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "gaudent", role: "V. principal présent (se réjouissent)", type: "verbe" }], vocab: [{ mot: "gaudent", sens: "se réjouissent" }] },
+        { id: "romani_gaudent", lat: "Romani gaudent", verb: "gaudent", fr: "Les Romains se réjouissent", groups: [["romains"], ["rejouissent", "joyeux", "heureux"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "gaudent", role: "V. principal présent (se réjouissent)", type: "verbe" }], vocab: [{ mot: "gaudent", sens: "se réjouissent" }] },
+        { id: "populus_laudat", lat: "Populus imperatorem laudat", verb: "laudat", fr: "Le peuple loue le général", groups: [["peuple"], ["loue", "felicite", "acclame"], ["general", "chef", "commandant"]], tokens: [{ display: "Populus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "imperatorem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "laudat", role: "V. principal présent (loue)", type: "verbe" }], vocab: [{ mot: "imperatorem", sens: "le général" }, { mot: "laudat", sens: "loue / félicite" }] },
+        { id: "milites_laeti", lat: "Milites laeti sunt", verb: "sunt", fr: "Les soldats sont joyeux", groups: [["soldats"], ["sont"], ["joyeux", "heureux", "contents"]], tokens: [{ display: "Milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "laeti", role: "Nom. m. pl. (Attribut)", type: "nom" }, { display: "sunt", role: "V. principal présent (sont)", type: "verbe" }], vocab: [{ mot: "laeti sunt", sens: "sont joyeux" }] }
+      ],
+      subClauses: [
+        { id: "pax_facta_c", lat: "pax facta est", verb: "facta est", fr: "la paix a été faite", groups: [["paix"], ["faite", "conclue", "signee"]], tokens: [{ display: "pax", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "facta est", role: "V. sub. parfait passif (a été faite)", type: "verbe" }], vocab: [{ mot: "pax facta est", sens: "la paix a été faite" }] },
+        { id: "dux_vicit_c", lat: "dux hostes vicit", verb: "vicit", fr: "le chef a vaincu les ennemis", groups: [["chef", "general"], ["vaincu", "vainquit", "battu"], ["ennemis"]], orderRegex: /(chef|general).*(vainc|batt).*ennemis/, tokens: [{ display: "dux", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "hostes", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "vicit", role: "V. sub. parfait (a vaincu)", type: "verbe" }], vocab: [{ mot: "vicit", sens: "a vaincu" }] },
+        { id: "scipio_vicit_c", lat: "Scipio Poenos vicit", verb: "vicit", fr: "Scipion a vaincu les Carthaginois", groups: [["scipion"], ["vaincu", "vainquit", "battu"], ["carthaginois", "puniques"]], orderRegex: /scipion.*(vainc|batt).*(carthaginois|puniques)/, tokens: [{ display: "Scipio", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "Poenos", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "vicit", role: "V. sub. parfait (a vaincu)", type: "verbe" }], vocab: [{ mot: "Poenos", sens: "les Carthaginois" }, { mot: "vicit", sens: "a vaincu" }] },
+        { id: "urbs_servata", lat: "urbs servata est", verb: "servata est", fr: "la ville a été sauvée", groups: [["ville", "cite"], ["sauvee", "preservee"]], tokens: [{ display: "urbs", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "servata est", role: "V. sub. parfait passif (a été sauvée)", type: "verbe" }], vocab: [{ mot: "servata est", sens: "a été sauvée" }] },
+        { id: "imp_clarus", lat: "imperator clarus est", verb: "est", fr: "le général est célèbre", excludeMainIds: ["cives_gaudent", "romani_gaudent"], groups: [["general", "chef"], ["est"], ["celebre", "illustre", "fameux"]], tokens: [{ display: "imperator", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "clarus", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "est", role: "V. sub. présent (est)", type: "verbe" }], vocab: [{ mot: "clarus", sens: "célèbre, illustre" }] }
+      ]
+    },
+    causalePasse: {
+      conjs: ["quia", "quod"], acceptedConjs: ["quia", "quod"], distractors: ["cum", "postquam", "autem"], nature: "Subordonnée causale",
+      mainClauses: [
+        { id: "romani_timebant", lat: "Romani timebant", verb: "timebant", fr: "Les Romains craignaient", tag: "fear", groups: [["romains"], ["craignaient", "peur", "redoutaient"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "timebant", role: "V. principal imparfait (craignaient)", type: "verbe" }], vocab: [{ mot: "timebant", sens: "craignaient / avaient peur" }] },
+        { id: "romani_acrem", lat: "Romani acrem ducem timebant", verb: "timebant", fr: "Les Romains craignaient le chef ardent", tag: "fear_hannibal", groups: [["romains"], ["craignaient", "peur", "redoutaient"], ["ardent", "vif", "redoutable", "fougueux"], ["chef", "general"]], orderRegex: /romains.*(craign|peur|redout).*(chef|general)/, tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "acrem ducem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "timebant", role: "V. principal imparfait (craignaient)", type: "verbe" }], vocab: [{ mot: "acrem ducem", sens: "le chef ardent" }, { mot: "timebant", sens: "craignaient" }] },
+        { id: "romani_parebant", lat: "Romani duci parebant", verb: "parebant", fr: "Les Romains obéissaient au chef", tag: "obey", groups: [["romains"], ["obeissaient"], ["chef", "general"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "duci", role: "Dat. m. sg. (au chef)", type: "cc" }, { display: "parebant", role: "V. principal imparfait (obéissaient)", type: "verbe" }], vocab: [{ mot: "duci parebant", sens: "obéissaient au chef" }] },
+        { id: "scipio_victor", lat: "Scipio victor fuit", verb: "fuit", fr: "Scipion fut vainqueur", tag: "roman_win", groups: [["scipion"], ["fut", "ete"], ["vainqueur", "victorieux"]], tokens: [{ display: "Scipio", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "victor", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "fuit", role: "V. principal parfait (fut)", type: "verbe" }], vocab: [{ mot: "victor fuit", sens: "fut vainqueur" }] },
+        { id: "romani_non_desp", lat: "Romani non desperaverunt", verb: "desperaverunt", fr: "Les Romains ne désespérèrent pas", tag: "roman_courage", groups: [["romains"], ["desespererent", "desespere", "perdu espoir"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "non desperaverunt", role: "V. principal parfait (ne désespérèrent pas)", type: "verbe" }], vocab: [{ mot: "non desperaverunt", sens: "ne désespérèrent pas" }] },
+        { id: "milites_non_fug", lat: "Milites non fugerunt", verb: "fugerunt", fr: "Les soldats ne fuirent pas", tag: "roman_courage", groups: [["soldats"], ["fuirent", "fui", "enfuirent", "enfuis"]], tokens: [{ display: "Milites", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "non fugerunt", role: "V. principal parfait (ne fuirent pas)", type: "verbe" }], vocab: [{ mot: "non fugerunt", sens: "ne fuirent pas" }] }
+      ],
+      subClauses: [
+        { id: "poeni_petebant_c", lat: "Poeni urbem petebant", verb: "petebant", fr: "les Carthaginois attaquaient la ville", allowedMainTags: ["fear"], groups: [["carthaginois", "puniques"], ["attaquaient", "marchaient", "gagnaient"], ["ville", "cite"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "urbem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petebant", role: "V. sub. imparfait (attaquaient)", type: "verbe" }], vocab: [{ mot: "Poeni", sens: "les Carthaginois" }, { mot: "petebant", sens: "attaquaient" }] },
+        { id: "hannibal_copias", lat: "Hannibal ingentes copias habebat", verb: "habebat", fr: "Hannibal avait d'immenses troupes", allowedMainTags: ["fear"], groups: [["hannibal"], ["avait", "possedait"], ["immenses", "grandes", "nombreuses", "enormes"], ["troupes", "forces"]], tokens: [{ display: "Hannibal", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "ingentes copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "habebat", role: "V. sub. imparfait (avait)", type: "verbe" }], vocab: [{ mot: "ingentes copias", sens: "d'immenses troupes" }] },
+        { id: "magnas_copias_il", lat: "magnas copias habebat", verb: "habebat", fr: "il avait de grandes troupes", allowedMainTags: ["fear_hannibal", "roman_win"], groups: [["il"], ["avait", "possedait"], ["grandes", "nombreuses", "immenses"], ["troupes", "forces"]], tokens: [{ display: "magnas copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "habebat", role: "V. sub. imparfait (il avait)", type: "verbe" }], vocab: [{ mot: "magnas copias", sens: "de grandes troupes" }, { mot: "habebat", sens: "avait" }] },
+        { id: "saepe_vicit_il", lat: "saepe hostes vicit", verb: "vicit", fr: "il vainquit souvent les ennemis", allowedMainTags: ["fear_hannibal"], groups: [["il"], ["souvent"], ["vainquit", "vaincu", "battit", "battu"], ["ennemis"]], tokens: [{ display: "saepe", role: "Adverbe (souvent)", type: "cc" }, { display: "hostes", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "vicit", role: "V. sub. parfait (il vainquit)", type: "verbe" }], vocab: [{ mot: "saepe", sens: "souvent" }, { mot: "vicit", sens: "vainquit / a vaincu" }] },
+        { id: "clarus_erat", lat: "clarus erat", verb: "erat", fr: "il était illustre", allowedMainTags: ["obey"], groups: [["il"], ["etait"], ["illustre", "celebre", "fameux"]], tokens: [{ display: "clarus", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "erat", role: "V. sub. imparfait (il était)", type: "verbe" }], vocab: [{ mot: "clarus erat", sens: "était célèbre / illustre" }] },
+        { id: "ingenium_habebat", lat: "magnum ingenium habebat", verb: "habebat", fr: "il avait un grand génie", allowedMainTags: ["obey", "fear_hannibal", "roman_win"], groups: [["il"], ["avait", "possedait"], ["grand"], ["genie", "talent", "esprit", "intelligence"]], tokens: [{ display: "magnum ingenium", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "habebat", role: "V. sub. imparfait (il avait)", type: "verbe" }], vocab: [{ mot: "magnum ingenium", sens: "un grand génie / talent" }] },
+        { id: "milites_fortes", lat: "milites fortes habebat", verb: "habebat", fr: "il avait de courageux soldats", allowedMainTags: ["roman_win", "fear_hannibal"], groups: [["il"], ["avait", "possedait"], ["courageux", "forts", "braves", "vaillants"], ["soldats"]], tokens: [{ display: "milites fortes", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "habebat", role: "V. sub. imparfait (il avait)", type: "verbe" }], vocab: [{ mot: "fortes", sens: "courageux, vaillants" }, { mot: "habebat", sens: "avait" }] },
+        { id: "fortitudo_magna", lat: "Romanorum fortitudo magna erat", verb: "erat", fr: "le courage des Romains était grand", allowedMainTags: ["roman_win", "roman_courage"], groups: [["courage", "bravoure", "force"], ["romains"], ["etait"], ["grand", "grande"]], tokens: [{ display: "Romanorum", role: "Gén. m. pl. (des Romains)", type: "cc" }, { display: "fortitudo", role: "Nom. f. sg. (le courage)", type: "nom" }, { display: "magna", role: "Nom. f. sg. (Attribut)", type: "nom" }, { display: "erat", role: "V. sub. imparfait (était)", type: "verbe" }], vocab: [{ mot: "fortitudo", sens: "le courage, la bravoure" }] },
+        { id: "patriam_amabant", lat: "patriam valde amabant", verb: "amabant", fr: "ils aimaient fortement la patrie", allowedMainTags: ["roman_courage"], groups: [["ils"], ["aimaient"], ["fortement", "beaucoup", "profondement"], ["patrie"]], tokens: [{ display: "patriam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "valde", role: "Adverbe (fortement)", type: "cc" }, { display: "amabant", role: "V. sub. imparfait (ils aimaient)", type: "verbe" }], vocab: [{ mot: "valde", sens: "fortement, beaucoup" }, { mot: "amabant", sens: "aimaient" }] },
+        { id: "clades_ingens", lat: "clades ingens erat", verb: "erat", fr: "le désastre était immense", allowedMainTags: ["fear"], groups: [["desastre", "defaite"], ["etait"], ["immense", "enorme", "terrible", "grand", "grande"]], tokens: [{ display: "clades", role: "Nom. f. sg. (Sujet)", type: "nom" }, { display: "ingens", role: "Nom. f. sg. (Attribut)", type: "nom" }, { display: "erat", role: "V. sub. imparfait (était)", type: "verbe" }], vocab: [{ mot: "clades", sens: "le désastre, la défaite" }, { mot: "ingens", sens: "immense" }] }
+      ]
+    },
+    autemPairs: [
+      { id: "autem_desp", firstWord: "Romani", restMain: "non desperaverunt", mainVerb: "desperaverunt", conj2: "quod", sub: "patriam valde amabant", subVerb: "amabant", fr: "Mais les Romains ne désespérèrent pas, du fait qu'ils aimaient fortement la patrie.", groups: [["romains"], ["desespererent", "desespere"], ["aimaient"], ["patrie"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (mais / or)", type: "conj" }, { display: "non desperaverunt", role: "V. principal parfait (ne désespérèrent pas)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "patriam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "valde", role: "Adverbe (fortement)", type: "cc" }, { display: "amabant", role: "V. sub. imparfait (aimaient)", type: "verbe" }], vocab: [{ mot: "autem", sens: "mais, or" }, { mot: "desperaverunt", sens: "désespérèrent" }, { mot: "valde", sens: "fortement" }] },
+      { id: "autem_fabius", firstWord: "Fabius", restMain: "proelium vitabat", mainVerb: "vitabat", conj2: "quia", sub: "Hannibalem timebat", subVerb: "timebat", fr: "Or Fabius évitait la bataille, parce qu'il craignait Hannibal.", groups: [["fabius"], ["evitait"], ["bataille", "combat"], ["craignait", "redoutait", "peur"], ["hannibal"]], tokens: [{ display: "Fabius", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (or / mais)", type: "conj" }, { display: "proelium", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "vitabat", role: "V. principal imparfait (évitait)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "Hannibalem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "timebat", role: "V. sub. imparfait (craignait)", type: "verbe" }], vocab: [{ mot: "autem", sens: "or, mais" }, { mot: "vitabat", sens: "évitait" }, { mot: "timebat", sens: "craignait" }] },
+      { id: "autem_scipio", firstWord: "Scipio", restMain: "in Africam contendit", mainVerb: "contendit", conj2: "quod", sub: "Carthaginem petebat", subVerb: "petebat", fr: "Mais Scipion se dirigea vers l'Afrique, du fait qu'il attaquait Carthage.", groups: [["scipion"], ["dirigea", "marcha", "alla"], ["afrique"], ["attaquait", "visait", "gagnait"], ["carthage"]], tokens: [{ display: "Scipio", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (mais / or)", type: "conj" }, { display: "in Africam", role: "Acc. f. sg. (vers l'Afrique)", type: "cc" }, { display: "contendit", role: "V. principal parfait (se dirigea)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "Carthaginem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petebat", role: "V. sub. imparfait (attaquait)", type: "verbe" }], vocab: [{ mot: "autem", sens: "mais, or" }, { mot: "contendit", sens: "se dirigea" }, { mot: "petebat", sens: "attaquait" }] },
+      { id: "autem_cato", firstWord: "Cato", restMain: "Carthaginem delere volebat", mainVerb: "volebat", conj2: "quia", sub: "Poenos timebat", subVerb: "timebat", fr: "Mais Caton voulait détruire Carthage, parce qu'il craignait les Carthaginois.", groups: [["caton"], ["voulait"], ["detruire"], ["carthage"], ["craignait", "redoutait", "peur"], ["carthaginois", "puniques"]], tokens: [{ display: "Cato", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (mais / or)", type: "conj" }, { display: "Carthaginem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "delere volebat", role: "Inf. + V. principal (voulait détruire)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "Poenos", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "timebat", role: "V. sub. imparfait (craignait)", type: "verbe" }], vocab: [{ mot: "autem", sens: "mais, or" }, { mot: "delere", sens: "détruire" }, { mot: "volebat", sens: "voulait" }] },
+      { id: "autem_poeni", firstWord: "Poeni", restMain: "pacem petiverunt", mainVerb: "petiverunt", conj2: "quod", sub: "copias amiserunt", subVerb: "amiserunt", fr: "Or les Carthaginois demandèrent la paix, du fait qu'ils avaient perdu leurs troupes.", groups: [["carthaginois", "puniques"], ["demanderent", "demande", "reclamerent"], ["paix"], ["perdu", "perdirent"], ["troupes", "forces"]], tokens: [{ display: "Poeni", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (or / mais)", type: "conj" }, { display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "petiverunt", role: "V. principal parfait (demandèrent)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "copias", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "amiserunt", role: "V. sub. parfait (perdirent)", type: "verbe" }], vocab: [{ mot: "autem", sens: "or, mais" }, { mot: "pacem petiverunt", sens: "demandèrent la paix" }, { mot: "amiserunt", sens: "perdirent" }] },
+      { id: "autem_senatus", firstWord: "Senatus", restMain: "pacem recusavit", mainVerb: "recusavit", conj2: "quia", sub: "victoriae fidebat", subVerb: "fidebat", fr: "Mais le Sénat refusa la paix, parce qu'il avait confiance en la victoire.", groups: [["senat"], ["refusa", "refuse"], ["paix"], ["confiance", "croyait", "fiait"], ["victoire"]], tokens: [{ display: "Senatus", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (mais / or)", type: "conj" }, { display: "pacem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "recusavit", role: "V. principal parfait (refusa)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "victoriae", role: "Dat. f. sg. (en la victoire)", type: "cc" }, { display: "fidebat", role: "V. sub. imparfait (avait confiance)", type: "verbe" }], vocab: [{ mot: "autem", sens: "mais, or" }, { mot: "recusavit", sens: "refusa" }, { mot: "fidebat", sens: "avait confiance" }] }
+    ]
+  },
+  authorSentences: [
+    { uid: "auth:alpes", latin: "Postquam Hannibal Alpes superavit, in Italiam pervenit.", fr: "Après qu'Hannibal eut franchi les Alpes, il arriva en Italie.", conjType: "postquam", groups: [["hannibal"], ["franchi", "franchit", "traverse", "traversa", "surmonte"], ["alpes"], ["arriva", "arrive", "parvint"], ["italie"]], tokens: [{ display: "Postquam", role: "Conj. temporelle (après que)", type: "conj" }, { display: "Hannibal", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "Alpes", role: "Acc. f. pl. (C.O.D.)", type: "acc" }, { display: "superavit", role: "V. sub. parfait (eut franchi)", type: "verbe" }, { display: "in Italiam", role: "Acc. f. sg. (en Italie)", type: "cc" }, { display: "pervenit", role: "V. principal parfait (arriva)", type: "verbe" }], vocab: [{ mot: "postquam", sens: "après que" }, { mot: "superavit", sens: "franchit / eut franchi" }, { mot: "pervenit", sens: "arriva" }] },
+    { uid: "auth:elephantos", latin: "Postquam imperator factus est, ingentes copias et elephantos per Alpes duxit.", fr: "Après qu'il fut devenu général, il conduisit d'immenses troupes et des éléphants à travers les Alpes.", conjType: "postquam", groups: [["devenu", "devint", "fait", "nomme"], ["general", "commandant"], ["conduisit", "conduit", "mena", "mene"], ["troupes", "forces"], ["elephants"], ["alpes"]], tokens: [{ display: "Postquam", role: "Conj. temporelle (après que)", type: "conj" }, { display: "imperator", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "factus est", role: "V. sub. parfait (fut devenu)", type: "verbe" }, { display: "ingentes copias et elephantos", role: "Acc. pl. (C.O.D.)", type: "acc" }, { display: "per Alpes", role: "Acc. f. pl. (à travers les Alpes)", type: "cc" }, { display: "duxit", role: "V. principal parfait (conduisit)", type: "verbe" }], vocab: [{ mot: "imperator factus est", sens: "fut fait / devint général" }, { mot: "ingentes copias", sens: "d'immenses troupes" }, { mot: "duxit", sens: "conduisit / mena" }] },
+    { uid: "auth:cannes", latin: "Apud Cannas ingentem cladem Romanis intulit, quia callidum consilium adhibuit.", fr: "À Cannes, il infligea un immense désastre aux Romains, parce qu'il employa un plan habile.", conjType: "causal", groups: [["cannes"], ["infligea", "inflige", "porta", "porte"], ["desastre", "defaite"], ["romains"], ["employa", "employe", "utilisa", "utilise"], ["plan", "projet", "ruse", "strategie", "tactique"], ["habile", "ruse", "ingenieux", "astucieux"]], tokens: [{ display: "Apud Cannas", role: "Acc. f. pl. (à / près de Cannes)", type: "cc" }, { display: "ingentem cladem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "Romanis", role: "Dat. m. pl. (aux Romains)", type: "cc" }, { display: "intulit", role: "V. principal parfait (infligea)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "callidum consilium", role: "Acc. n. sg. (un plan habile)", type: "acc" }, { display: "adhibuit", role: "V. sub. parfait (employa)", type: "verbe" }], vocab: [{ mot: "cladem intulit", sens: "infligea un désastre" }, { mot: "callidum consilium", sens: "un plan habile / rusé" }, { mot: "adhibuit", sens: "employa / utilisa" }] },
+    { uid: "auth:multis_proeliis", latin: "In Italia Romanos multis proeliis vicit, quod magnum ingenium habebat.", fr: "En Italie, il vainquit les Romains dans de nombreux combats, du fait qu'il avait un grand génie.", conjType: "causal", groups: [["italie"], ["vainquit", "vaincu", "battit", "battu"], ["romains"], ["combats", "batailles"], ["avait", "possedait"], ["genie", "talent", "esprit", "intelligence"]], tokens: [{ display: "In Italia", role: "Abl. f. sg. (en Italie)", type: "cc" }, { display: "Romanos", role: "Acc. m. pl. (C.O.D.)", type: "acc" }, { display: "multis proeliis", role: "Abl. n. pl. (dans de nombreux combats)", type: "cc" }, { display: "vicit", role: "V. principal parfait (vainquit)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "magnum ingenium", role: "Acc. n. sg. (un grand génie)", type: "acc" }, { display: "habebat", role: "V. sub. imparfait (avait)", type: "verbe" }], vocab: [{ mot: "multis proeliis", sens: "dans de nombreux combats" }, { mot: "magnum ingenium", sens: "un grand génie / talent" }] },
+    { uid: "auth:scipio_africam", latin: "Cum Scipio in Africam contendit, Hannibal ex Italia revocatus est.", fr: "Quand Scipion se dirigea vers l'Afrique, Hannibal fut rappelé d'Italie.", conjType: "cum", groups: [["scipion"], ["dirigea", "dirige", "marcha", "alla"], ["afrique"], ["hannibal"], ["rappele"], ["italie"]], tokens: [{ display: "Cum", role: "Conj. temporelle (quand)", type: "conj" }, { display: "Scipio", role: "Nom. m. sg. (Sujet sub.)", type: "nom" }, { display: "in Africam", role: "Acc. f. sg. (vers l'Afrique)", type: "cc" }, { display: "contendit", role: "V. sub. parfait (se dirigea)", type: "verbe" }, { display: "Hannibal", role: "Nom. m. sg. (Sujet principal)", type: "nom" }, { display: "ex Italia", role: "Abl. f. sg. (d'Italie)", type: "cc" }, { display: "revocatus est", role: "V. principal parfait passif (fut rappelé)", type: "verbe" }], vocab: [{ mot: "contendit", sens: "se dirigea" }, { mot: "revocatus est", sens: "fut rappelé" }] },
+    { uid: "auth:zama", latin: "Apud Zamam Scipio victor fuit, quia Romanorum fortitudo magna erat.", fr: "À Zama, Scipion fut vainqueur, parce que le courage des Romains était grand.", conjType: "causal", groups: [["zama"], ["scipion"], ["vainqueur", "victorieux"], ["courage", "bravoure", "force"], ["romains"], ["grand", "grande"]], tokens: [{ display: "Apud Zamam", role: "Acc. f. sg. (à / près de Zama)", type: "cc" }, { display: "Scipio", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "victor", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "fuit", role: "V. principal parfait (fut)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "Romanorum", role: "Gén. m. pl. (des Romains)", type: "cc" }, { display: "fortitudo", role: "Nom. f. sg. (le courage)", type: "nom" }, { display: "magna erat", role: "Attribut + V. sub. (était grand)", type: "verbe" }], vocab: [{ mot: "victor fuit", sens: "fut vainqueur" }, { mot: "fortitudo", sens: "le courage, la bravoure" }] },
+    { uid: "auth:romani_autem", latin: "Romani autem non desperaverunt, quod patriam valde amabant.", fr: "Mais les Romains ne désespérèrent pas, du fait qu'ils aimaient fortement la patrie.", conjType: "causal", groups: [["mais", "or", "cependant"], ["romains"], ["desespererent", "desespere"], ["aimaient"], ["patrie"]], tokens: [{ display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "autem", role: "Coord. postpositive (mais / or)", type: "conj" }, { display: "non desperaverunt", role: "V. principal parfait (ne désespérèrent pas)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "patriam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "valde", role: "Adverbe (fortement)", type: "cc" }, { display: "amabant", role: "V. sub. imparfait (aimaient)", type: "verbe" }], vocab: [{ mot: "autem", sens: "mais, or" }, { mot: "non desperaverunt", sens: "ne désespérèrent pas" }, { mot: "valde", sens: "fortement" }] },
+    { uid: "auth:corvus", latin: "Primo bello Punico Romani Siciliam ceperunt, quia novas naves paraverunt.", fr: "Lors de la première guerre punique, les Romains prirent la Sicile, parce qu'ils préparèrent de nouveaux navires.", conjType: "causal", groups: [["premiere", "1re"], ["guerre", "punique"], ["romains"], ["prirent", "pris", "conquirent", "conquis"], ["sicile"], ["preparerent", "prepare", "construisirent"], ["nouveaux"], ["navires", "bateaux", "vaisseaux"]], tokens: [{ display: "Primo bello Punico", role: "Abl. de temps (lors de la 1re guerre punique)", type: "cc" }, { display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "Siciliam", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "ceperunt", role: "V. principal parfait (prirent)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "novas naves", role: "Acc. f. pl. (de nouveaux navires)", type: "acc" }, { display: "paraverunt", role: "V. sub. parfait (préparèrent)", type: "verbe" }], vocab: [{ mot: "ceperunt", sens: "prirent / conquirent" }, { mot: "naves", sens: "des navires" }, { mot: "paraverunt", sens: "préparèrent" }] },
+    { uid: "auth:serment", latin: "Cum Hannibal puer erat, pater Hamilcar filium ad aras duxit.", fr: "Quand Hannibal était enfant, son père Hamilcar conduisit son fils aux autels.", conjType: "cum", groups: [["hannibal"], ["etait"], ["enfant", "garcon", "jeune"], ["pere", "hamilcar"], ["fils"], ["autels"], ["conduisit", "conduit", "mena", "amena"]], tokens: [{ display: "Cum", role: "Conj. temporelle (quand)", type: "conj" }, { display: "Hannibal", role: "Nom. m. sg. (Sujet sub.)", type: "nom" }, { display: "puer", role: "Nom. m. sg. (Attribut)", type: "nom" }, { display: "erat", role: "V. sub. imparfait (était)", type: "verbe" }, { display: "pater Hamilcar", role: "Nom. m. sg. (Sujet principal)", type: "nom" }, { display: "filium", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "ad aras", role: "Acc. f. pl. (aux autels)", type: "cc" }, { display: "duxit", role: "V. principal parfait (conduisit)", type: "verbe" }], vocab: [{ mot: "puer", sens: "enfant" }, { mot: "ad aras", sens: "aux autels" }, { mot: "duxit", sens: "conduisit / mena" }] },
+    { uid: "auth:sagonte", latin: "Postquam Hannibal Saguntum delevit, secundum bellum Punicum coepit.", fr: "Après qu'Hannibal eut détruit Sagonte, la deuxième guerre punique commença.", conjType: "postquam", groups: [["hannibal"], ["detruit", "detruisit", "rasa"], ["sagonte"], ["deuxieme", "seconde", "2e"], ["guerre"], ["commenca", "commence", "debuta"]], tokens: [{ display: "Postquam", role: "Conj. temporelle (après que)", type: "conj" }, { display: "Hannibal", role: "Nom. m. sg. (Sujet sub.)", type: "nom" }, { display: "Saguntum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "delevit", role: "V. sub. parfait (eut détruit)", type: "verbe" }, { display: "secundum bellum Punicum", role: "Nom. n. sg. (Sujet principal)", type: "nom" }, { display: "coepit", role: "V. principal parfait (commença)", type: "verbe" }], vocab: [{ mot: "delevit", sens: "détruisit / eut détruit" }, { mot: "coepit", sens: "commença" }] },
+    { uid: "auth:fabius_cunctator", latin: "Fabius proelium vitabat, quod Hannibalem in campo vincere non poterat.", fr: "Fabius évitait la bataille, du fait qu'il ne pouvait pas vaincre Hannibal en rase campagne.", conjType: "causal", groups: [["fabius"], ["evitait"], ["bataille", "combat"], ["pouvait"], ["vaincre", "battre"], ["hannibal"]], tokens: [{ display: "Fabius", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "proelium", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "vitabat", role: "V. principal imparfait (évitait)", type: "verbe" }, { display: "quod", role: "Conj. causale (du fait que)", type: "conj" }, { display: "Hannibalem", role: "Acc. m. sg. (C.O.D.)", type: "acc" }, { display: "in campo", role: "Abl. m. sg. (en plaine / rase campagne)", type: "cc" }, { display: "vincere non poterat", role: "Inf. + V. sub. (ne pouvait vaincre)", type: "verbe" }], vocab: [{ mot: "vitabat", sens: "évitait" }, { mot: "in campo", sens: "en plaine / rase campagne" }, { mot: "non poterat", sens: "ne pouvait pas" }] },
+    { uid: "auth:carthago_146", latin: "Postquam Romani Carthaginem deleverunt, mare Mediterraneum rexerunt.", fr: "Après que les Romains eurent détruit Carthage, ils dominèrent la mer Méditerranée.", conjType: "postquam", groups: [["romains"], ["detruit", "detruisirent", "rase", "raserent"], ["carthage"], ["dominerent", "dirigerent", "gouvernerent", "regnerent", "maitriserent"], ["mediterranee", "mer"]], tokens: [{ display: "Postquam", role: "Conj. temporelle (après que)", type: "conj" }, { display: "Romani", role: "Nom. m. pl. (Sujet)", type: "nom" }, { display: "Carthaginem", role: "Acc. f. sg. (C.O.D.)", type: "acc" }, { display: "deleverunt", role: "V. sub. parfait (eurent détruit)", type: "verbe" }, { display: "mare Mediterraneum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "rexerunt", role: "V. principal parfait (dominèrent)", type: "verbe" }], vocab: [{ mot: "deleverunt", sens: "détruisirent / eurent détruit" }, { mot: "rexerunt", sens: "dirigèrent / dominèrent" }] },
+    { uid: "auth:caton", latin: "Cato bellum contra Carthaginem poscebat, quia urbem potentem timebat.", fr: "Caton réclamait la guerre contre Carthage, parce qu'il craignait la puissante cité.", conjType: "causal", groups: [["caton"], ["reclamait", "demandait", "exigeait"], ["guerre"], ["carthage"], ["craignait", "redoutait", "peur"], ["ville", "cite"], ["puissante"]], tokens: [{ display: "Cato", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "bellum", role: "Acc. n. sg. (C.O.D.)", type: "acc" }, { display: "contra Carthaginem", role: "Acc. f. sg. (contre Carthage)", type: "cc" }, { display: "poscebat", role: "V. principal imparfait (réclamait)", type: "verbe" }, { display: "quia", role: "Conj. causale (parce que)", type: "conj" }, { display: "urbem potentem", role: "Acc. f. sg. (la cité puissante)", type: "acc" }, { display: "timebat", role: "V. sub. imparfait (craignait)", type: "verbe" }], vocab: [{ mot: "poscebat", sens: "réclamait / demandait" }, { mot: "potentem", sens: "puissante" }] },
+    { uid: "auth:miles_acie", latin: "Cum miles in acie pugnat, patriam et cives servat.", fr: "Quand le soldat combat dans la ligne de bataille, il sauve la patrie et les citoyens.", conjType: "cum", groups: [["soldat"], ["combat", "lutte"], ["bataille", "ligne"], ["patrie"], ["citoyens"], ["sauve", "protege"]], tokens: [{ display: "Cum", role: "Conj. temporelle (quand)", type: "conj" }, { display: "miles", role: "Nom. m. sg. (Sujet)", type: "nom" }, { display: "in acie", role: "Abl. f. sg. (en ligne de bataille)", type: "cc" }, { display: "pugnat", role: "V. sub. présent (combat)", type: "verbe" }, { display: "patriam et cives", role: "Acc. (C.O.D.)", type: "acc" }, { display: "servat", role: "V. principal présent (sauve)", type: "verbe" }], vocab: [{ mot: "in acie", sens: "dans la ligne de bataille" }, { mot: "servat", sens: "sauve / protège" }] }
+  ],
+  themeItems: [
+    { uid: "th:imperator_pervenit", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Après que le général est arrivé, les soldats ont combattu.</strong>&nbsp;» (aide&nbsp;: <em>imperator, pervenit, milites, pugnaverunt</em>)", expected: "Postquam imperator pervenit, milites pugnaverunt.", accepted: ["Postquam imperator pervenit milites pugnaverunt", "Postquam imperator venit milites pugnaverunt", "Postquam dux pervenit milites pugnaverunt", "Postquam dux venit milites pugnaverunt", "Milites pugnaverunt postquam imperator pervenit"], hint: "« Après que » = <strong>Postquam</strong> + parfait <em>pervenit</em> ; principale : <em>milites pugnaverunt</em>.", explanation: "Traduction de référence : <span class=\"latin\">Postquam imperator pervenit, milites pugnaverunt.</span>" },
+    { uid: "th:romani_timent_copias", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Les Romains craignent l'ennemi parce qu'il a de grandes troupes.</strong>&nbsp;» (aide&nbsp;: <em>Romani, hostem, timent, magnas/ingentes copias, habet</em>)", expected: "Romani hostem timent quia magnas copias habet.", accepted: ["Romani hostem timent quia magnas copias habet", "Romani hostem timent quod magnas copias habet", "Romani hostem timent quia ingentes copias habet", "Romani hostem timent quod ingentes copias habet", "Romani hostem timent quia copias magnas habet", "Romani hostem timent quod copias magnas habet", "Romani hostem timent quia copias ingentes habet", "Romani hostem timent quod copias ingentes habet", "Romani timent hostem quia magnas copias habet", "Romani timent hostem quod magnas copias habet", "Romani timent hostem quia ingentes copias habet", "Romani timent hostem quod ingentes copias habet"], hint: "Principale : <em>Romani hostem timent</em> + causale <strong>quia</strong> (ou <em>quod</em>) + <em>magnas/ingentes copias habet</em>.", explanation: "Traduction : <span class=\"latin\">Romani hostem timent quia magnas copias habet.</span> (<em>quod</em> et <em>ingentes</em> sont aussi justes)." },
+    { uid: "th:dux_signum", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Quand le chef donne le signal, les soldats combattent.</strong>&nbsp;» (aide&nbsp;: <em>dux, signum, dat, milites, pugnant</em>)", expected: "Cum dux signum dat, milites pugnant.", accepted: ["Cum dux signum dat milites pugnant", "Cum dux dat signum milites pugnant", "Milites pugnant cum dux signum dat"], hint: "Simultanéité → <strong>Cum</strong> + présent <em>dux signum dat</em>, puis <em>milites pugnant</em>.", explanation: "<span class=\"latin\">Cum dux signum dat, milites pugnant.</span>" },
+    { uid: "th:tuba_sonat", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Quand la trompette sonne, le soldat prend ses armes.</strong>&nbsp;» (aide&nbsp;: <em>tuba, sonat, miles, arma, capit</em>)", expected: "Cum tuba sonat, miles arma capit.", accepted: ["Cum tuba sonat miles arma capit", "Cum tuba sonat miles capit arma", "Miles arma capit cum tuba sonat"], hint: "Simultanéité → <strong>Cum</strong> <em>tuba sonat</em>, puis principale <em>miles arma capit</em>.", explanation: "<span class=\"latin\">Cum tuba sonat, miles arma capit.</span>" },
+    { uid: "th:cives_gaudent_pax", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Les citoyens se réjouissent parce que la paix a été faite.</strong>&nbsp;» (aide&nbsp;: <em>cives, gaudent, pax, facta est</em>)", expected: "Cives gaudent quod pax facta est.", accepted: ["Cives gaudent quod pax facta est", "Cives gaudent quia pax facta est"], hint: "Principale : <em>Cives gaudent</em> + causale <strong>quod</strong> ou <strong>quia</strong> + <em>pax facta est</em>.", explanation: "<span class=\"latin\">Cives gaudent quod/quia pax facta est.</span>" },
+    { uid: "th:postquam_alpes", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Après qu'Hannibal eut franchi les Alpes, il arriva en Italie.</strong>&nbsp;» (aide&nbsp;: <em>Hannibal, Alpes, superavit, in Italiam, pervenit</em>)", expected: "Postquam Hannibal Alpes superavit, in Italiam pervenit.", accepted: ["Postquam Hannibal Alpes superavit in Italiam pervenit", "Postquam Hannibal superavit Alpes in Italiam pervenit", "In Italiam pervenit postquam Hannibal Alpes superavit"], hint: "Antériorité → <strong>Postquam</strong> + parfait <em>Hannibal Alpes superavit</em>, puis <em>in Italiam pervenit</em>.", explanation: "<span class=\"latin\">Postquam Hannibal Alpes superavit, in Italiam pervenit.</span>" },
+    { uid: "th:romani_carth_del", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Après que les Romains eurent détruit Carthage, la paix fut faite.</strong>&nbsp;» (aide&nbsp;: <em>Romani, Carthaginem, deleverunt, pax, facta est</em>)", expected: "Postquam Romani Carthaginem deleverunt, pax facta est.", accepted: ["Postquam Romani Carthaginem deleverunt pax facta est", "Postquam Romani deleverunt Carthaginem pax facta est", "Pax facta est postquam Romani Carthaginem deleverunt"], hint: "Antériorité → <strong>Postquam</strong> <em>Romani Carthaginem deleverunt</em>, principale <em>pax facta est</em>.", explanation: "<span class=\"latin\">Postquam Romani Carthaginem deleverunt, pax facta est.</span>" },
+    { uid: "th:milites_timent_hostis", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Les soldats craignent parce que l'ennemi s'approche.</strong>&nbsp;» (aide&nbsp;: <em>milites, timent, hostis, appropinquat</em>)", expected: "Milites timent quia hostis appropinquat.", accepted: ["Milites timent quia hostis appropinquat", "Milites timent quod hostis appropinquat"], hint: "Principale : <em>Milites timent</em> + causale <strong>quia</strong> (ou <em>quod</em>) + <em>hostis appropinquat</em>.", explanation: "<span class=\"latin\">Milites timent quia/quod hostis appropinquat.</span>" },
+    { uid: "th:romani_bellum_gerunt", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Les Romains font la guerre parce que les Carthaginois attaquent la ville.</strong>&nbsp;» (aide&nbsp;: <em>Romani, bellum gerunt, Poeni, urbem, petunt</em>)", expected: "Romani bellum gerunt quia Poeni urbem petunt.", accepted: ["Romani bellum gerunt quia Poeni urbem petunt", "Romani bellum gerunt quod Poeni urbem petunt", "Romani bellum gerunt quia Poeni petunt urbem", "Romani bellum gerunt quod Poeni petunt urbem"], hint: "« Faire la guerre » = <em>bellum gerere</em> → <em>Romani bellum gerunt</em> + <strong>quia/quod</strong> + <em>Poeni urbem petunt</em>.", explanation: "<span class=\"latin\">Romani bellum gerunt quia/quod Poeni urbem petunt.</span>" },
+    { uid: "th:scipio_victor", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Scipion fut vainqueur parce qu'il avait de courageux soldats.</strong>&nbsp;» (aide&nbsp;: <em>Scipio, victor, fuit, milites fortes, habebat</em>)", expected: "Scipio victor fuit quod milites fortes habebat.", accepted: ["Scipio victor fuit quod milites fortes habebat", "Scipio victor fuit quia milites fortes habebat", "Scipio victor fuit quod fortes milites habebat", "Scipio victor fuit quia fortes milites habebat"], hint: "Principale : <em>Scipio victor fuit</em> + <strong>quod/quia</strong> + <em>milites fortes habebat</em>.", explanation: "<span class=\"latin\">Scipio victor fuit quod/quia milites fortes habebat.</span>" },
+    { uid: "th:cives_muniunt_cum", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Quand les ennemis s'approchent, les citoyens fortifient la ville.</strong>&nbsp;» (aide&nbsp;: <em>hostes, appropinquant, cives, urbem, muniunt</em>)", expected: "Cum hostes appropinquant, cives urbem muniunt.", accepted: ["Cum hostes appropinquant cives urbem muniunt", "Cum hostes appropinquant cives muniunt urbem", "Cives urbem muniunt cum hostes appropinquant"], hint: "Simultanéité → <strong>Cum</strong> <em>hostes appropinquant</em>, puis <em>cives urbem muniunt</em>.", explanation: "<span class=\"latin\">Cum hostes appropinquant, cives urbem muniunt.</span>" },
+    { uid: "th:romani_autem_non", prompt: "Traduis en latin&nbsp;: «&nbsp;<strong>Mais les Romains ne désespérèrent pas.</strong>&nbsp;» (aide&nbsp;: <em>Romani, autem, non desperaverunt</em>)", expected: "Romani autem non desperaverunt.", accepted: ["Romani autem non desperaverunt"], hint: "Attention : <strong>autem</strong> est postpositif et se place toujours en <strong>2<sup>e</sup> position</strong> !", explanation: "<span class=\"latin\">Romani autem non desperaverunt.</span> (<em>autem</em> ne commence jamais la phrase)." }
+  ],
+  civQuestions: [
+    { uid: "civ:poeni", question: "Pourquoi les guerres entre Rome et Carthage s'appellent-elles les <strong>Guerres Puniques</strong>&nbsp;?", options: ["De Poeni, le nom que les Romains donnaient aux Carthaginois d'origine phénicienne", "Du nom du mont Punicus dans les Alpes", "D'un navire de guerre romain appelé punica", "Du surnom d'Hannibal Barca après Cannes"], answer: 0, explanation: "Carthage était une colonie fondée par les Phéniciens : les Romains appelaient ses habitants les <strong>Poeni</strong>, d'où le nom de « Guerres Puniques »." },
+    { uid: "civ:guerre1", question: "Quel est l'enjeu principal et le résultat de la <strong>1<sup>re</sup> Guerre Punique (-264 à -241)</strong>&nbsp;?", options: ["Rome conquiert la Sicile, sa première province hors d'Italie", "Hannibal franchit les Alpes avec ses éléphants et écrase Rome à Cannes", "Carthage est entièrement rasée par Caton l'Ancien", "Scipion l'Africain bat Hannibal à Zama"], answer: 0, explanation: "La <strong>1<sup>re</sup> Guerre Punique (-264 à -241)</strong> oppose Rome et Carthage pour le contrôle de la <strong>Sicile</strong>, qui devient la première province romaine." },
+    { uid: "civ:corbeau", question: "Quelle invention navale permit aux Romains, peu habitués aux combats en mer, de vaincre la flotte carthaginoise lors de la <strong>1<sup>re</sup> Guerre Punique</strong>&nbsp;?", options: ["Le corbeau (corvus), passerelle d'abordage munie d'un croc de fer", "La catapulte à feu grégeois", "Le bélier en bronze massif", "La galère à cinq étages de rames"], answer: 0, explanation: "Le <strong>corbeau naval (<em>corvus</em>)</strong> s'abattait sur le pont ennemi pour transformer la bataille navale en combat d'infanterie, où les légionnaires excellaient." },
+    { uid: "civ:hannibal_serment", question: "Selon <strong>Cornelius Nepos</strong> (<em>Hannibal</em>, 2, 4), que fit jurer Hamilcar à son jeune fils Hannibal devant les autels&nbsp;?", options: ["De ne jamais être l'ami des Romains (une haine éternelle contre Rome)", "De conclure une alliance perpétuelle avec le Sénat de Rome", "De ne jamais quitter l'Espagne avec son armée", "De céder pacifiquement la Sicile aux Romains"], answer: 0, explanation: "Cornelius Nepos rapporte qu'Hamilcar fit jurer à Hannibal enfant « <em>numquam se in amicitia cum Romanis fore</em> » (« qu'il ne serait jamais en amitié avec les Romains »)." },
+    { uid: "civ:sagonte", question: "Quel événement déclenche officiellement la <strong>2<sup>e</sup> Guerre Punique en -218</strong>&nbsp;?", options: ["La prise et la destruction de Sagonte (alliée de Rome en Espagne) par Hannibal", "Le débarquement de Scipion devant Carthage", "Le discours de Caton l'Ancien au Sénat", "L'invasion de la Sicile par Hamilcar Barca"], answer: 0, explanation: "En attaquant <strong>Sagonte</strong> en Espagne (-219/-218), cité alliée de Rome, Hannibal provoque la déclaration de guerre qui ouvre la 2<sup>e</sup> Guerre Punique." },
+    { uid: "civ:alpes", question: "Par quel exploit logistique audacieux Hannibal surprend-il les Romains en <strong>-218</strong>&nbsp;?", options: ["Il traverse les Pyrénées, la Gaule puis les Alpes avec son armée et ses éléphants", "Il traverse la mer Méditerranée en une seule nuit jusqu'à Ostie", "Il creuse un tunnel sous le détroit de Messine", "Il achète la neutralité de toutes les légions romaines"], answer: 0, explanation: "Au lieu d'attaquer par la mer où Rome domine, Hannibal marche depuis l'Espagne et franchit les <strong>Alpes</strong> avec son armée et ses éléphants pour porter la guerre en Italie." },
+    { uid: "civ:cannes", question: "Quelle bataille célèbre de <strong>-216</strong> constitue le chef-d'œuvre tactique d'encerclement d'Hannibal et la pire défaite militaire de Rome&nbsp;?", options: ["La bataille de Cannes (-216)", "La bataille de Zama (-202)", "La prise de Véies (-396)", "La destruction de Carthage (-146)"], answer: 0, explanation: "Après la Trébie (-218) et le lac Trasimène (-217), Hannibal réalise un double enveloppement légendaire à <strong>Cannes (-216)</strong>, infligeant un désastre terrible à Rome." },
+    { uid: "civ:fabius", question: "Quelle fut la stratégie de <strong>Fabius Cunctator</strong> («&nbsp;le Temporisateur&nbsp;») face à Hannibal en Italie&nbsp;?", options: ["Éviter la bataille rangée et harceler l'armée d'Hannibal pour l'épuiser", "Débarquer immédiatement à Carthage avec des éléphants", "Signer aussitôt la paix et livrer l'Italie du Sud", "Construire le corbeau naval pour conquérir la Sicile"], answer: 0, explanation: "<strong>Fabius Cunctator</strong> (« le Temporisateur ») refuse l'affrontement frontal contre le génie tactique d'Hannibal et mène une guerre d'usure pour laisser Rome se relever." },
+    { uid: "civ:zama", question: "Qui vainc Hannibal de façon décisive en Afrique lors de la bataille de <strong>Zama (-202)</strong>&nbsp;?", options: ["Scipion l'Africain", "Fabius Cunctator", "Caton l'Ancien", "Hamilcar Barca"], answer: 0, explanation: "En portant la guerre en Afrique, <strong>Scipion l'Africain</strong> oblige Carthage à rappeler Hannibal d'Italie et le bat à <strong>Zama en -202</strong>." },
+    { uid: "civ:caton", question: "Quel homme politique romain réclamait inlassablement la destruction de Carthage (<em>Carthago delenda est</em>)&nbsp;?", options: ["Caton l'Ancien", "Fabius Cunctator", "Cornelius Nepos", "Scipion l'Africain"], answer: 0, explanation: "<strong>Caton l'Ancien</strong> achevait ses discours au Sénat par « <em>Carthago delenda est</em> » (« Il faut détruire Carthage »), ce qui aboutira à la 3<sup>e</sup> Guerre Punique." },
+    { uid: "civ:chrono_2e", question: "Quelles sont les dates exactes de la <strong>2<sup>e</sup> Guerre Punique</strong> (d'Hannibal jusqu'à Zama)&nbsp;?", options: ["De -218 à -202", "De -264 à -241", "De -149 à -146", "De -343 à -290"], answer: 0, explanation: "Chronologie des 3 Guerres Puniques : 1<sup>re</sup> (-264/-241), <strong>2<sup>e</sup> (-218/-202)</strong>, 3<sup>e</sup> (-149/-146)." },
+    { uid: "civ:chrono_3e", question: "En quelle année s'achève la <strong>3<sup>e</sup> Guerre Punique</strong> par la destruction totale de Carthage&nbsp;?", options: ["En -146", "En -202", "En -216", "En -241"], answer: 0, explanation: "Après trois ans de siège (-149 à <strong>-146</strong>), Carthage est rasée par Scipion Émilien ; son territoire devient la province romaine d'Afrique." },
+    { uid: "civ:carthage_geo", question: "Où était située la cité antique de <strong>Carthage</strong>, grande rivale maritime de Rome&nbsp;?", options: ["En Afrique du Nord (dans l'actuelle Tunisie)", "En Grèce méridionale (dans le Péloponnèse)", "Sur la côte atlantique de l'Espagne", "Au sud de la Sicile"], answer: 0, explanation: "Carthage était située en Afrique du Nord, près de l'actuelle Tunis, face à la Sicile — une position idéale pour contrôler le commerce en Méditerranée occidentale." },
+    { uid: "civ:auteurs", question: "Quels sont les deux grands auteurs latins du programme qui ont raconté la vie d'Hannibal et la 2<sup>e</sup> Guerre Punique&nbsp;?", options: ["Cornelius Nepos et Tite-Live", "Virgile et Ovide", "Plaute et Térence", "Vitruve et Pline l'Ancien"], answer: 0, explanation: "<strong>Cornelius Nepos</strong> (biographie d'<em>Hannibal</em>) et <strong>Tite-Live</strong> (<em>Ab Urbe condita</em>) sont nos sources latines majeures sur les Guerres Puniques." },
+    { uid: "civ:consequence", question: "Quelle est la conséquence majeure de la victoire définitive de Rome sur Carthage en <strong>-146</strong>&nbsp;?", options: ["Rome devient la puissance dominante incontestée de la Méditerranée occidentale", "Rome abandonne toute conquête hors d'Italie", "La République romaine est immédiatement remplacée par l'Empire", "Carthage devient la nouvelle capitale du Sénat romain"], answer: 0, explanation: "Débarrassée de sa rivale punique, Rome contrôle désormais la Méditerranée occidentale (<em>Mare Nostrum</em>) et poursuit son expansion en Méditerranée orientale." },
+    { uid: "civ:mode_ind", question: "En latin classique, à quel mode se construisent les subordonnées temporelles (<span class=\"latin\">cum, postquam</span>) et causales objectives (<span class=\"latin\">quia, quod</span>) étudiées au Jalon 8&nbsp;?", options: ["À l'indicatif", "À l'impératif", "À l'infinitif seul", "Au participe futur"], answer: 0, explanation: "Pour exprimer un fait temporel pur (<em>cum, postquam</em>) ou une cause réelle et objective (<em>quia, quod</em>), le latin emploie l'<strong>indicatif</strong>." }
+  ]
+};
+
+/* 3. CONSTRUCTION DU CORPUS COMBINATOIRE (200+ PHRASES VALIDÉES) */
+function buildCombinatorialCorpus(data) {
+  const corpus = [];
+  function mergeVocab(v1, v2, conjMot, conjSens) {
+    const seen = new Set();
+    const res = [];
+    [{ mot: conjMot, sens: conjSens }, ...v1, ...v2].forEach(v => {
+      if (!seen.has(v.mot)) { seen.add(v.mot); res.push(v); }
+    });
+    return res;
+  }
+  const temporalFamilies = [
+    { key: "cumPresAlerte", fam: data.combinatorial.cumPresAlerte, conjFr: "Quand", conjSens: "quand, lorsque", diff: "simple" },
+    { key: "cumImparf", fam: data.combinatorial.cumImparf, conjFr: "Quand", conjSens: "quand, lorsque", diff: "complet" },
+    { key: "postquamVictoire", fam: data.combinatorial.postquamVictoire, conjFr: "Après que", conjSens: "après que, une fois que", diff: "simple" },
+    { key: "postquamCampagne", fam: data.combinatorial.postquamCampagne, conjFr: "Après que", conjSens: "après que, une fois que", diff: "complet" }
+  ];
+  temporalFamilies.forEach(({ key, fam, conjFr, conjSens, diff }) => {
+    fam.subClauses.forEach(sub => {
+      fam.mainClauses.forEach(main => {
+        if (main.excludeSubTags && sub.tag && main.excludeSubTags.includes(sub.tag)) return;
+        if (main.allowedSubTags && (!sub.tag || !main.allowedSubTags.includes(sub.tag))) return;
+        const conjCap = capFirst(fam.conj);
+        const latin = `${conjCap} ${sub.lat}, ${main.lat}.`;
+        const blankSentence = `[..........] ${sub.lat}, ${main.lat}.`;
+        const subPhrase = `${conjCap} ${sub.lat}`;
+        const underlinedSentence = `<span class="u-word">${subPhrase}</span>, ${main.lat}.`;
+        let frPrefix = conjFr;
+        if (conjFr === "Après que" && /^[aeiouh]/i.test(sub.fr)) frPrefix = "Après qu'";
+        else frPrefix = conjFr + " ";
+        const frRef = `${frPrefix}${sub.fr}, ${main.fr}.`;
+        const tokens = [{ display: conjCap, role: `Conj. temporelle (${conjSens})`, type: "conj" }, ...sub.tokens, ...main.tokens];
+        const hint = fam.conj === "postquam"
+          ? "Antériorité (action accomplie en premier + parfait) → « après que, une fois que » = <strong>postquam</strong>."
+          : "Simultanéité (actions concomitantes) → « quand, lorsque » = <strong>cum</strong>.";
+        const explanation = fam.conj === "postquam"
+          ? `<strong>Postquam</strong> (+ parfait) marque l'antériorité : « <em>${frRef}</em> ».`
+          : `<strong>Cum</strong> (+ indicatif) marque la simultanéité : « <em>${frRef}</em> ».`;
+        corpus.push({
+          uid: `comb:${key}:${sub.id}:${main.id}`, family: key, diff, conj: fam.conj, conjType: fam.conj,
+          acceptedConjs: fam.acceptedConjs, distractors: fam.distractors, nature: fam.nature, latin,
+          blankSentence, underlinedSentence, subClauseRaw: capFirst(sub.lat) + ".", mainClauseRaw: capFirst(main.lat) + ".",
+          subVerb: sub.verb, mainVerb: main.verb, frRef, groups: [...sub.groups, ...main.groups],
+          orderRegex: sub.orderRegex || main.orderRegex || null, tokens,
+          vocab: mergeVocab(sub.vocab, main.vocab, fam.conj, conjSens), hint, explanation,
+          assemblyPrompt: `Relie ces deux propositions avec <span class="latin">${fam.conj}</span> en tête de phrase&nbsp;: <span class="latin">${capFirst(sub.lat)}. ${capFirst(main.lat)}.</span>`,
+          assemblyAccepted: [`${fam.conj} ${sub.lat} ${main.lat}`, `${main.lat} ${fam.conj} ${sub.lat}`]
+        });
+      });
+    });
+  });
+  const causalFamilies = [
+    { key: "causalePresentDanger", fam: data.combinatorial.causalePresentDanger, diff: "simple" },
+    { key: "causalePresentJoie", fam: data.combinatorial.causalePresentJoie, diff: "simple" },
+    { key: "causalePasse", fam: data.combinatorial.causalePasse, diff: "complet" }
+  ];
+  let causalIdx = 0;
+  causalFamilies.forEach(({ key, fam, diff }) => {
+    fam.mainClauses.forEach(main => {
+      fam.subClauses.forEach(sub => {
+        if (sub.excludeMainIds && sub.excludeMainIds.includes(main.id)) return;
+        if (sub.allowedMainTags && (!main.tag || !sub.allowedMainTags.includes(main.tag))) return;
+        const conj = fam.conjs[causalIdx % fam.conjs.length];
+        causalIdx++;
+        const conjFr = conj === "quia" ? "parce que" : "du fait que";
+        const conjSens = conj === "quia" ? "parce que" : "parce que, du fait que";
+        const latin = `${main.lat} ${conj} ${sub.lat}.`;
+        const blankSentence = `${main.lat} [..........] ${sub.lat}.`;
+        const underlinedSentence = `${main.lat} <span class="u-word">${conj} ${sub.lat}</span>.`;
+        const frJoin = /^[aeiouh]/i.test(sub.fr) ? conjFr.replace(/e$/, "'") : conjFr + " ";
+        const frRef = `${main.fr} ${frJoin}${sub.fr}.`;
+        const tokens = [...main.tokens, { display: conj, role: `Conj. causale (${conjSens})`, type: "conj" }, ...sub.tokens];
+        const hint = "On exprime une cause réelle et objective → « parce que / du fait que » = <strong>quia</strong> ou <strong>quod</strong>.";
+        const explanation = `<strong>${capFirst(conj)}</strong> (ou <strong>${conj === "quia" ? "quod" : "quia"}</strong>) + indicatif introduit une subordonnée causale : « <em>${frRef}</em> ».`;
+        corpus.push({
+          uid: `comb:${key}:${main.id}:${sub.id}`, family: key, diff, conj, conjType: "causal",
+          acceptedConjs: fam.acceptedConjs, distractors: fam.distractors, nature: fam.nature, latin,
+          blankSentence, underlinedSentence, subClauseRaw: capFirst(sub.lat) + ".", mainClauseRaw: main.lat + ".",
+          subVerb: sub.verb, mainVerb: main.verb, frRef, groups: [...main.groups, ...sub.groups],
+          orderRegex: main.orderRegex || sub.orderRegex || null, tokens,
+          vocab: mergeVocab(main.vocab, sub.vocab, conj, conjSens), hint, explanation,
+          assemblyPrompt: `Relie ces deux propositions avec <span class="latin">${conj}</span>&nbsp;: <span class="latin">${main.lat}. ${capFirst(sub.lat)}.</span>`,
+          assemblyAccepted: [`${main.lat} ${conj} ${sub.lat}`, `${main.lat} ${conj === "quia" ? "quod" : "quia"} ${sub.lat}`]
+        });
+      });
+    });
+  });
+  data.combinatorial.autemPairs.forEach(ap => {
+    const latin = `${ap.firstWord} autem ${ap.restMain}, ${ap.conj2} ${ap.sub}.`;
+    corpus.push({
+      uid: `comb:autem:${ap.id}`, family: "autem", diff: "complet", conj: "autem", conjType: "autem",
+      acceptedConjs: ["autem"], distractors: ["cum", "postquam", "quia"], nature: "Conjonction de coordination postpositive",
+      latin, blankSentence: `${ap.firstWord} [..........] ${ap.restMain}, ${ap.conj2} ${ap.sub}.`,
+      underlinedSentence: `${ap.firstWord} autem ${ap.restMain}, <span class="u-word">${ap.conj2} ${ap.sub}</span>.`,
+      subClauseRaw: capFirst(ap.sub) + ".", mainClauseRaw: `${ap.firstWord} autem ${ap.restMain}.`,
+      subVerb: ap.subVerb, mainVerb: ap.mainVerb, frRef: ap.fr, groups: ap.groups, orderRegex: null,
+      tokens: ap.tokens, vocab: ap.vocab,
+      hint: "Mot de liaison toujours placé en <strong>2<sup>e</sup> position</strong> signifiant « or, mais, d'autre part » → <strong>autem</strong>.",
+      explanation: `<strong>Autem</strong> est postpositif (2<sup>e</sup> place) et signifie « or, mais » : « <em>${ap.fr}</em> ».`,
+      assemblyPrompt: `Relie ces deux propositions avec <span class="latin">${ap.conj2}</span>&nbsp;: <span class="latin">${ap.firstWord} autem ${ap.restMain}. ${capFirst(ap.sub)}.</span>`,
+      assemblyAccepted: [`${ap.firstWord} autem ${ap.restMain} ${ap.conj2} ${ap.sub}`, `${ap.firstWord} autem ${ap.restMain} ${ap.conj2 === "quia" ? "quod" : "quia"} ${ap.sub}`]
+    });
+  });
+  return corpus;
+}
+
+/* 4. ÉVALUATEUR DE VERSION FRANÇAISE (OK / WARN / ERR) */
+const CONJ_PATTERNS = {
+  cum: /(^| )(quand|lorsque|lorsqu'|au moment ou|tandis que|alors que)( |$)/,
+  postquam: /(^| )(apres que|apres qu'|une fois que|une fois qu'|des que|des qu'|aussitot que|aussitot qu')( |$)/,
+  causal: /(^| )(parce que|parce qu'|du fait que|du fait qu'|car|puisque|puisqu'|comme|vu que|etant donne que)( |$)/,
+  autem: /(^| )(mais|or|cependant|toutefois|quant a|d' autre part|pourtant)( |$)/
+};
+const CONJ_LABELS = {
+  cum: "cum (« quand, lorsque » — simultanéité)",
+  postquam: "postquam (« après que, une fois que » — antériorité)",
+  causal: "quia / quod (« parce que, du fait que » — cause)",
+  autem: "autem (« or, mais » — coordination)"
+};
+function evaluateFrenchVersion(item, userRaw) {
+  const norm = normalizeFr(userRaw);
+  if (!norm) return { status: "err", reason: "empty" };
+  if (norm === normalizeFr(item.frRef || item.reference)) return { status: "ok", message: "Traduction exacte." };
+  const conjType = item.conjType;
+  let conjOk = true;
+  let confusedWith = null;
+  if (conjType && CONJ_PATTERNS[conjType]) {
+    conjOk = CONJ_PATTERNS[conjType].test(norm);
+    if (!conjOk) {
+      for (const [k, rx] of Object.entries(CONJ_PATTERNS)) {
+        if (k !== conjType && rx.test(norm)) { confusedWith = k; break; }
+      }
+    }
+  }
+  const groups = item.groups || [];
+  let matched = 0;
+  for (const alts of groups) {
+    const hit = alts.some(word => {
+      const w = normalizeFr(word);
+      return w ? norm.includes(w) : false;
+    });
+    if (hit) matched++;
+  }
+  const ratio = groups.length > 0 ? matched / groups.length : 0;
+  if (item.orderRegex && ratio >= 0.85 && !item.orderRegex.test(norm)) {
+    return { status: "warn", message: "Attention aux cas (nominatif / accusatif) : vérifie bien qui fait l'action et qui la subit !" };
+  }
+  if (conjOk && matched === groups.length) return { status: "ok", message: "Traduction correcte." };
+  if (!conjOk && ratio >= 0.8) {
+    const targetLabel = CONJ_LABELS[conjType] || "la conjonction";
+    const extra = confusedWith ? ` Tu sembles l'avoir confondue avec une autre valeur logique.` : "";
+    return { status: "warn", message: `Tu as bien compris le vocabulaire, mais attention à la traduction de ${targetLabel}.${extra}` };
+  }
+  if (conjOk && ratio >= 0.65 && groups.length >= 4) {
+    return { status: "warn", message: "Tu es très proche ! La conjonction est bien rendue, mais un mot ou un détail reste à préciser." };
+  }
+  return { status: "err", message: "Repère d'abord la conjonction, puis identifie le sujet et le verbe de chaque proposition." };
+}
+
+/* 5. MOTEUR COMBINATOIRE & PAQUETS SANS REMISE PAR MODE */
+class LatinCombinatorialEngine {
+  constructor(data) {
+    this.data = data;
+    this.corpus = buildCombinatorialCorpus(data);
+    this.allVocab = [...data.vocabOfficiel, ...data.vocabComplementaire];
+    this.decks = {
+      qcmTypes: new Deck(["conj_choix", "syntax_nature", "syntax_verbe", "lexique", "civ", "conj_sens"]),
+      qcmConjChoix: new Deck(this.corpus),
+      qcmSyntaxNature: new Deck(this.corpus.filter(c => c.conjType !== "autem")),
+      qcmSyntaxVerbe: new Deck(this.corpus),
+      qcmLexique: new Deck(this.allVocab),
+      qcmCiv: new Deck(data.civQuestions),
+      qcmConjSens: new Deck(data.conjTable),
+      saisieEssTypes: new Deck(["conj_fill", "verbe_extract", "conj_fill", "verbe_extract", "lex_saisie"]),
+      saisieConjFill: new Deck(this.corpus),
+      saisieVerbeExtract: new Deck(this.corpus),
+      saisieLex: new Deck(this.allVocab),
+      saisieCompTypes: new Deck(["assembly", "assembly", "theme"]),
+      saisieAssembly: new Deck(this.corpus),
+      saisieTheme: new Deck(data.themeItems),
+      versionSimple: new Deck(this.corpus.filter(c => c.diff === "simple")),
+      versionComplet: new Deck([...data.authorSentences.map(a => ({ ...a, frRef: a.fr, isAuthor: true })), ...this.corpus.filter(c => c.diff === "complet")]),
+      versionMixte: new Deck([...data.authorSentences.map(a => ({ ...a, frRef: a.fr, isAuthor: true })), ...this.corpus])
+    };
+  }
+  getCounts() {
+    return {
+      qcm: this.decks.qcmConjChoix.size() + this.decks.qcmSyntaxNature.size() + this.decks.qcmSyntaxVerbe.size() * 2 + this.decks.qcmLexique.size() + this.decks.qcmCiv.size() + this.decks.qcmConjSens.size(),
+      saisieEss: this.decks.saisieConjFill.size() + this.decks.saisieVerbeExtract.size() * 2 + this.decks.saisieLex.size(),
+      saisieComp: this.decks.saisieAssembly.size() + this.decks.saisieTheme.size(),
+      versionSimple: this.decks.versionSimple.size(),
+      versionComplet: this.decks.versionComplet.size(),
+      versionMixte: this.decks.versionMixte.size()
+    };
+  }
+  nextQcm() {
+    const type = this.decks.qcmTypes.next(t => t);
+    if (type === "civ") {
+      const c = this.decks.qcmCiv.next();
+      const correctText = c.options[c.answer];
+      const opts = shuffle(c.options);
+      return { uid: `qcm:${c.uid}`, tag: "Civilisation • Les Guerres Puniques & Hannibal", question: c.question, options: opts, answer: opts.indexOf(correctText), explanation: c.explanation };
+    }
+    if (type === "conj_choix") {
+      const item = this.decks.qcmConjChoix.next();
+      const options = shuffle([item.conj, ...item.distractors]);
+      return { uid: `qcm:cc:${item.uid}`, tag: `Choix de la conjonction • ${item.nature}`, question: `Complète la phrase pour qu'elle signifie «&nbsp;${item.frRef}&nbsp;»&nbsp;:<br><span class="latin">${item.blankSentence}</span>`, options, answer: options.indexOf(item.conj), explanation: item.explanation };
+    }
+    if (type === "syntax_nature") {
+      const item = this.decks.qcmSyntaxNature.next();
+      let answerLabel;
+      if (item.conj === "cum") answerLabel = "Subordonnée temporelle de simultanéité (introduite par cum)";
+      else if (item.conj === "postquam") answerLabel = "Subordonnée temporelle d'antériorité (introduite par postquam)";
+      else answerLabel = `Subordonnée causale (introduite par ${item.conj})`;
+      const allNatureOpts = [
+        "Subordonnée temporelle de simultanéité (introduite par cum)",
+        "Subordonnée temporelle d'antériorité (introduite par postquam)",
+        `Subordonnée causale (introduite par ${item.conj === "quod" ? "quod" : "quia"})`,
+        "Proposition principale indépendante"
+      ];
+      const opts = shuffle(allNatureOpts);
+      return { uid: `qcm:nat:${item.uid}`, tag: "Analyse syntaxique • Nature de la subordonnée", question: `Quelle est la nature exacte de la proposition soulignée dans&nbsp;:<br><span class="latin">${item.underlinedSentence}</span>`, options: opts, answer: opts.indexOf(answerLabel), explanation: item.explanation };
+    }
+    if (type === "syntax_verbe") {
+      const item = this.decks.qcmSyntaxVerbe.next();
+      const askMain = randInt(2) === 0;
+      const targetVerb = askMain ? item.mainVerb : item.subVerb;
+      const otherVerb = askMain ? item.subVerb : item.mainVerb;
+      const nonVerbs = item.tokens.filter(t => t.type !== "verbe" && t.display !== targetVerb && t.display !== otherVerb).map(t => t.display);
+      const extras = shuffle(nonVerbs).slice(0, 2);
+      while (extras.length < 2) {
+        const fallback = ["Romani", "bellum", "patria", "hostes"].find(w => w !== targetVerb && w !== otherVerb && !extras.includes(w));
+        extras.push(fallback);
+      }
+      const opts = shuffle([targetVerb, otherVerb, ...extras]);
+      return {
+        uid: `qcm:vb:${askMain ? "vp" : "vs"}:${item.uid}`,
+        tag: `Analyse syntaxique • ${askMain ? "Verbe principal" : "Verbe subordonné"}`,
+        question: `Dans la phrase <span class="latin">${item.latin}</span>, quel est le <strong>${askMain ? "verbe principal" : "verbe subordonné"}</strong>&nbsp;?`,
+        options: opts, answer: opts.indexOf(targetVerb),
+        explanation: `Le <strong>verbe subordonné</strong> (dépendant de la conjonction) est <span class="latin">${item.subVerb}</span> ; le <strong>verbe principal</strong> est <span class="latin">${item.mainVerb}</span>.`
+      };
+    }
+    if (type === "conj_sens") {
+      const row = this.decks.qcmConjSens.next(r => r.mot);
+      const others = shuffle(this.data.conjTable.filter(r => r.mot !== row.mot)).slice(0, 3);
+      const options = shuffle([row.sens, ...others.map(o => o.sens)]);
+      return { uid: `qcm:csens:${row.mot}`, tag: "Conjonctions & liaisons du Jalon 8", question: `Quelle est la valeur et la traduction de <span class="latin">${row.mot}</span>&nbsp;?`, options, answer: options.indexOf(row.sens), explanation: `<span class="latin">${row.mot}</span> → <strong>${row.sens}</strong> (${row.nuance}).` };
+    }
+    const v = this.decks.qcmLexique.next(x => x.latin);
+    const others = shuffle(this.allVocab.filter(x => x.latin !== v.latin)).slice(0, 3);
+    const options = shuffle([v.fr, ...others.map(o => o.fr)]);
+    return { uid: `qcm:lex:${v.latin}`, tag: "Lexique du Jalon 8", question: `Que signifie <span class="latin">${v.latin}</span>&nbsp;?`, options, answer: options.indexOf(v.fr), explanation: `<span class="latin">${v.latin}</span> signifie «&nbsp;<strong>${v.fr}</strong>&nbsp;».` };
+  }
+  nextSaisie(level = "essentiel") {
+    if (level === "complet") {
+      const mode = this.decks.saisieCompTypes.next(t => t);
+      if (mode === "theme") {
+        const th = this.decks.saisieTheme.next();
+        return { uid: `saisie:${th.uid}`, tag: "Thème guidé • Français → Latin", prompt: th.prompt, expected: th.expected, accepted: th.accepted, hint: th.hint, explanation: th.explanation };
+      }
+      const item = this.decks.saisieAssembly.next();
+      return {
+        uid: `saisie:asm:${item.uid}`,
+        tag: `Assemblage de phrases • ${capFirst(item.conj === "autem" ? item.tokens.find(t => t.display === "quia" || t.display === "quod")?.display || "quod" : item.conj)}`,
+        prompt: item.assemblyPrompt, expected: item.latin, accepted: item.assemblyAccepted,
+        hint: `Relie les deux propositions avec la conjonction demandée sans oublier la virgule si la subordonnée est en tête.`,
+        explanation: `<span class="latin">${item.latin}</span> (« ${item.frRef} »).`
+      };
+    }
+    const kind = this.decks.saisieEssTypes.next(t => t);
+    if (kind === "conj_fill") {
+      const item = this.decks.saisieConjFill.next();
+      return { uid: `saisie:cf:${item.uid}`, tag: `Compléter par la conjonction • ${item.nature}`, prompt: `Complète par le mot latin exact (<em>cum, postquam, quia, quod, autem</em>) pour traduire «&nbsp;${item.frRef}&nbsp;»&nbsp;:<br><span class="latin">${item.blankSentence}</span>`, expected: item.conj, accepted: item.acceptedConjs, hint: item.hint, explanation: item.explanation };
+    }
+    if (kind === "verbe_extract") {
+      const item = this.decks.saisieVerbeExtract.next();
+      const askMain = randInt(2) === 0;
+      const target = askMain ? item.mainVerb : item.subVerb;
+      return {
+        uid: `saisie:vb:${askMain ? "vp" : "vs"}:${item.uid}`,
+        tag: `Analyse syntaxique • ${askMain ? "Verbe principal" : "Verbe subordonné"}`,
+        prompt: `Dans <span class="latin">${item.latin}</span>, tape le <strong>${askMain ? "verbe principal" : "verbe subordonné"}</strong>&nbsp;:`,
+        expected: target, accepted: [target],
+        hint: askMain
+          ? "Isole d'abord la proposition introduite par la conjonction : l'autre verbe est le verbe principal."
+          : "Repère la conjonction (cum, postquam, quia, quod) et tape le verbe de la proposition qu'elle introduit.",
+        explanation: `Le verbe subordonné est <span class="latin">${item.subVerb}</span> ; le verbe principal est <span class="latin">${item.mainVerb}</span>.`
+      };
+    }
+    const v = this.decks.saisieLex.next(x => x.latin);
+    return {
+      uid: `saisie:lex:${v.lemma}`, tag: "Lexique du Jalon 8 • Français → Latin",
+      prompt: `Quel mot ou expression latine (forme de base) signifie «&nbsp;<strong>${v.fr}</strong>&nbsp;»&nbsp;?`,
+      expected: v.lemma, accepted: [v.lemma, v.latin.split("(")[0].replace(/,/g, " ").trim()],
+      hint: v.hint, explanation: `<span class="latin">${v.latin}</span> signifie «&nbsp;<strong>${v.fr}</strong>&nbsp;».`
+    };
+  }
+  nextVersion(difficulty = "mixte") {
+    const deck = difficulty === "simple" ? this.decks.versionSimple : difficulty === "complet" ? this.decks.versionComplet : this.decks.versionMixte;
+    const item = deck.next();
+    return { uid: `ver:${item.uid}`, latin: item.latin, reference: item.frRef, conjType: item.conjType, groups: item.groups, orderRegex: item.orderRegex || null, tokens: item.tokens, vocab: item.vocab, isAuthor: Boolean(item.isAuthor) };
+  }
+  evaluateVersion(sentenceObj, userRaw) { return evaluateFrenchVersion(sentenceObj, userRaw); }
+}
+
+/* MODULE DE SYNCHRONISATION AVEC INDEX.HTML */
+const LIVRET_STORAGE_KEY = "livret_latin_4e_progression_v1";
+const LIVRET_JALON_ID = 8;
+const LIVRET_SEUIL = 8;
+const LIVRET_TOTAL = 10;
+const LIVRET_NEXT_FILE = "jalon9.html";
+const LIVRET_NEXT_TITLE = "Amor & Amicitia";
+let bestSessionDefiScore = null;
+
+function markJalonOpened() {
+    try {
+        const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+        const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+        if (!Array.isArray(state.passed)) state.passed = [];
+        if (!state.scores || typeof state.scores !== "object") state.scores = {};
+        state.lastOpened = LIVRET_JALON_ID;
+        localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+}
+
+function syncLivretProgress(score, total = LIVRET_TOTAL) {
+    const normalizedScore = total === 10 ? score : Math.max(0, Math.min(10, Math.round((score / total) * 10)));
+    const passedEarlierInSession = bestSessionDefiScore !== null && bestSessionDefiScore >= LIVRET_SEUIL;
+    if (bestSessionDefiScore === null || normalizedScore > bestSessionDefiScore) {
+        bestSessionDefiScore = normalizedScore;
+    }
+    const passed = normalizedScore >= LIVRET_SEUIL;
+    let alreadyPassed = passedEarlierInSession;
+
+    try {
+        const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+        const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+        if (!Array.isArray(state.passed)) state.passed = [];
+        if (!state.scores || typeof state.scores !== "object") state.scores = {};
+
+        const storedPassed = state.passed.includes(LIVRET_JALON_ID);
+        alreadyPassed = alreadyPassed || storedPassed;
+
+        const prevBest = state.scores[LIVRET_JALON_ID];
+        if (prevBest === undefined || normalizedScore > Number(prevBest)) {
+            state.scores[LIVRET_JALON_ID] = normalizedScore;
+        }
+        if (passed && !storedPassed) {
+            state.passed.push(LIVRET_JALON_ID);
+            state.passed.sort((a, b) => a - b);
+            if (LIVRET_NEXT_FILE) {
+                state.lastUnlocked = LIVRET_JALON_ID + 1;
+            }
+        }
+        state.lastOpened = LIVRET_JALON_ID;
+        localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+
+    const returnUrl = `index.html?defi=${LIVRET_JALON_ID}&score=${bestSessionDefiScore}&total=10`;
+    const homeBtn = document.getElementById("btn-home");
+    if (homeBtn) homeBtn.href = returnUrl;
+
+    return { passed, alreadyPassed, returnUrl, normalizedScore };
+}
+
+/* 6. INITIALISATION DE L'INTERFACE & ÉTAT DE SESSION */
+const engine = new LatinCombinatorialEngine(JALON_DATA);
+const sessionStats = { success: 0, streak: 0 };
+const DOM_CLASS_MAP = { conj: "gen", cc: "abl" };
+let activeTab = "qcm";
+
+function recordResult(isCorrect) {
+  if (isCorrect) { sessionStats.success++; sessionStats.streak++; }
+  else { sessionStats.streak = 0; }
+  document.getElementById("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+  document.getElementById("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+}
+function renderDecodageHTML(tokens) {
+  const pills = tokens.map(t => `<span class="gram-pill ${DOM_CLASS_MAP[t.type] || t.type}"><span class="gp-word">${t.display}</span><span class="gp-role">${t.role}</span></span>`).join("");
+  return `<div class="decodage-wrap"><div class="decodage-label">Décodage grammatical&nbsp;:</div><div class="decodage-pills">${pills}</div></div>`;
+}
+function initMemo() {
+  document.getElementById("memo-keys").innerHTML = JALON_DATA.memo.cles.map(c => `<div class="cas-card ${DOM_CLASS_MAP[c.type] || c.type}"><div class="cas-ending">${c.ending}</div><div class="cas-name">${c.name}</div><div class="cas-desc">${c.desc}</div></div>`).join("");
+  document.getElementById("memo-table-body").innerHTML = JALON_DATA.conjTable.map(d => `<tr><td class="latin">${d.mot}</td><td><strong>${d.sens}</strong></td><td>${d.nuance}</td></tr>`).join("");
+  const lexHTML = [
+    ...JALON_DATA.vocabOfficiel.map(v => `<span class="lexique-pill"><span class="latin">${v.latin}</span>&nbsp;: ${v.fr}</span>`),
+    ...JALON_DATA.repereDates.map(r => `<span class="lexique-pill"><strong>${r.latin}</strong>&nbsp;: ${r.fr}</span>`)
+  ].join("");
+  document.getElementById("memo-lexique").innerHTML = lexHTML;
+  const btn = document.getElementById("btn-toggle-memo");
+  const panel = document.getElementById("memo-panel");
+  btn.addEventListener("click", () => {
+    const isOpen = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+function initTabs() {
+  const btns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".mode-panel");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.mode;
+      btns.forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+      panels.forEach(p => p.classList.toggle("active", p.id === "panel-" + activeTab));
+      const activeInput = document.querySelector(`#panel-${activeTab} .text-input:not(:disabled)`);
+      if (activeInput) activeInput.focus();
+    });
+  });
+}
+
+/* MODE 1 : QCM GUIDÉ */
+let qcmCount = 0;
+let qcmAnswered = false;
+function renderNextQcm() {
+  qcmCount++;
+  qcmAnswered = false;
+  document.getElementById("qcm-counter").innerHTML = `Question n°&nbsp;${qcmCount}`;
+  const item = engine.nextQcm();
+  const container = document.getElementById("qcm-container");
+  container.innerHTML = `<div class="question-card"><span class="question-tag">${item.tag}</span><div class="question-prompt">${item.question}</div><div class="options-grid">${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}</div><div class="feedback-box" id="qcm-feedback" aria-live="polite"></div><div class="next-row"><span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span><button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button></div></div>`;
+  const btns = container.querySelectorAll(".option-btn");
+  const fb = document.getElementById("qcm-feedback");
+  const nextBtn = document.getElementById("qcm-next");
+  const kbd = document.getElementById("qcm-kbd");
+  btns.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      if (qcmAnswered) return;
+      qcmAnswered = true;
+      const isOk = i === item.answer;
+      btns.forEach((b, j) => { b.disabled = true; if (j === item.answer) b.classList.add("correct"); });
+      if (!isOk) btn.classList.add("wrong");
+      recordResult(isOk);
+      fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+      fb.innerHTML = `<div class="feedback-title">${isOk ? "✅ Optime&nbsp;! Bonne réponse." : "❌ Pas tout à fait..."}</div><div>${item.explanation}</div>`;
+      nextBtn.style.display = "inline-block";
+      kbd.style.display = "inline";
+    });
+  });
+  nextBtn.addEventListener("click", renderNextQcm);
+}
+
+/* MODE 2 : GYMNASTIQUE DES FORMES */
+let saisieLevel = "essentiel";
+let saisieAnswered = false;
+function initSaisieControls() {
+  const btns = document.querySelectorAll("#saisie-level-ctrl .seg-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      saisieLevel = btn.dataset.level;
+      btns.forEach(b => b.classList.toggle("active", b === btn));
+      renderNextSaisie();
+    });
+  });
+}
+function renderNextSaisie() {
+  saisieAnswered = false;
+  const item = engine.nextSaisie(saisieLevel);
+  const container = document.getElementById("saisie-container");
+  container.innerHTML = `<div class="question-card"><span class="question-tag">${item.tag}</span><div class="question-prompt">${item.prompt}</div><div class="input-row"><input type="text" class="text-input" id="saisie-input" placeholder="Tape ta réponse latine ici..." autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button></div><div class="helper-row"><button type="button" class="btn btn-gold" id="saisie-hint-btn">💡 Indice</button></div><div class="hint-box" id="saisie-hint-box">${item.hint}</div><div class="feedback-box" id="saisie-feedback" aria-live="polite"></div><div class="next-row"><span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span><button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button></div></div>`;
+  const input = document.getElementById("saisie-input");
+  const checkBtn = document.getElementById("saisie-check");
+  const hintBtn = document.getElementById("saisie-hint-btn");
+  const hintBox = document.getElementById("saisie-hint-box");
+  const fb = document.getElementById("saisie-feedback");
+  const nextBtn = document.getElementById("saisie-next");
+  const kbd = document.getElementById("saisie-kbd");
+  hintBtn.addEventListener("click", () => { hintBox.classList.add("visible"); hintBtn.disabled = true; input.focus(); });
+  function validate() {
+    if (saisieAnswered) return;
+    const val = normalizeLatin(input.value);
+    if (!val) { input.focus(); return; }
+    saisieAnswered = true;
+    const isOk = item.accepted.some(ans => normalizeLatin(ans) === val);
+    input.disabled = true; checkBtn.disabled = true; hintBtn.disabled = true;
+    recordResult(isOk);
+    fb.className = `feedback-box visible ${isOk ? "ok" : "err"}`;
+    fb.innerHTML = `<div class="feedback-title">${isOk ? `✅ Bravo&nbsp;! C'est exact (<span class="latin">${item.expected}</span>).` : `❌ La réponse attendue était&nbsp;: <span class="latin">${item.expected}</span>.`}</div><div>${item.explanation}</div>`;
+    nextBtn.style.display = "inline-block";
+    kbd.style.display = "inline";
+  }
+  checkBtn.addEventListener("click", validate);
+  nextBtn.addEventListener("click", renderNextSaisie);
+  if (activeTab === "saisie") input.focus();
+}
+
+/* MODE 3 : ATELIER VERSION */
+let versionDiff = "mixte";
+let versionAnswered = false;
+function initVersionControls() {
+  const btns = document.querySelectorAll("#version-diff-ctrl .seg-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      versionDiff = btn.dataset.diff;
+      btns.forEach(b => b.classList.toggle("active", b === btn));
+      renderNextVersion();
+    });
+  });
+}
+function renderNextVersion() {
+  versionAnswered = false;
+  const item = engine.nextVersion(versionDiff);
+  const container = document.getElementById("version-container");
+  const vocabHTML = item.vocab.map(v => `<span class="latin">${v.mot}</span>&nbsp;: ${v.sens}`).join(" &nbsp;•&nbsp; ");
+  const tagText = item.isAuthor ? "Version latine • Récit des Guerres Puniques (Nepos &amp; Tite-Live)" : "Version latine • Temps &amp; Cause";
+  container.innerHTML = `<div class="question-card"><span class="question-tag">${tagText}</span><div class="question-prompt">Traduis cette phrase latine en français&nbsp;:</div><div class="latin-display">${item.latin}</div><div class="input-row"><input type="text" class="text-input" id="version-input" placeholder="Écris ta traduction française ici..." autocomplete="off"><button type="button" class="btn btn-primary" id="version-check">Vérifier</button></div><div class="helper-row"><button type="button" class="btn btn-gold" id="version-vocab-btn">🔍 Aide vocabulaire</button></div><div class="hint-box" id="version-vocab-box"><strong>Vocabulaire&nbsp;:</strong> ${vocabHTML}</div><div class="feedback-box" id="version-feedback" aria-live="polite"></div><div class="next-row"><span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span><button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button></div></div>`;
+  const input = document.getElementById("version-input");
+  const checkBtn = document.getElementById("version-check");
+  const vocabBtn = document.getElementById("version-vocab-btn");
+  const vocabBox = document.getElementById("version-vocab-box");
+  const fb = document.getElementById("version-feedback");
+  const nextBtn = document.getElementById("version-next");
+  const kbd = document.getElementById("version-kbd");
+  vocabBtn.addEventListener("click", () => { vocabBox.classList.add("visible"); vocabBtn.disabled = true; input.focus(); });
+  function validate() {
+    if (versionAnswered) return;
+    if (!normalizeFr(input.value)) { input.focus(); return; }
+    versionAnswered = true;
+    const res = engine.evaluateVersion(item, input.value);
+    input.disabled = true; checkBtn.disabled = true; vocabBtn.disabled = true;
+    recordResult(res.status === "ok");
+    const decodageHTML = renderDecodageHTML(item.tokens);
+    if (res.status === "ok") {
+      fb.className = "feedback-box visible ok";
+      fb.innerHTML = `<div class="feedback-title">✅ Optime&nbsp;! Traduction correcte.</div><div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${decodageHTML}`;
+    } else if (res.status === "warn") {
+      fb.className = "feedback-box visible warn";
+      fb.innerHTML = `<div class="feedback-title">⚠️ Presque&nbsp;! ${escapeHTML(res.message)}</div><div><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${decodageHTML}`;
+    } else {
+      fb.className = "feedback-box visible err";
+      fb.innerHTML = `<div class="feedback-title">❌ Ce n'est pas tout à fait cela.</div><div>${escapeHTML(res.message)}</div><div style="margin-top:4px;"><strong>Traduction de référence&nbsp;:</strong> ${item.reference}</div>${decodageHTML}`;
+    }
+    nextBtn.style.display = "inline-block";
+    kbd.style.display = "inline";
+  }
+  checkBtn.addEventListener("click", validate);
+  nextBtn.addEventListener("click", renderNextVersion);
+  if (activeTab === "version") input.focus();
+}
+
+/* MODE 4 : DÉFI 10 QUESTIONS (4 QCM + 3 SAISIE + 3 VERSION) */
+const defiState = { questions: [], idx: 0, score: 0, errors: [] };
+function startDefi() {
+  const list = [];
+  for (let i = 0; i < 4; i++) list.push({ kind: "qcm", data: engine.nextQcm() });
+  for (let i = 0; i < 3; i++) list.push({ kind: "saisie", data: engine.nextSaisie(i === 2 ? "complet" : "essentiel") });
+  for (let i = 0; i < 3; i++) list.push({ kind: "version", data: engine.nextVersion("mixte") });
+  defiState.questions = shuffle(list);
+  defiState.idx = 0; defiState.score = 0; defiState.errors = [];
+  renderDefiQuestion();
+}
+function renderDefiQuestion() {
+  const total = defiState.questions.length;
+  const container = document.getElementById("defi-container");
+  if (defiState.idx >= total) { renderDefiSummary(); return; }
+  const num = defiState.idx + 1;
+  document.getElementById("defi-progress-label").textContent = `Question ${num} / ${total}`;
+  document.getElementById("defi-progress-fill").style.width = `${((num - 1) / total) * 100}%`;
+  const qObj = defiState.questions[defiState.idx];
+  if (qObj.kind === "qcm") {
+    const item = qObj.data;
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • QCM (${item.tag})</span><div class="question-prompt">${item.question}</div><div class="options-grid">${item.options.map((opt, i) => `<button type="button" class="option-btn" data-idx="${i}">${opt}</button>`).join("")}</div></div>`;
+    container.querySelectorAll(".option-btn").forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        const isOk = i === item.answer;
+        recordResult(isOk);
+        if (isOk) defiState.score++;
+        else defiState.errors.push({ question: item.question, userAnswer: item.options[i], solution: item.options[item.answer], explanation: item.explanation, isWarn: false });
+        defiState.idx++;
+        renderDefiQuestion();
+      });
+    });
+  } else if (qObj.kind === "saisie") {
+    const item = qObj.data;
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • Manipulation (${item.tag})</span><div class="question-prompt">${item.prompt}</div><div class="input-row"><input type="text" class="text-input" id="defi-input" placeholder="Tape ta réponse latine..." autocomplete="off" spellcheck="false"><button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button></div></div>`;
+    const input = document.getElementById("defi-input");
+    document.getElementById("defi-submit").addEventListener("click", () => {
+      const raw = input.value.trim();
+      if (!raw) { input.focus(); return; }
+      const isOk = item.accepted.some(ans => normalizeLatin(ans) === normalizeLatin(raw));
+      recordResult(isOk);
+      if (isOk) defiState.score++;
+      else defiState.errors.push({ question: item.prompt, userAnswer: raw, solution: item.expected, explanation: item.explanation, isWarn: false });
+      defiState.idx++;
+      renderDefiQuestion();
+    });
+    if (activeTab === "defi") input.focus();
+  } else {
+    const item = qObj.data;
+    container.innerHTML = `<div class="question-card"><span class="question-tag">Défi • Version (Latin → Français)</span><div class="question-prompt">Traduis cette phrase en français&nbsp;:</div><div class="latin-display">${item.latin}</div><div class="input-row"><input type="text" class="text-input" id="defi-input" placeholder="Écris ta traduction française..." autocomplete="off"><button type="button" class="btn btn-primary" id="defi-submit">Valider ➜</button></div></div>`;
+    const input = document.getElementById("defi-input");
+    document.getElementById("defi-submit").addEventListener("click", () => {
+      const raw = input.value.trim();
+      if (!raw) { input.focus(); return; }
+      const res = engine.evaluateVersion(item, raw);
+      const isOk = res.status === "ok";
+      recordResult(isOk);
+      if (isOk) defiState.score++;
+      else defiState.errors.push({ question: `Traduis&nbsp;: <span class="latin">${item.latin}</span>`, userAnswer: raw, solution: item.reference, explanation: res.message, isWarn: res.status === "warn" });
+      defiState.idx++;
+      renderDefiQuestion();
+    });
+    if (activeTab === "defi") input.focus();
+  }
+}
+function renderDefiSummary() {
+  const score = defiState.score;
+  const total = defiState.questions.length;
+  const livretStatus = syncLivretProgress(score, total);
+  document.getElementById("defi-progress-label").textContent = "Défi terminé !";
+  document.getElementById("defi-progress-fill").style.width = "100%";
+  let honor = "Apprenti Décodeur";
+  let msg = "Tu es sur la bonne voie&nbsp;! Relis tes erreurs ci-dessous puis lance un nouveau défi.";
+  if (score >= 9) {
+    honor = "Vainqueur de Zama 🏆";
+    msg = "Optime&nbsp;! Tu maîtrises parfaitement les subordonnées temporelles et causales ainsi que l'histoire des Guerres Puniques.";
+  } else if (score >= 7) {
+    honor = "Décodeur Confirmé ⭐";
+    msg = "Bene&nbsp;! Très bon résultat, encore un petit effort pour atteindre le sans-faute.";
+  }
+
+  let statusBoxHTML = "";
+  if (livretStatus.passed) {
+    const nextMsg = livretStatus.alreadyPassed
+      ? `Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${escapeHTML(LIVRET_NEXT_TITLE)}</strong> reste débloqué.`
+      : `Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${escapeHTML(LIVRET_NEXT_TITLE)}</strong> est désormais débloqué !`;
+    statusBoxHTML = `<div class="feedback-box visible ok" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><div class="feedback-title">🔓 Défi validé (${score} / ${total})</div><div>${nextMsg}</div></div>`;
+  } else if (livretStatus.alreadyPassed) {
+    statusBoxHTML = `<div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><div class="feedback-title">ℹ️ Score insuffisant cette fois (${score} / ${total})</div><div>Pas d'inquiétude : le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${escapeHTML(LIVRET_NEXT_TITLE)}</strong> reste accessible car tu as déjà validé ce jalon.</div></div>`;
+  } else {
+    statusBoxHTML = `<div class="feedback-box visible warn" style="text-align:center; max-width:560px; margin:0 auto 14px auto;"><div class="feedback-title">🔒 Jalon suivant verrouillé (${score} / ${total})</div><div>Il faut obtenir au moins <strong>8 / 10</strong> au défi final pour débloquer le <strong>Jalon ${LIVRET_JALON_ID + 1} (${escapeHTML(LIVRET_NEXT_TITLE)})</strong>.</div></div>`;
+  }
+
+  const nextBtnHTML = (LIVRET_NEXT_FILE && (livretStatus.passed || livretStatus.alreadyPassed))
+    ? `<a href="${LIVRET_NEXT_FILE}" class="btn btn-primary">Jalon ${LIVRET_JALON_ID + 1}&nbsp;:${LIVRET_NEXT_TITLE} ➜</a>`
+    : "";
+
+  const errorsHTML = defiState.errors.length === 0
+    ? `<div class="feedback-box visible ok" style="text-align:center; margin-top:14px;"><strong>Aucune erreur&nbsp;!</strong> Sans-faute absolu sur ce défi.</div>`
+    : `<div class="errors-list"><h3 class="serif" style="color:var(--primary); font-size:1.02rem;">Récapitulatif des points à revoir (${defiState.errors.length})&nbsp;:</h3>${defiState.errors.map(err => `<div class="error-recap-card"><div class="er-q">${err.question}</div><div class="er-user">${err.isWarn ? "Presque&nbsp;:" : "Ta réponse&nbsp;:"} ${escapeHTML(err.userAnswer)}</div><div class="er-sol">Réponse attendue&nbsp;: ${escapeHTML(err.solution)}</div><div class="er-exp">💡 ${err.explanation}</div></div>`).join("")}</div>`;
+  document.getElementById("defi-container").innerHTML = `<div class="question-card defi-summary"><div class="score-circle"><span class="score-num">${score}</span><span class="score-den">sur 10</span></div><div class="honor-title">${honor}</div><p style="color:var(--text-muted); max-width:520px; margin:0 auto 14px auto;">${msg}</p>${statusBoxHTML}<div class="defi-nav-actions"><button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button><a href="${livretStatus.returnUrl}" class="btn btn-gold">← Retour à l’accueil</a>${nextBtnHTML}</div>${errorsHTML}</div>`;
+  document.getElementById("defi-restart").addEventListener("click", startDefi);
+}
+
+/* 7. GESTION CIBLÉE DE LA TOUCHE ENTRÉE */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const target = e.target;
+  const isButton = target && target.tagName === "BUTTON";
+  const isInput = target && target.tagName === "INPUT";
+  if (isButton) return;
+  const activePanel = document.getElementById("panel-" + activeTab);
+  if (!activePanel) return;
+  if (activeTab === "qcm") {
+    const nextBtn = document.getElementById("qcm-next");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+  } else if (activeTab === "saisie") {
+    const nextBtn = document.getElementById("saisie-next");
+    const checkBtn = document.getElementById("saisie-check");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+    else if (isInput && checkBtn && !checkBtn.disabled) { e.preventDefault(); checkBtn.click(); }
+  } else if (activeTab === "version") {
+    const nextBtn = document.getElementById("version-next");
+    const checkBtn = document.getElementById("version-check");
+    if (nextBtn && nextBtn.style.display !== "none") { e.preventDefault(); nextBtn.click(); }
+    else if (isInput && checkBtn && !checkBtn.disabled) { e.preventDefault(); checkBtn.click(); }
+  } else if (activeTab === "defi") {
+    const submitBtn = document.getElementById("defi-submit");
+    if (isInput && submitBtn) { e.preventDefault(); submitBtn.click(); }
+  }
+});
+
+/* 8. LANCEMENT DE L'APPLICATION */
+window.addEventListener("DOMContentLoaded", () => {
+  markJalonOpened();
+  initMemo();
+  initTabs();
+  initSaisieControls();
+  initVersionControls();
+  renderNextQcm();
+  renderNextSaisie();
+  renderNextVersion();
+  startDefi();
+});
+    </script>
+</body>
+</html>

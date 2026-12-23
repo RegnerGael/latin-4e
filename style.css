@@ -136,10 +136,10 @@ body {
 
 .header-top {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
 }
 
 .header-title {
@@ -147,17 +147,20 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
 .header-title h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
+    font-size: clamp(0.98rem, 2vw, 1.1rem);
     font-weight: 700;
+    line-height: 1.25;
 }
 
 .header-stats {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
@@ -974,4 +977,11 @@ body {
         padding-bottom: 9px;
     }
     .kbd-hint { display: none; }
+}
+
+@media (max-width: 600px) {
+    .header-top,
+    .header-stats {
+        flex-wrap: wrap;
+    }
 }

@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin 4e — Jalon 2 : Civis Romanus Sum</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #ffffff;
+        }
+        .defi-nav-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .defi-nav-actions a.btn {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- EN-TÊTE -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="header-title">
+                    <a href="index.html" class="btn-home" id="btn-home">← Accueil</a>
+                    <h1>Latin 4<sup>e</sup> — Jalon 2&nbsp;: <em>Civis Romanus Sum</em></h1>
+                    <button type="button" class="btn-memo" id="btn-toggle-memo" aria-expanded="false">
+                        📖 Mémo Express
+                    </button>
+                </div>
+                <div class="header-stats">
+                    <span class="stat-pill" id="session-count-pill">✅ Réussis&nbsp;: 0</span>
+                    <span class="stat-pill" id="session-streak-pill">🔥 Série&nbsp;: 0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MÉMO EXPRESS DÉPLIABLE -->
+        <section class="memo-panel" id="memo-panel" aria-label="Mémo grammatical et vocabulaire">
+            <div class="memo-grid">
+                <div class="cas-card nom">
+                    <div class="cas-ending">NOM.</div>
+                    <div class="cas-name">NOMINATIF (Sujet)</div>
+                    <div class="cas-desc">rex / reges • civis / cives • n. corpus / corpora</div>
+                </div>
+                <div class="cas-card acc">
+                    <div class="cas-ending">ACC.</div>
+                    <div class="cas-name">ACCUSATIF (C.O.D.)</div>
+                    <div class="cas-desc">regem / reges • civem / cives • n. corpus / corpora</div>
+                </div>
+                <div class="cas-card gen">
+                    <div class="cas-ending">GÉN.</div>
+                    <div class="cas-name">GÉNITIF (C.D.N.)</div>
+                    <div class="cas-desc">regis / regum (-um) • civis / civium (-ium)</div>
+                </div>
+                <div class="cas-card abl">
+                    <div class="cas-ending">ABL.</div>
+                    <div class="cas-name">ABLATIF (Lieu / Moyen)</div>
+                    <div class="cas-desc">rege / regibus • cive / civibus • corpore / corporibus</div>
+                </div>
+            </div>
+            <div class="memo-columns">
+                <div class="memo-box">
+                    <h3>Mémo grammatical (3e décl. &amp; révisions 1re/2e)</h3>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Cas</th>
+                                <th>3e M./F. Imp. (rex)</th>
+                                <th>3e Par. / 2 cons. (civis / urbs)</th>
+                                <th>3e Neutre (corpus)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Nom. sg.</td><td class="latin">rex</td><td class="latin">civis / urbs</td><td class="latin">corpus</td></tr>
+                            <tr><td>Acc. sg.</td><td class="latin">regem</td><td class="latin">civem / urbem</td><td class="latin">corpus (= Nom.)</td></tr>
+                            <tr><td>Gén. sg.</td><td class="latin">regis</td><td class="latin">civis / urbis</td><td class="latin">corporis</td></tr>
+                            <tr><td>Abl. sg.</td><td class="latin">rege</td><td class="latin">cive / urbe (nave/navi)</td><td class="latin">corpore</td></tr>
+                            <tr><td>Nom./Acc. pl.</td><td class="latin">reges</td><td class="latin">cives / urbes</td><td class="latin">corpora (-a)</td></tr>
+                            <tr><td>Gén. pl.</td><td class="latin">regum (-um)</td><td class="latin">civium / urbium (-ium)</td><td class="latin">corporum (-um)</td></tr>
+                            <tr><td>Abl. pl.</td><td class="latin">regibus</td><td class="latin">civibus / urbibus</td><td class="latin">corporibus</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="memo-table">
+                        <thead>
+                            <tr>
+                                <th>Cas</th>
+                                <th>1re f. (patria)</th>
+                                <th>2e m. (patricius)</th>
+                                <th>2e n. (templum)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Nom. / Acc. sg.</td><td class="latin">-a / -am</td><td class="latin">-us / -um</td><td class="latin">-um / -um</td></tr>
+                            <tr><td>Gén. / Abl. sg.</td><td class="latin">-ae / -a</td><td class="latin">-i (-ii) / -o</td><td class="latin">-i (-ii) / -o</td></tr>
+                            <tr><td>Nom. / Acc. pl.</td><td class="latin">-ae / -as</td><td class="latin">-i / -os</td><td class="latin">-a / -a</td></tr>
+                            <tr><td>Gén. / Abl. pl.</td><td class="latin">-arum / -is</td><td class="latin">-orum / -is</td><td class="latin">-orum / -is</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="memo-note">
+                        <strong>Gén. pl. en -ium :</strong> parisyllabiques (<em>civis, hostis, testis, navis, collis, nubes</em>) + radical à 2 consonnes (<em>urbs, mons, pons, pars, arx</em>).<br>
+                        <strong>Gén. pl. en -um :</strong> imparisyllabiques à 1 consonne (<em>rex, lex, miles, homo, consul, dux, judex</em>) + neutres (<em>corpus, nomen, caput, flumen, tempus</em>).<br>
+                        <strong>Cas particuliers :</strong> <em>plebs, forum</em> (sg. seul) ; <em>jus</em> (gén. pl. <em>jurium / jurum</em>) ; <strong>i = j</strong> accepté.
+                    </div>
+                </div>
+                <div class="memo-box">
+                    <h3>Lexique</h3>
+                    <div class="lexique-scroll" id="memo-lexique"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION PAR 4 ONGLETS -->
+        <nav class="tabs-nav" role="tablist" aria-label="Modes d'entraînement">
+            <button type="button" class="tab-btn active" data-tab="qcm" role="tab" aria-selected="true">
+                <span>1. QCM Guidé</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="saisie" role="tab" aria-selected="false">
+                <span>2. Gymnastique</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="version" role="tab" aria-selected="false">
+                <span>3. Atelier Version</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="defi" role="tab" aria-selected="false">
+                <span>4. Défi 10 Questions</span>
+            </button>
+        </nav>
+
+        <!-- ZONE PRINCIPALE -->
+        <main class="app-main">
+            <!-- 1. QCM -->
+            <section id="panel-qcm" class="mode-panel active" role="tabpanel">
+                <div class="control-bar">
+                    <div class="segmented-control" id="qcm-filter">
+                        <button type="button" class="seg-btn active" data-mode="all">Tout</button>
+                        <button type="button" class="seg-btn" data-mode="form">Cas &amp; Nombres</button>
+                        <button type="button" class="seg-btn" data-mode="genpl_type">Gén. pl.</button>
+                        <button type="button" class="seg-btn" data-mode="intrus">Intrus</button>
+                        <button type="button" class="seg-btn" data-mode="decl_match">Radical &amp; Décl.</button>
+                        <button type="button" class="seg-btn" data-mode="sentence_role">Fonctions</button>
+                        <button type="button" class="seg-btn" data-mode="civ">Civilisation</button>
+                    </div>
+                </div>
+                <div class="question-card">
+                    <span class="question-tag" id="qcm-badge"></span>
+                    <div class="question-prompt" id="qcm-prompt"></div>
+                    <div class="latin-display" id="qcm-latin" style="display:none;"></div>
+                    <div class="options-grid" id="qcm-options"></div>
+                    <div class="feedback-box" id="qcm-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="qcm-kbd" style="display:none;">Astuce&nbsp;: appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="qcm-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SAISIE -->
+            <section id="panel-saisie" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <div class="segmented-control" id="saisie-filter">
+                        <button type="button" class="seg-btn active" data-mode="essentiel">Essentiel</button>
+                        <button type="button" class="seg-btn" data-mode="complet">Complet</button>
+                        <button type="button" class="seg-btn" data-mode="switch">Sing. ↔ Plur.</button>
+                    </div>
+                </div>
+                <div class="question-card">
+                    <span class="question-tag" id="saisie-badge"></span>
+                    <div class="question-prompt" id="saisie-prompt"></div>
+                    <div class="latin-display" id="saisie-latin" style="display:none;"></div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="saisie-input" placeholder="Forme latine..." autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="saisie-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="saisie-hint">Indice</button>
+                    </div>
+                    <div class="hint-box" id="saisie-hint-box"></div>
+                    <div class="feedback-box" id="saisie-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="saisie-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour l'exercice suivant</span>
+                        <button type="button" class="btn btn-primary" id="saisie-next" style="display:none;">Exercice suivant ➜</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. VERSION -->
+            <section id="panel-version" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <div class="segmented-control" id="version-filter">
+                        <button type="button" class="seg-btn active" data-mode="mix">Mixte</button>
+                        <button type="button" class="seg-btn" data-mode="simple">Simple</button>
+                        <button type="button" class="seg-btn" data-mode="complet">Complet</button>
+                    </div>
+                </div>
+                <div class="question-card">
+                    <span class="question-tag" id="version-badge"></span>
+                    <div class="latin-display" id="version-latin"></div>
+                    <div class="input-row">
+                        <input type="text" class="text-input" id="version-input" placeholder="Traduction française..." autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="version-check">Vérifier</button>
+                    </div>
+                    <div class="helper-row">
+                        <button type="button" class="btn btn-gold" id="version-vocab-toggle">Afficher le vocabulaire</button>
+                    </div>
+                    <div class="hint-box" id="version-vocab"></div>
+                    <div class="feedback-box" id="version-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="version-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour la phrase suivante</span>
+                        <button type="button" class="btn btn-primary" id="version-next" style="display:none;">Phrase suivante ➜</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. DÉFI -->
+            <section id="panel-defi" class="mode-panel" role="tabpanel">
+                <div class="control-bar">
+                    <span><strong>Défi 10 Questions&nbsp;:</strong> 4 QCM variés • 3 Formes • 3 Versions</span>
+                    <span class="streak-badge" id="defi-progress-label">Question 1 / 10</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="defi-progress-fill"></div>
+                </div>
+
+                <div id="defi-running" class="question-card">
+                    <span class="question-tag" id="defi-badge"></span>
+                    <div class="question-prompt" id="defi-prompt"></div>
+                    <div class="latin-display" id="defi-latin" style="display:none;"></div>
+                    <div class="hint-box" id="defi-vocab"></div>
+                    <div class="options-grid" id="defi-options" style="display:none;"></div>
+                    <div class="input-row" id="defi-input-row" style="display:none;">
+                        <input type="text" class="text-input" id="defi-input" autocomplete="off" spellcheck="false">
+                        <button type="button" class="btn btn-primary" id="defi-submit">Valider</button>
+                    </div>
+                    <div class="feedback-box" id="defi-feedback"></div>
+                    <div class="next-row">
+                        <span class="kbd-hint" id="defi-kbd" style="display:none;">Appuie sur <strong>Entrée</strong> pour continuer</span>
+                        <button type="button" class="btn btn-primary" id="defi-next" style="display:none;">Question suivante ➜</button>
+                    </div>
+                </div>
+
+                <div id="defi-summary" class="question-card defi-summary" style="display:none;">
+                    <div class="score-circle">
+                        <span class="score-num" id="defi-score-num">0</span>
+                        <span class="score-den">sur 10</span>
+                    </div>
+                    <div class="honor-title" id="defi-final-score"></div>
+                    <div class="feedback-box" id="defi-unlock-status" style="max-width:560px; margin:0 auto 14px auto; text-align:center;"></div>
+                    <div class="defi-nav-actions" id="defi-nav-actions">
+                        <button type="button" class="btn btn-primary" id="defi-restart">🔄 Nouveau Défi</button>
+                    </div>
+                    <div class="errors-list" id="defi-review"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 0. SYNCHRONISATION LIVRET LATIN 4e (index.html)
+  // =========================================================================
+  const LIVRET_STORAGE_KEY = "livret_latin_4e_progression_v1";
+  const LIVRET_JALON_ID = 2;
+  const LIVRET_SEUIL = 8;
+  const LIVRET_TOTAL = 10;
+  const LIVRET_NEXT_FILE = "jalon3.html";
+  const LIVRET_NEXT_TITLE = "Les héros de la République";
+  let bestSessionDefiScore = null;
+
+  function markJalonOpened() {
+      try {
+          const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+          const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+          if (!Array.isArray(state.passed)) state.passed = [];
+          if (!state.scores || typeof state.scores !== "object") state.scores = {};
+          state.lastOpened = LIVRET_JALON_ID;
+          localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+  }
+
+  function syncLivretProgress(score, total = LIVRET_TOTAL) {
+      const normalizedScore = total === 10 ? score : Math.max(0, Math.min(10, Math.round((score / total) * 10)));
+      const passedEarlierInSession = bestSessionDefiScore !== null && bestSessionDefiScore >= LIVRET_SEUIL;
+      if (bestSessionDefiScore === null || normalizedScore > bestSessionDefiScore) {
+          bestSessionDefiScore = normalizedScore;
+      }
+      const passed = normalizedScore >= LIVRET_SEUIL;
+      let alreadyPassed = passedEarlierInSession;
+
+      try {
+          const raw = localStorage.getItem(LIVRET_STORAGE_KEY);
+          const state = raw ? JSON.parse(raw) : { passed: [], scores: {}, lastOpened: null, lastUnlocked: null };
+          if (!Array.isArray(state.passed)) state.passed = [];
+          if (!state.scores || typeof state.scores !== "object") state.scores = {};
+
+          const storedPassed = state.passed.includes(LIVRET_JALON_ID);
+          alreadyPassed = alreadyPassed || storedPassed;
+
+          const prevBest = state.scores[LIVRET_JALON_ID];
+          if (prevBest === undefined || normalizedScore > Number(prevBest)) {
+              state.scores[LIVRET_JALON_ID] = normalizedScore;
+          }
+          if (passed && !storedPassed) {
+              state.passed.push(LIVRET_JALON_ID);
+              state.passed.sort((a, b) => a - b);
+              if (LIVRET_NEXT_FILE) {
+                  state.lastUnlocked = LIVRET_JALON_ID + 1;
+              }
+          }
+          state.lastOpened = LIVRET_JALON_ID;
+          localStorage.setItem(LIVRET_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      const returnUrl = `index.html?defi=${LIVRET_JALON_ID}&score=${bestSessionDefiScore}&total=10`;
+      const homeBtn = document.getElementById("btn-home");
+      if (homeBtn) homeBtn.href = returnUrl;
+
+      return { passed, alreadyPassed, returnUrl, normalizedScore };
+  }
+
+  // =========================================================================
+  // 1. DONNÉES PÉDAGOGIQUES — LATIN 4e JALON 2 (v2)
+  // =========================================================================
+  const DATA = {"nouns":[{"lemma":"civis","gen":"civis","gender":"m.","decl":3,"official":true,"type3":"parisyllabique","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"le citoyen","frPl":"les citoyens","altsSg":["le citoyen","un citoyen","citoyen"],"altsPl":["les citoyens","des citoyens","citoyens"],"deFrSg":["du citoyen","d'un citoyen"],"deFrPl":["des citoyens"],"forms":{"nom_sg":"civis","acc_sg":"civem","gen_sg":"civis","abl_sg":"cive","nom_pl":"cives","acc_pl":"cives","gen_pl":"civium","abl_pl":"civibus"},"tags":["agent","person","protected","owner","audible","human_pred"]},{"lemma":"urbs","gen":"urbis","gender":"f.","decl":3,"official":true,"type3":"imparisyllabique à 2 consonnes au radical","clsId":"deux_consonnes","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"la ville","frPl":"les villes","altsSg":["la ville","une ville","la cite","une cite","ville","cite"],"altsPl":["les villes","des villes","les cites","des cites","villes","cites"],"deFrSg":["de la ville","d'une ville","de la cite","d'une cite"],"deFrPl":["des villes","des cites"],"inFrSg":["dans la ville","dans une ville","dans la cite","dans une cite"],"inFrPl":["dans les villes","dans des villes","dans les cites"],"forms":{"nom_sg":"urbs","acc_sg":"urbem","gen_sg":"urbis","abl_sg":"urbe","nom_pl":"urbes","acc_pl":"urbes","gen_pl":"urbium","abl_pl":"urbibus"},"tags":["place","protected","preservable","owner_place","loc_in","attackable","destroyable","visible","guardable"]},{"lemma":"plebs","gen":"plebis","gender":"f.","decl":3,"official":true,"type3":"imparisyllabique (singulier uniquement)","clsId":"sg_only","genPlEnding":null,"isNeutre":false,"sgOnly":true,"frSg":"la plèbe","frPl":"la plèbe","altsSg":["la plebe","le peuple","plebe"],"altsPl":["la plebe"],"deFrSg":["de la plebe","du peuple"],"deFrPl":["de la plebe"],"forms":{"nom_sg":"plebs","acc_sg":"plebem","gen_sg":"plebis","abl_sg":"plebe"},"tags":["agent_sg_only","protected","owner","audible","lovable"]},{"lemma":"patricius","gen":"patricii","gender":"m.","decl":2,"official":true,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"le patricien","frPl":"les patriciens","altsSg":["le patricien","un patricien","patricien"],"altsPl":["les patriciens","des patriciens","patriciens"],"deFrSg":["du patricien","d'un patricien"],"deFrPl":["des patriciens"],"altForms":{"gen_sg":["patrici"]},"forms":{"nom_sg":"patricius","acc_sg":"patricium","gen_sg":"patricii","abl_sg":"patricio","nom_pl":"patricii","acc_pl":"patricios","gen_pl":"patriciorum","abl_pl":"patriciis"},"tags":["agent","person","protected","owner","audible","human_pred"]},{"lemma":"rex","gen":"regis","gender":"m.","decl":3,"official":true,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"le roi","frPl":"les rois","altsSg":["le roi","un roi","roi"],"altsPl":["les rois","des rois","rois"],"deFrSg":["du roi","d'un roi"],"deFrPl":["des rois"],"forms":{"nom_sg":"rex","acc_sg":"regem","gen_sg":"regis","abl_sg":"rege","nom_pl":"reges","acc_pl":"reges","gen_pl":"regum","abl_pl":"regibus"},"tags":["agent","person","owner","audible","feared","human_pred"]},{"lemma":"jus","gen":"juris","gender":"n.","decl":3,"official":true,"type3":"imparisyllabique neutre (gén. pl. rare : jurium / jurum)","clsId":"neutre_doublet","genPlEnding":"-ium/-um","isNeutre":true,"sgOnly":false,"frSg":"le droit","frPl":"les droits","altsSg":["le droit","un droit","droit"],"altsPl":["les droits","des droits","droits"],"deFrSg":["du droit","d'un droit"],"deFrPl":["des droits"],"cumFrSg":["par le droit","selon le droit","avec le droit"],"cumFrPl":["par les droits","selon les droits"],"altForms":{"gen_pl":["jurum","iurium","iurum"]},"forms":{"nom_sg":"jus","acc_sg":"jus","gen_sg":"juris","abl_sg":"jure","nom_pl":"jura","acc_pl":"jura","gen_pl":"jurium","abl_pl":"juribus"},"tags":["law","protected","preservable","modifiable","denied","means_abl_sg","abstract_subject"]},{"lemma":"corpus","gen":"corporis","gender":"n.","decl":3,"official":true,"type3":"imparisyllabique neutre","clsId":"neutre","genPlEnding":"-um","isNeutre":true,"sgOnly":false,"frSg":"le corps","frPl":"les corps","altsSg":["le corps","un corps","corps"],"altsPl":["les corps","des corps","corps"],"deFrSg":["du corps","d'un corps"],"deFrPl":["des corps"],"forms":{"nom_sg":"corpus","acc_sg":"corpus","gen_sg":"corporis","abl_sg":"corpore","nom_pl":"corpora","acc_pl":"corpora","gen_pl":"corporum","abl_pl":"corporibus"},"tags":["body","protected","intrans_subj","visible"]},{"lemma":"nomen","gen":"nominis","gender":"n.","decl":3,"official":true,"type3":"imparisyllabique neutre","clsId":"neutre","genPlEnding":"-um","isNeutre":true,"sgOnly":false,"frSg":"le nom","frPl":"les noms","altsSg":["le nom","un nom","nom"],"altsPl":["les noms","des noms","noms"],"deFrSg":["du nom","d'un nom"],"deFrPl":["des noms"],"forms":{"nom_sg":"nomen","acc_sg":"nomen","gen_sg":"nominis","abl_sg":"nomine","nom_pl":"nomina","acc_pl":"nomina","gen_pl":"nominum","abl_pl":"nominibus"},"tags":["abstract","preservable","modifiable","abstract_subject","writable","audible"]},{"lemma":"hostis","gen":"hostis","gender":"m.","decl":3,"official":false,"type3":"parisyllabique","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"l'ennemi","frPl":"les ennemis","altsSg":["l'ennemi","un ennemi","ennemi"],"altsPl":["les ennemis","des ennemis","ennemis"],"deFrSg":["de l'ennemi","d'un ennemi"],"deFrPl":["des ennemis"],"forms":{"nom_sg":"hostis","acc_sg":"hostem","gen_sg":"hostis","abl_sg":"hoste","nom_pl":"hostes","acc_pl":"hostes","gen_pl":"hostium","abl_pl":"hostibus"},"tags":["agent","person","enemy","feared","visible","owner","human_pred"]},{"lemma":"testis","gen":"testis","gender":"m.","decl":3,"official":false,"type3":"parisyllabique","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"le témoin","frPl":"les témoins","altsSg":["le temoin","un temoin","temoin"],"altsPl":["les temoins","des temoins","temoins"],"deFrSg":["du temoin","d'un temoin"],"deFrPl":["des temoins"],"forms":{"nom_sg":"testis","acc_sg":"testem","gen_sg":"testis","abl_sg":"teste","nom_pl":"testes","acc_pl":"testes","gen_pl":"testium","abl_pl":"testibus"},"tags":["agent","person","protected","audible","owner","human_pred"]},{"lemma":"navis","gen":"navis","gender":"f.","decl":3,"official":false,"type3":"parisyllabique","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"le navire","frPl":"les navires","altsSg":["le navire","un navire","le bateau","un bateau"],"altsPl":["les navires","des navires","les bateaux","des bateaux"],"deFrSg":["du navire","d'un navire","du bateau"],"deFrPl":["des navires","des bateaux"],"inFrSg":["sur le navire","dans le navire","sur un navire","dans un navire"],"inFrPl":["sur les navires","dans les navires"],"altForms":{"abl_sg":["navi"]},"forms":{"nom_sg":"navis","acc_sg":"navem","gen_sg":"navis","abl_sg":"nave","nom_pl":"naves","acc_pl":"naves","gen_pl":"navium","abl_pl":"navibus"},"tags":["place","protected","guardable","attackable","destroyable","visible","loc_in","gen_by_person"]},{"lemma":"collis","gen":"collis","gender":"m.","decl":3,"official":false,"type3":"parisyllabique","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"la colline","frPl":"les collines","altsSg":["la colline","une colline"],"altsPl":["les collines","des collines"],"deFrSg":["de la colline","d'une colline"],"deFrPl":["des collines"],"inFrSg":["sur la colline","sur une colline"],"inFrPl":["sur les collines","sur des collines"],"forms":{"nom_sg":"collis","acc_sg":"collem","gen_sg":"collis","abl_sg":"colle","nom_pl":"colles","acc_pl":"colles","gen_pl":"collium","abl_pl":"collibus"},"tags":["place","visible","loc_in","owner_place","gen_by_place"]},{"lemma":"nubes","gen":"nubis","gender":"f.","decl":3,"official":false,"type3":"parisyllabique (en -es, -is)","clsId":"parisyllabique","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"le nuage","frPl":"les nuages","altsSg":["le nuage","un nuage"],"altsPl":["les nuages","des nuages"],"deFrSg":["du nuage","d'un nuage"],"deFrPl":["des nuages"],"forms":{"nom_sg":"nubes","acc_sg":"nubem","gen_sg":"nubis","abl_sg":"nube","nom_pl":"nubes","acc_pl":"nubes","gen_pl":"nubium","abl_pl":"nubibus"},"tags":["visible","abstract_subject"]},{"lemma":"mons","gen":"montis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique à 2 consonnes au radical","clsId":"deux_consonnes","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"la montagne","frPl":"les montagnes","altsSg":["la montagne","une montagne","le mont","un mont"],"altsPl":["les montagnes","des montagnes","les monts"],"deFrSg":["de la montagne","d'une montagne","du mont"],"deFrPl":["des montagnes","des monts"],"inFrSg":["sur la montagne","dans la montagne","sur le mont"],"inFrPl":["sur les montagnes","dans les montagnes"],"forms":{"nom_sg":"mons","acc_sg":"montem","gen_sg":"montis","abl_sg":"monte","nom_pl":"montes","acc_pl":"montes","gen_pl":"montium","abl_pl":"montibus"},"tags":["place","visible","loc_in","owner_place","gen_by_place"]},{"lemma":"pons","gen":"pontis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique à 2 consonnes au radical","clsId":"deux_consonnes","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"le pont","frPl":"les ponts","altsSg":["le pont","un pont"],"altsPl":["les ponts","des ponts"],"deFrSg":["du pont","d'un pont"],"deFrPl":["des ponts"],"inFrSg":["sur le pont","sur un pont"],"inFrPl":["sur les ponts","sur des ponts"],"forms":{"nom_sg":"pons","acc_sg":"pontem","gen_sg":"pontis","abl_sg":"ponte","nom_pl":"pontes","acc_pl":"pontes","gen_pl":"pontium","abl_pl":"pontibus"},"tags":["place","protected","guardable","destroyable","attackable","loc_in","visible","intrans_subj","gen_by_place"]},{"lemma":"pars","gen":"partis","gender":"f.","decl":3,"official":false,"type3":"imparisyllabique à 2 consonnes au radical","clsId":"deux_consonnes","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"la partie","frPl":"les parties","altsSg":["la partie","une partie","la part","une part"],"altsPl":["les parties","des parties","les parts"],"deFrSg":["de la partie","d'une partie","de la part"],"deFrPl":["des parties","des parts"],"forms":{"nom_sg":"pars","acc_sg":"partem","gen_sg":"partis","abl_sg":"parte","nom_pl":"partes","acc_pl":"partes","gen_pl":"partium","abl_pl":"partibus"},"tags":["protected","gen_by_place","intrans_subj"]},{"lemma":"arx","gen":"arcis","gender":"f.","decl":3,"official":false,"type3":"imparisyllabique à 2 consonnes au radical","clsId":"deux_consonnes","genPlEnding":"-ium","isNeutre":false,"sgOnly":false,"frSg":"la citadelle","frPl":"les citadelles","altsSg":["la citadelle","une citadelle","citadelle"],"altsPl":["les citadelles","des citadelles","citadelles"],"deFrSg":["de la citadelle","d'une citadelle"],"deFrPl":["des citadelles"],"inFrSg":["dans la citadelle","dans une citadelle"],"inFrPl":["dans les citadelles","dans des citadelles"],"forms":{"nom_sg":"arx","acc_sg":"arcem","gen_sg":"arcis","abl_sg":"arce","nom_pl":"arces","acc_pl":"arces","gen_pl":"arcium","abl_pl":"arcibus"},"tags":["place","protected","preservable","guardable","attackable","destroyable","loc_in","visible","intrans_subj","gen_by_place"]},{"lemma":"miles","gen":"militis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"le soldat","frPl":"les soldats","altsSg":["le soldat","un soldat","soldat"],"altsPl":["les soldats","des soldats","soldats"],"deFrSg":["du soldat","d'un soldat"],"deFrPl":["des soldats"],"forms":{"nom_sg":"miles","acc_sg":"militem","gen_sg":"militis","abl_sg":"milite","nom_pl":"milites","acc_pl":"milites","gen_pl":"militum","abl_pl":"militibus"},"tags":["agent","person","protected","owner","audible","human_pred"]},{"lemma":"lex","gen":"legis","gender":"f.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"la loi","frPl":"les lois","altsSg":["la loi","une loi","loi"],"altsPl":["les lois","des lois","lois"],"deFrSg":["de la loi","d'une loi"],"deFrPl":["des lois"],"cumFrSg":["par la loi","grace a la loi","selon la loi"],"cumFrPl":["par les lois","grace aux lois","selon les lois"],"forms":{"nom_sg":"lex","acc_sg":"legem","gen_sg":"legis","abl_sg":"lege","nom_pl":"leges","acc_pl":"leges","gen_pl":"legum","abl_pl":"legibus"},"tags":["law","protected","preservable","modifiable","writable","denied","audible","means_abl","abstract_subject"]},{"lemma":"homo","gen":"hominis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"l'homme","frPl":"les hommes","altsSg":["l'homme","un homme","homme"],"altsPl":["les hommes","des hommes","hommes"],"deFrSg":["de l'homme","d'un homme"],"deFrPl":["des hommes"],"forms":{"nom_sg":"homo","acc_sg":"hominem","gen_sg":"hominis","abl_sg":"homine","nom_pl":"homines","acc_pl":"homines","gen_pl":"hominum","abl_pl":"hominibus"},"tags":["agent","person","owner","audible"]},{"lemma":"consul","gen":"consulis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"le consul","frPl":"les consuls","altsSg":["le consul","un consul","consul"],"altsPl":["les consuls","des consuls","consuls"],"deFrSg":["du consul","d'un consul"],"deFrPl":["des consuls"],"forms":{"nom_sg":"consul","acc_sg":"consulem","gen_sg":"consulis","abl_sg":"consule","nom_pl":"consules","acc_pl":"consules","gen_pl":"consulum","abl_pl":"consulibus"},"tags":["agent","person","owner","audible","human_pred"]},{"lemma":"dux","gen":"ducis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"le chef","frPl":"les chefs","altsSg":["le chef","un chef","chef"],"altsPl":["les chefs","des chefs","chefs"],"deFrSg":["du chef","d'un chef"],"deFrPl":["des chefs"],"forms":{"nom_sg":"dux","acc_sg":"ducem","gen_sg":"ducis","abl_sg":"duce","nom_pl":"duces","acc_pl":"duces","gen_pl":"ducum","abl_pl":"ducibus"},"tags":["agent","person","owner","audible","human_pred"]},{"lemma":"judex","gen":"judicis","gender":"m.","decl":3,"official":false,"type3":"imparisyllabique","clsId":"imparisyllabique","genPlEnding":"-um","isNeutre":false,"sgOnly":false,"frSg":"le juge","frPl":"les juges","altsSg":["le juge","un juge","juge"],"altsPl":["les juges","des juges","juges"],"deFrSg":["du juge","d'un juge"],"deFrPl":["des juges"],"forms":{"nom_sg":"judex","acc_sg":"judicem","gen_sg":"judicis","abl_sg":"judice","nom_pl":"judices","acc_pl":"judices","gen_pl":"judicum","abl_pl":"judicibus"},"tags":["agent","person","owner","audible","human_pred"]},{"lemma":"caput","gen":"capitis","gender":"n.","decl":3,"official":false,"type3":"imparisyllabique neutre","clsId":"neutre","genPlEnding":"-um","isNeutre":true,"sgOnly":false,"frSg":"la tête","frPl":"les têtes","altsSg":["la tete","une tete"],"altsPl":["les tetes","des tetes"],"deFrSg":["de la tete","d'une tete"],"deFrPl":["des tetes"],"forms":{"nom_sg":"caput","acc_sg":"caput","gen_sg":"capitis","abl_sg":"capite","nom_pl":"capita","acc_pl":"capita","gen_pl":"capitum","abl_pl":"capitibus"},"tags":["body","protected","visible"]},{"lemma":"flumen","gen":"fluminis","gender":"n.","decl":3,"official":false,"type3":"imparisyllabique neutre","clsId":"neutre","genPlEnding":"-um","isNeutre":true,"sgOnly":false,"frSg":"le fleuve","frPl":"les fleuves","altsSg":["le fleuve","un fleuve"],"altsPl":["les fleuves","des fleuves"],"deFrSg":["du fleuve","d'un fleuve"],"deFrPl":["des fleuves"],"inFrSg":["dans le fleuve","sur le fleuve","dans un fleuve"],"inFrPl":["dans les fleuves","sur les fleuves"],"forms":{"nom_sg":"flumen","acc_sg":"flumen","gen_sg":"fluminis","abl_sg":"flumine","nom_pl":"flumina","acc_pl":"flumina","gen_pl":"fluminum","abl_pl":"fluminibus"},"tags":["place","visible","loc_in","owner_place"]},{"lemma":"tempus","gen":"temporis","gender":"n.","decl":3,"official":false,"type3":"imparisyllabique neutre","clsId":"neutre","genPlEnding":"-um","isNeutre":true,"sgOnly":false,"frSg":"le temps","frPl":"les temps","altsSg":["le temps","un temps"],"altsPl":["les temps","des temps"],"deFrSg":["du temps","d'un temps"],"deFrPl":["des temps"],"forms":{"nom_sg":"tempus","acc_sg":"tempus","gen_sg":"temporis","abl_sg":"tempore","nom_pl":"tempora","acc_pl":"tempora","gen_pl":"temporum","abl_pl":"temporibus"},"tags":["abstract","abstract_subject"]},{"lemma":"patria","gen":"patriae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"la patrie","frPl":"les patries","altsSg":["la patrie","une patrie","patrie"],"altsPl":["les patries","des patries","patries"],"deFrSg":["de la patrie","d'une patrie"],"deFrPl":["des patries"],"inFrSg":["dans la patrie","dans une patrie"],"inFrPl":["dans les patries"],"forms":{"nom_sg":"patria","acc_sg":"patriam","gen_sg":"patriae","abl_sg":"patria","nom_pl":"patriae","acc_pl":"patrias","gen_pl":"patriarum","abl_pl":"patriis"},"tags":["place","protected","preservable","lovable","loc_in","owner_place"]},{"lemma":"via","gen":"viae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"la route","frPl":"les routes","altsSg":["la route","une route","la voie","une voie"],"altsPl":["les routes","des routes","les voies","des voies"],"deFrSg":["de la route","d'une route","de la voie"],"deFrPl":["des routes","des voies"],"inFrSg":["sur la route","sur une route","sur la voie","dans la rue"],"inFrPl":["sur les routes","sur les voies"],"forms":{"nom_sg":"via","acc_sg":"viam","gen_sg":"viae","abl_sg":"via","nom_pl":"viae","acc_pl":"vias","gen_pl":"viarum","abl_pl":"viis"},"tags":["place","visible","loc_in","guardable","gen_by_place"]},{"lemma":"porta","gen":"portae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"la porte","frPl":"les portes","altsSg":["la porte","une porte"],"altsPl":["les portes","des portes"],"deFrSg":["de la porte","d'une porte"],"deFrPl":["des portes"],"forms":{"nom_sg":"porta","acc_sg":"portam","gen_sg":"portae","abl_sg":"porta","nom_pl":"portae","acc_pl":"portas","gen_pl":"portarum","abl_pl":"portis"},"tags":["protected","guardable","destroyable","attackable","visible","gen_by_place"]},{"lemma":"tabula","gen":"tabulae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"la table","frPl":"les tables","altsSg":["la table","une table","la tablette","une tablette"],"altsPl":["les tables","des tables","les tablettes","des tablettes"],"deFrSg":["de la table","d'une table","de la tablette"],"deFrPl":["des tables","des tablettes"],"forms":{"nom_sg":"tabula","acc_sg":"tabulam","gen_sg":"tabulae","abl_sg":"tabula","nom_pl":"tabulae","acc_pl":"tabulas","gen_pl":"tabularum","abl_pl":"tabulis"},"tags":["protected","visible","destroyable","preservable"]},{"lemma":"injuria","gen":"injuriae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"l'injustice","frPl":"les injustices","altsSg":["l'injustice","une injustice","l'outrage","un outrage","l'injure"],"altsPl":["les injustices","des injustices","les outrages"],"deFrSg":["de l'injustice","d'une injustice","de l'outrage"],"deFrPl":["des injustices","des outrages"],"forms":{"nom_sg":"injuria","acc_sg":"injuriam","gen_sg":"injuriae","abl_sg":"injuria","nom_pl":"injuriae","acc_pl":"injurias","gen_pl":"injuriarum","abl_pl":"injuriis"},"tags":["abstract","feared","denied","abstract_subject"]},{"lemma":"terra","gen":"terrae","gender":"f.","decl":1,"official":false,"type3":"1re déclinaison (-a, -ae)","clsId":"decl1","genPlEnding":"-arum","isNeutre":false,"sgOnly":false,"frSg":"la terre","frPl":"les terres","altsSg":["la terre","une terre"],"altsPl":["les terres","des terres"],"deFrSg":["de la terre","d'une terre"],"deFrPl":["des terres"],"inFrSg":["sur la terre","dans la terre","sur terre"],"inFrPl":["sur les terres","dans les terres"],"forms":{"nom_sg":"terra","acc_sg":"terram","gen_sg":"terrae","abl_sg":"terra","nom_pl":"terrae","acc_pl":"terras","gen_pl":"terrarum","abl_pl":"terris"},"tags":["place","protected","preservable","lovable","loc_in","owner_place"]},{"lemma":"populus","gen":"populi","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"le peuple","frPl":"les peuples","altsSg":["le peuple","un peuple","peuple"],"altsPl":["les peuples","des peuples","peuples"],"deFrSg":["du peuple","d'un peuple"],"deFrPl":["des peuples"],"forms":{"nom_sg":"populus","acc_sg":"populum","gen_sg":"populi","abl_sg":"populo","nom_pl":"populi","acc_pl":"populos","gen_pl":"populorum","abl_pl":"populis"},"tags":["agent","protected","owner","lovable","audible"]},{"lemma":"tribunus","gen":"tribuni","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"le tribun","frPl":"les tribuns","altsSg":["le tribun","un tribun","tribun"],"altsPl":["les tribuns","des tribuns","tribuns"],"deFrSg":["du tribun","d'un tribun"],"deFrPl":["des tribuns"],"forms":{"nom_sg":"tribunus","acc_sg":"tribunum","gen_sg":"tribuni","abl_sg":"tribuno","nom_pl":"tribuni","acc_pl":"tribunos","gen_pl":"tribunorum","abl_pl":"tribunis"},"tags":["agent","person","protected","owner","audible","human_pred"]},{"lemma":"dominus","gen":"domini","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"le maître","frPl":"les maîtres","altsSg":["le maitre","un maitre","maitre"],"altsPl":["les maitres","des maitres","maitres"],"deFrSg":["du maitre","d'un maitre"],"deFrPl":["des maitres"],"forms":{"nom_sg":"dominus","acc_sg":"dominum","gen_sg":"domini","abl_sg":"domino","nom_pl":"domini","acc_pl":"dominos","gen_pl":"dominorum","abl_pl":"dominis"},"tags":["agent","person","owner","audible","human_pred"]},{"lemma":"servus","gen":"servi","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"l'esclave","frPl":"les esclaves","altsSg":["l'esclave","un esclave","esclave"],"altsPl":["les esclaves","des esclaves","esclaves"],"deFrSg":["de l'esclave","d'un esclave"],"deFrPl":["des esclaves"],"forms":{"nom_sg":"servus","acc_sg":"servum","gen_sg":"servi","abl_sg":"servo","nom_pl":"servi","acc_pl":"servos","gen_pl":"servorum","abl_pl":"servis"},"tags":["agent","person","protected","owner","audible","human_pred"]},{"lemma":"amicus","gen":"amici","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"l'ami","frPl":"les amis","altsSg":["l'ami","un ami","ami"],"altsPl":["les amis","des amis","amis"],"deFrSg":["de l'ami","d'un ami"],"deFrPl":["des amis"],"forms":{"nom_sg":"amicus","acc_sg":"amicum","gen_sg":"amici","abl_sg":"amico","nom_pl":"amici","acc_pl":"amicos","gen_pl":"amicorum","abl_pl":"amicis"},"tags":["agent","person","protected","lovable","owner","audible","human_pred"]},{"lemma":"murus","gen":"muri","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"le mur","frPl":"les murs","altsSg":["le mur","un mur","le rempart","un rempart"],"altsPl":["les murs","des murs","les remparts","des remparts"],"deFrSg":["du mur","d'un mur","du rempart"],"deFrPl":["des murs","des remparts"],"inFrSg":["sur le mur","sur le rempart"],"inFrPl":["sur les murs","sur les remparts"],"forms":{"nom_sg":"murus","acc_sg":"murum","gen_sg":"muri","abl_sg":"muro","nom_pl":"muri","acc_pl":"muros","gen_pl":"murorum","abl_pl":"muris"},"tags":["protected","guardable","destroyable","attackable","visible","loc_in","intrans_subj","gen_by_place"]},{"lemma":"gladius","gen":"gladii","gender":"m.","decl":2,"official":false,"type3":"2e déclinaison (-us, -i)","clsId":"decl2","genPlEnding":"-orum","isNeutre":false,"sgOnly":false,"frSg":"l'épée","frPl":"les épées","altsSg":["l'epee","une epee"],"altsPl":["les epees","des epees"],"deFrSg":["de l'epee","d'une epee"],"deFrPl":["des epees"],"cumFrSg":["avec l'epee","par l'epee","avec une epee","a l'epee","d'un coup d'epee"],"cumFrPl":["avec les epees","par les epees","avec des epees"],"altForms":{"gen_sg":["gladi"]},"forms":{"nom_sg":"gladius","acc_sg":"gladium","gen_sg":"gladii","abl_sg":"gladio","nom_pl":"gladii","acc_pl":"gladios","gen_pl":"gladiorum","abl_pl":"gladiis"},"tags":["visible","feared","means_abl","gen_by_person"]},{"lemma":"forum","gen":"fori","gender":"n.","decl":2,"official":false,"type3":"2e déclinaison neutre (-um, -i) (sg. seul.)","clsId":"decl2n","genPlEnding":null,"isNeutre":true,"sgOnly":true,"frSg":"le forum","frPl":"le forum","altsSg":["le forum","un forum"],"altsPl":["le forum"],"deFrSg":["du forum","d'un forum"],"deFrPl":["du forum"],"inFrSg":["sur le forum","dans le forum","au forum"],"inFrPl":["sur le forum"],"forms":{"nom_sg":"forum","acc_sg":"forum","gen_sg":"fori","abl_sg":"foro"},"tags":["place","loc_in","guardable","visible","owner_place","gen_by_place"]},{"lemma":"bellum","gen":"belli","gender":"n.","decl":2,"official":false,"type3":"2e déclinaison neutre (-um, -i)","clsId":"decl2n","genPlEnding":"-orum","isNeutre":true,"sgOnly":false,"frSg":"la guerre","frPl":"les guerres","altsSg":["la guerre","une guerre"],"altsPl":["les guerres","des guerres"],"deFrSg":["de la guerre","d'une guerre"],"deFrPl":["des guerres"],"cumFrSg":["par la guerre","a la guerre","dans la guerre"],"cumFrPl":["par les guerres","dans les guerres"],"forms":{"nom_sg":"bellum","acc_sg":"bellum","gen_sg":"belli","abl_sg":"bello","nom_pl":"bella","acc_pl":"bella","gen_pl":"bellorum","abl_pl":"bellis"},"tags":["abstract","feared","means_abl","abstract_subject"]},{"lemma":"templum","gen":"templi","gender":"n.","decl":2,"official":false,"type3":"2e déclinaison neutre (-um, -i)","clsId":"decl2n","genPlEnding":"-orum","isNeutre":true,"sgOnly":false,"frSg":"le temple","frPl":"les temples","altsSg":["le temple","un temple"],"altsPl":["les temples","des temples"],"deFrSg":["du temple","d'un temple"],"deFrPl":["des temples"],"inFrSg":["dans le temple","dans un temple"],"inFrPl":["dans les temples","dans des temples"],"forms":{"nom_sg":"templum","acc_sg":"templum","gen_sg":"templi","abl_sg":"templo","nom_pl":"templa","acc_pl":"templa","gen_pl":"templorum","abl_pl":"templis"},"tags":["place","protected","guardable","destroyable","attackable","visible","loc_in","intrans_subj","gen_by_place"]},{"lemma":"consilium","gen":"consilii","gender":"n.","decl":2,"official":false,"type3":"2e déclinaison neutre (-um, -i)","clsId":"decl2n","genPlEnding":"-orum","isNeutre":true,"sgOnly":false,"frSg":"la décision","frPl":"les décisions","altsSg":["la decision","une decision","le conseil","un conseil","le plan","un plan"],"altsPl":["les decisions","des decisions","les conseils","des conseils","les plans"],"deFrSg":["de la decision","d'une decision","du conseil","d'un conseil"],"deFrPl":["des decisions","des conseils"],"cumFrSg":["par la decision","par le conseil","grace au conseil","par un conseil"],"cumFrPl":["par les decisions","par les conseils"],"altForms":{"gen_sg":["consili"]},"forms":{"nom_sg":"consilium","acc_sg":"consilium","gen_sg":"consilii","abl_sg":"consilio","nom_pl":"consilia","acc_pl":"consilia","gen_pl":"consiliorum","abl_pl":"consiliis"},"tags":["abstract","preservable","modifiable","denied","means_abl","writable","audible"]}],"verbs":[{"lemma":"servare","sg":"servat","pl":"servant","frSg":"conserve","frPl":"conservent","frAltsSg":["conserve","respecte","garde","protege"],"frAltsPl":["conservent","respectent","gardent","protegent"],"negFrSg":["ne conserve pas","ne respecte pas","ne garde pas"],"negFrPl":["ne conservent pas","ne respectent pas","ne gardent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["preservable"],"type":"trans","allowMeans":["lex","consilium","jus"],"allowLoc":true,"noHostisSubj":true},{"lemma":"tegere","sg":"tegit","pl":"tegunt","frSg":"protège","frPl":"protègent","frAltsSg":["protege","couvre","defend"],"frAltsPl":["protegent","couvrent","defendent"],"negFrSg":["ne protege pas","ne couvre pas","ne defend pas"],"negFrPl":["ne protegent pas","ne couvrent pas","ne defendent pas"],"subjTags":["agent"],"codTags":["body","protected"],"type":"trans","allowMeans":["gladius","lex","jus"],"allowLoc":true,"noHostisSubj":true},{"lemma":"defendere","sg":"defendit","pl":"defendunt","frSg":"défend","frPl":"défendent","frAltsSg":["defend","protege"],"frAltsPl":["defendent","protegent"],"negFrSg":["ne defend pas","ne protege pas"],"negFrPl":["ne defendent pas","ne protegent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["body","law","protected"],"type":"trans","allowMeans":["gladius","lex","jus"],"allowLoc":true,"noHostisSubj":true},{"lemma":"mutare","sg":"mutat","pl":"mutant","frSg":"modifie","frPl":"modifient","frAltsSg":["modifie","change"],"frAltsPl":["modifient","changent"],"negFrSg":["ne modifie pas","ne change pas"],"negFrPl":["ne modifient pas","ne changent pas"],"subjTags":["agent"],"codTags":["modifiable"],"type":"trans","allowMeans":["lex","consilium"],"allowLoc":true,"noHostisSubj":true},{"lemma":"negare","sg":"negat","pl":"negant","frSg":"nie","frPl":"nient","frAltsSg":["nie","refuse"],"frAltsPl":["nient","refusent"],"negFrSg":["ne nie pas","ne refuse pas"],"negFrPl":["ne nient pas","ne refusent pas"],"subjTags":["agent"],"codTags":["denied","law"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"amare","sg":"amat","pl":"amant","frSg":"aime","frPl":"aiment","frAltsSg":["aime","apprecie"],"frAltsPl":["aiment","apprecient"],"negFrSg":["n'aime pas"],"negFrPl":["n'aiment pas"],"subjTags":["agent","agent_sg_only"],"codTags":["lovable","law"],"type":"trans","allowMeans":[],"allowLoc":false,"noHostisSubj":true},{"lemma":"laudare","sg":"laudat","pl":"laudant","frSg":"loue","frPl":"louent","frAltsSg":["loue","felicite","admire"],"frAltsPl":["louent","felicitent","admirent"],"negFrSg":["ne loue pas","ne felicite pas"],"negFrPl":["ne louent pas","ne felicitent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["law","lovable","human_pred"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":true,"noEnemyCod":true},{"lemma":"timere","sg":"timet","pl":"timent","frSg":"craint","frPl":"craignent","frAltsSg":["craint","redoute"],"frAltsPl":["craignent","redoutent"],"negFrSg":["ne craint pas","ne redoute pas"],"negFrPl":["ne craignent pas","ne redoutent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["feared","enemy","law"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"videre","sg":"videt","pl":"vident","frSg":"voit","frPl":"voient","frAltsSg":["voit","apercoit"],"frAltsPl":["voient","apercoivent"],"negFrSg":["ne voit pas","n'apercoit pas"],"negFrPl":["ne voient pas","n'apercoivent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["visible","enemy"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"audire","sg":"audit","pl":"audiunt","frSg":"entend","frPl":"entendent","frAltsSg":["entend","ecoute"],"frAltsPl":["entendent","ecoutent"],"negFrSg":["n'entend pas","n'ecoute pas"],"negFrPl":["n'entendent pas","n'ecoutent pas"],"subjTags":["agent","agent_sg_only"],"codTags":["audible"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"scribere","sg":"scribit","pl":"scribunt","frSg":"écrit","frPl":"écrivent","frAltsSg":["ecrit","redige"],"frAltsPl":["ecrivent","redigent"],"negFrSg":["n'ecrit pas","ne redige pas"],"negFrPl":["n'ecrivent pas","ne redigent pas"],"subjTags":["agent"],"codTags":["writable"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":true},{"lemma":"oppugnare","sg":"oppugnat","pl":"oppugnant","frSg":"attaque","frPl":"attaquent","frAltsSg":["attaque","assiege"],"frAltsPl":["attaquent","assiegent"],"negFrSg":["n'attaque pas","n'assiege pas"],"negFrPl":["n'attaquent pas","n'assiegent pas"],"subjTags":["agent"],"codTags":["attackable"],"type":"trans","allowMeans":["gladius","bellum"],"allowLoc":false,"noHostisSubj":false},{"lemma":"delere","sg":"delet","pl":"delent","frSg":"détruit","frPl":"détruisent","frAltsSg":["detruit","renverse"],"frAltsPl":["detruisent","renversent"],"negFrSg":["ne detruit pas"],"negFrPl":["ne detruisent pas"],"subjTags":["agent"],"codTags":["destroyable"],"type":"trans","allowMeans":["gladius","bellum"],"allowLoc":false,"noHostisSubj":false},{"lemma":"custodire","sg":"custodit","pl":"custodiunt","frSg":"garde","frPl":"gardent","frAltsSg":["garde","surveille","protege"],"frAltsPl":["gardent","surveillent","protegent"],"negFrSg":["ne garde pas","ne surveille pas"],"negFrPl":["ne gardent pas","ne surveillent pas"],"subjTags":["agent"],"codTags":["guardable"],"type":"trans","allowMeans":["gladius","lex"],"allowLoc":true,"noHostisSubj":false},{"lemma":"vocare","sg":"vocat","pl":"vocant","frSg":"appelle","frPl":"appellent","frAltsSg":["appelle","convoque"],"frAltsPl":["appellent","convoquent"],"negFrSg":["n'appelle pas","ne convoque pas"],"negFrPl":["n'appellent pas","ne convoquent pas"],"subjTags":["agent"],"codTags":["person"],"type":"trans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"cadere","sg":"cadit","pl":"cadunt","frSg":"tombe","frPl":"tombent","frAltsSg":["tombe"],"frAltsPl":["tombent"],"negFrSg":["ne tombe pas"],"negFrPl":["ne tombent pas"],"subjTags":["intrans_subj","person"],"codTags":[],"type":"intrans","allowMeans":["bellum"],"allowLoc":true,"noHostisSubj":false},{"lemma":"manere","sg":"manet","pl":"manent","frSg":"demeure","frPl":"demeurent","frAltsSg":["demeure","reste"],"frAltsPl":["demeurent","restent"],"negFrSg":["ne demeure pas","ne reste pas"],"negFrPl":["ne demeurent pas","ne restent pas"],"subjTags":["person","abstract_subject","intrans_subj"],"codTags":[],"type":"intrans","allowMeans":[],"allowLoc":true,"noHostisSubj":false},{"lemma":"esse","sg":"est","pl":"sunt","frSg":"est","frPl":"sont","frAltsSg":["est"],"frAltsPl":["sont"],"negFrSg":["n'est pas"],"negFrPl":["ne sont pas"],"subjTags":[],"codTags":[],"type":"copule","allowMeans":[],"allowLoc":false,"noHostisSubj":false}],"attrPairs":[["patricius","civis","pos"],["patricius","dominus","pos"],["patricius","amicus","pos"],["patricius","servus","neg"],["tribunus","civis","pos"],["tribunus","rex","neg"],["tribunus","hostis","neg"],["consul","dux","pos"],["consul","civis","pos"],["consul","servus","neg"],["judex","testis","pos"],["judex","civis","pos"],["miles","civis","pos"],["miles","hostis","neg"],["rex","dux","pos"],["rex","dominus","pos"],["rex","servus","neg"],["civis","servus","neg"],["civis","testis","pos"],["civis","hostis","neg"],["hostis","amicus","neg"],["servus","dominus","neg"],["servus","patricius","neg"],["urbs","patria","pos"],["urbs","arx","pos"],["lex","jus","pos"],["injuria","lex","neg"]],"civQuestions":[{"uid":"civ:xii_date","question":"En quelle année la <strong>Loi des XII Tables</strong> a-t-elle été rédigée&nbsp;?","correct":"-450 av. J.-C.","distractorPool":["-753 av. J.-C.","-509 av. J.-C.","-494 av. J.-C.","-264 av. J.-C.","-52 av. J.-C.","-27 av. J.-C."],"explanation":"La Loi des XII Tables fut rédigée en <strong>-450 av. J.-C.</strong> par dix magistrats (<em>decemviri</em>) pour fixer le droit par écrit et limiter l'arbitraire patricien."},{"uid":"civ:xii_auteurs","question":"Quel collège de magistrats a été chargé de rédiger la <strong>Loi des XII Tables</strong>&nbsp;?","correct":"Les decemviri (dix magistrats)","distractorPool":["Les tribuns de la plèbe","Les consuls et les questeurs","Les prêtres pontifes seuls","Les augures du Capitole","Les généraux victorieux"],"explanation":"Les <strong>decemviri</strong> (littéralement «&nbsp;les dix hommes&nbsp;») ont reçu la mission de rédiger et d'afficher les lois sur douze tables."},{"uid":"civ:xii_enjeu","question":"Pourquoi les plébéiens ont-ils exigé la rédaction de la <strong>Loi des XII Tables</strong>&nbsp;?","correct":"Pour rendre la loi écrite, publique et connue de tous","distractorPool":["Pour supprimer définitivement le Sénat","Pour rétablir la royauté étrusque","Pour interdire aux citoyens de voter","Pour réserver la justice aux patriciens","Pour abolir l'armée romaine"],"explanation":"Auparavant, la loi était orale et connue des seuls patriciens. L'écrire et l'afficher sur le forum limitait les abus de jugement."},{"uid":"civ:xii_support","question":"Sur quel support officiel la <strong>Loi des XII Tables</strong> a-t-elle été exposée sur le Forum&nbsp;?","correct":"Sur des tables de bronze affichées publiquement","distractorPool":["Sur des rouleaux de papyrus gardés secrets","Sur des murs de bois à l'extérieur de Rome","Sur des tablettes de cire confiées aux rois","Dans des chants transmis oralement"],"explanation":"Affichées publiquement sur le Forum (sur des tables de bronze selon la tradition romaine), les lois devenaient consultables par chaque citoyen."},{"uid":"civ:veto","question":"Comment appelle-t-on le droit des tribuns de la plèbe de bloquer une décision en disant <em>«&nbsp;Veto&nbsp;»</em>&nbsp;?","correct":"Jus intercedendi","distractorPool":["Jus suffragii","Jus connubii","Jus commercii","Jus auxilii","Jus honorum"],"explanation":"Le <strong>Jus intercedendi</strong> (droit d'intercession / veto) permettait aux tribuns de bloquer une loi ou une arrestation décidée par un magistrat patricien."},{"uid":"civ:veto_sens","question":"Que signifie littéralement le mot latin <strong>«&nbsp;Veto&nbsp;»</strong> prononcé par le tribun&nbsp;?","correct":"« Je m'y oppose / Je l'interdis »","distractorPool":["« J'approuve cette loi »","« Je porte secours »","« Je convoque le Sénat »","« Je pars en guerre »","« Je rends la justice »"],"explanation":"<em>Veto</em> signifie <strong>«&nbsp;je m'oppose / j'interdis&nbsp;»</strong> : cette simple parole suffisait à suspendre la décision d'un consul."},{"uid":"civ:sacrosanctitas","question":"Que garantissait la <strong>sacrosanctitas</strong> aux tribuns de la plèbe&nbsp;?","correct":"L'inviolabilité sacrée de leur personne","distractorPool":["Le monopole des sièges au Sénat","Le droit exclusif de commander les légions","L'exonération de toute loi écrite","La propriété des terres du Forum","Le titre de roi pendant un an"],"explanation":"Grâce à la <strong>sacrosanctitas</strong>, la personne du tribun était sacrée et inviolable : nul n'avait le droit de lui porter atteinte."},{"uid":"civ:homo_sacer","question":"Sous la République, quel châtiment frappait celui qui agressait un tribun protégé par la <strong>sacrosanctitas</strong>&nbsp;?","correct":"Il devenait homo sacer (maudit et mis hors-la-loi)","distractorPool":["Il payait une simple amende en blé","Il devenait automatiquement sénateur","Il était nommé consul l'année suivante","Il perdait seulement le droit de porter la toge","Il devait recopier les XII Tables"],"explanation":"Quiconque portait la main sur un tribun était déclaré <strong>homo sacer</strong> : voué aux dieux, exclu de la protection des lois."},{"uid":"civ:auxilii","question":"Quel droit obligeait le tribun de la plèbe à porter secours à tout plébéien persécuté&nbsp;?","correct":"Jus auxilii","distractorPool":["Jus honorum","Jus connubii","Jus commercii","Jus suffragii","Secessio plebis"],"explanation":"Le <strong>Jus auxilii</strong> était le droit (et le devoir) de porter immédiatement secours à tout plébéien menacé par un magistrat patricien."},{"uid":"civ:secessio","question":"Par quel moyen la plèbe a-t-elle obtenu la création des tribuns de la plèbe&nbsp;?","correct":"La grève générale hors de Rome (secessio plebis)","distractorPool":["Une alliance militaire avec les rois étrusques","L'achat de sièges au Sénat","La destruction des temples du Forum","Un vote réservé aux patriciens","L'invasion de la Gaule"],"explanation":"Par la <strong>secessio plebis</strong> (retrait hors de la ville sur le mont Sacré / l'Aventin), la plèbe a forcé les patriciens à négocier."},{"uid":"civ:secessio_date","question":"À quelle date la tradition situe-t-elle la première <strong>secessio plebis</strong> et la naissance des tribuns de la plèbe&nbsp;?","correct":"-494 av. J.-C.","distractorPool":["-753 av. J.-C.","-509 av. J.-C.","-450 av. J.-C.","-52 av. J.-C.","-27 av. J.-C."],"explanation":"La première sécession de la plèbe eut lieu selon la tradition en <strong>-494 av. J.-C.</strong>, quelques années après la fondation de la République (-509)."},{"uid":"civ:toge","question":"Quel vêtement était le symbole officiel et exclusif du citoyen romain&nbsp;?","correct":"La toge virile (toga virilis)","distractorPool":["La tunique militaire courte","La couronne de laurier des triomphes","Le manteau grec de voyage","La cape en peau de loup","La cuirasse des consuls"],"explanation":"Le port de la <strong>toga virilis</strong> était strictement réservé aux citoyens romains (interdit aux étrangers et aux esclaves)."},{"uid":"civ:civis_sum","question":"Que proclamait la célèbre formule <strong>«&nbsp;Civis Romanus sum&nbsp;»</strong>&nbsp;?","correct":"L'affirmation de sa citoyenneté et la protection des lois romaines","distractorPool":["La soumission d'un esclave à son maître","La déclaration de guerre contre un ennemi","La fin du mandat d'un consul","Le vœu religieux d'un prêtre au temple","Le refus de voter aux comices"],"explanation":"Dire <strong>«&nbsp;Civis Romanus sum&nbsp;»</strong> («&nbsp;Je suis citoyen romain&nbsp;») permettait d'invoquer la protection de la loi et le droit d'appel devant le peuple."},{"uid":"civ:suffragii","question":"Quel droit politique du citoyen romain désigne le <strong>jus suffragii</strong>&nbsp;?","correct":"Le droit de vote aux assemblées (comices)","distractorPool":["Le droit de se marier légalement","Le droit de faire du commerce à Rome","Le droit d'opposer son veto","Le droit de devenir roi","Le droit d'écrire les lois seul"],"explanation":"Le <strong>jus suffragii</strong> est le droit de voter les lois et d'élire les magistrats lors des assemblées citoyennes."},{"uid":"civ:honorum","question":"Quel droit politique du citoyen romain désigne le <strong>jus honorum</strong>&nbsp;?","correct":"Le droit d'être élu aux magistratures","distractorPool":["Le droit de posséder des esclaves","Le droit d'épouser un patricien","Le droit de porter des armes au Forum","Le droit de commercer hors de Rome","Le droit de secourir la plèbe"],"explanation":"Le <strong>jus honorum</strong> permettait au citoyen d'accéder aux charges publiques (magistratures) de la République."},{"uid":"civ:connubii","question":"Que recouvre le droit civil appelé <strong>jus connubii</strong>&nbsp;?","correct":"Le droit de contracter un mariage légal romain","distractorPool":["Le droit de vote aux comices","Le droit de faire du commerce","Le droit de bloquer une loi par veto","Le droit de commander un navire","Le droit d'attaquer un ennemi"],"explanation":"Le <strong>jus connubii</strong> était le droit de conclure un mariage reconnu par la loi romaine (longtemps interdit entre patriciens et plébéiens)."},{"uid":"civ:commercii","question":"Que recouvre le droit civil appelé <strong>jus commercii</strong>&nbsp;?","correct":"Le droit de faire du commerce et de signer des contrats","distractorPool":["Le droit de se marier légalement","Le droit de devenir tribun","Le droit de vote à l'assemblée","Le droit d'être déclaré sacré","Le droit d'exempter sa famille des lois"],"explanation":"Le <strong>jus commercii</strong> garantissait au citoyen le droit d'acheter, de vendre, de posséder des biens et de passer des contrats sous la loi romaine."},{"uid":"civ:provocatio","question":"Quelle garantie protégeait un citoyen condamné à mort par un magistrat romain&nbsp;?","correct":"La provocatio ad populum (droit d'appel au peuple)","distractorPool":["La sacrosanctitas réservée aux rois","Le jus connubii devant les juges","Le choix de ses propres lois secrètes","Le retour automatique en esclavage","La fuite sur une colline voisine"],"explanation":"La <strong>provocatio ad populum</strong> permettait à tout citoyen menacé de mort ou de fouet de faire appel devant l'assemblée du peuple."},{"uid":"civ:patriciens_vs_plebe","question":"Sous la jeune République romaine, quelle différence opposait les <strong>patriciens</strong> aux <strong>plébéiens</strong>&nbsp;?","correct":"Les patriciens monopolisaient le pouvoir politique et religieux","distractorPool":["Les patriciens étaient exclus du droit de vote","Les plébéiens étaient tous des esclaves sans liberté","Les patriciens n'avaient pas le droit de posséder de terres","Les plébéiens dirigeaient seuls le Sénat","Les deux groupes parlaient des langues différentes"],"explanation":"Issus des vieilles grandes familles (<em>gentes</em>), les patriciens détenaient à l'origine les magistratures et la connaissance des lois ; les plébéiens étaient libres mais privés d'égalité politique."},{"uid":"civ:forum_role","question":"Quel rôle jouait le <strong>Forum</strong> dans la vie du citoyen romain&nbsp;?","correct":"Le cœur politique, judiciaire et religieux de la cité","distractorPool":["Un camp militaire interdit aux civils","Le palais privé réservé aux rois","Une prison située hors de la ville","Un port exclusivement réservé aux navires étrangers","Un lieu interdit aux tribuns de la plèbe"],"explanation":"Sur le <strong>Forum</strong> se réunissaient les citoyens, se rendait la justice et étaient affichées les lois publiques comme les XII Tables."}],"fixedSentences":[{"level":"simple","latin":"Civis legem servat.","fr":"Le citoyen respecte la loi.","alts":["le citoyen respecte la loi","le citoyen conserve la loi","le citoyen garde la loi","un citoyen respecte la loi","un citoyen conserve la loi"],"vocab":[{"mot":"civis, civis","sens":"le citoyen"},{"mot":"lex, legis","sens":"la loi"},{"mot":"servare","sens":"conserver / respecter"}],"tokens":[{"display":"Civis","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"legem","role":"Accusatif sg. (C.O.D.)","type":"acc"},{"display":"servat","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"simple","latin":"Tribunus plebem defendit.","fr":"Le tribun défend la plèbe.","alts":["le tribun defend la plebe","le tribun protege la plebe","un tribun defend la plebe","un tribun protege la plebe"],"vocab":[{"mot":"tribunus, tribuni","sens":"le tribun"},{"mot":"plebs, plebis","sens":"la plèbe"},{"mot":"defendere","sens":"défendre / protéger"}],"tokens":[{"display":"Tribunus","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"plebem","role":"Accusatif sg. (C.O.D.)","type":"acc"},{"display":"defendit","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"simple","latin":"Civis non est servus.","fr":"Le citoyen n'est pas esclave.","alts":["le citoyen n'est pas esclave","le citoyen n'est pas un esclave","un citoyen n'est pas esclave","un citoyen n'est pas un esclave"],"vocab":[{"mot":"civis, civis","sens":"le citoyen"},{"mot":"servus, servi","sens":"l'esclave"},{"mot":"non","sens":"ne ... pas"},{"mot":"esse (est)","sens":"être (est)"}],"tokens":[{"display":"Civis","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"non","role":"Négation","type":"verbe"},{"display":"est","role":"Verbe (3e sg.)","type":"verbe"},{"display":"servus","role":"Attribut du sujet (Nom. sg.)","type":"attr"}]},{"level":"simple","latin":"Consul est dux.","fr":"Le consul est chef.","alts":["le consul est chef","le consul est un chef","le consul est le chef","un consul est chef","un consul est un chef"],"vocab":[{"mot":"consul, consulis","sens":"le consul"},{"mot":"dux, ducis","sens":"le chef"},{"mot":"esse (est)","sens":"être (est)"}],"tokens":[{"display":"Consul","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"est","role":"Verbe (3e sg.)","type":"verbe"},{"display":"dux","role":"Attribut du sujet (Nom. sg.)","type":"attr"}]},{"level":"simple","latin":"Milites arcem vident.","fr":"Les soldats voient la citadelle.","alts":["les soldats voient la citadelle","des soldats voient la citadelle","les soldats apercoivent la citadelle","les soldats voient une citadelle"],"vocab":[{"mot":"miles, militis","sens":"le soldat"},{"mot":"arx, arcis","sens":"la citadelle"},{"mot":"videre","sens":"voir"}],"tokens":[{"display":"Milites","role":"Nominatif pl. (Sujet)","type":"nom"},{"display":"arcem","role":"Accusatif sg. (C.O.D.)","type":"acc"},{"display":"vident","role":"Verbe (3e pl.)","type":"verbe"}]},{"level":"complet","latin":"Rex corpus civis tegit.","fr":"Le roi protège le corps du citoyen.","alts":["le roi protege le corps du citoyen","un roi protege le corps du citoyen","le roi defend le corps du citoyen"],"vocab":[{"mot":"rex, regis","sens":"le roi"},{"mot":"corpus, corporis","sens":"le corps"},{"mot":"civis, civis","sens":"le citoyen"},{"mot":"tegere","sens":"protéger"}],"tokens":[{"display":"Rex","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"corpus","role":"Accusatif neutre sg. (C.O.D.)","type":"acc"},{"display":"civis","role":"Génitif sg. (C.D.N.)","type":"gen"},{"display":"tegit","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"complet","latin":"Rex jura plebis negat.","fr":"Le roi nie les droits de la plèbe.","alts":["le roi nie les droits de la plebe","le roi refuse les droits de la plebe","un roi nie les droits de la plebe","un roi refuse les droits de la plebe"],"vocab":[{"mot":"rex, regis","sens":"le roi"},{"mot":"jus, juris","sens":"le droit"},{"mot":"plebs, plebis","sens":"la plèbe"},{"mot":"negare","sens":"nier / refuser"}],"tokens":[{"display":"Rex","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"jura","role":"Accusatif neutre pl. (C.O.D.)","type":"acc"},{"display":"plebis","role":"Génitif sg. (C.D.N.)","type":"gen"},{"display":"negat","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"complet","latin":"Cives leges urbis mutant.","fr":"Les citoyens modifient les lois de la ville.","alts":["les citoyens modifient les lois de la ville","les citoyens modifient les lois de la cite","les citoyens changent les lois de la ville","les citoyens changent les lois de la cite"],"vocab":[{"mot":"civis, civis","sens":"le citoyen"},{"mot":"lex, legis","sens":"la loi"},{"mot":"urbs, urbis","sens":"la ville"},{"mot":"mutare","sens":"modifier / changer"}],"tokens":[{"display":"Cives","role":"Nominatif pl. (Sujet)","type":"nom"},{"display":"leges","role":"Accusatif pl. (C.O.D.)","type":"acc"},{"display":"urbis","role":"Génitif sg. (C.D.N.)","type":"gen"},{"display":"mutant","role":"Verbe (3e pl.)","type":"verbe"}]},{"level":"complet","latin":"Reges jura civium negant.","fr":"Les rois nient les droits des citoyens.","alts":["les rois nient les droits des citoyens","les rois refusent les droits des citoyens"],"vocab":[{"mot":"rex, regis","sens":"le roi"},{"mot":"jus, juris","sens":"le droit"},{"mot":"civis, civis","sens":"le citoyen"},{"mot":"negare","sens":"nier / refuser"}],"tokens":[{"display":"Reges","role":"Nominatif pl. (Sujet)","type":"nom"},{"display":"jura","role":"Accusatif neutre pl. (C.O.D.)","type":"acc"},{"display":"civium","role":"Génitif pl. -ium (C.D.N.)","type":"gen"},{"display":"negant","role":"Verbe (3e pl.)","type":"verbe"}]},{"level":"complet","latin":"Corpus hominis cadit, sed nomen manet.","fr":"Le corps de l'homme tombe, mais le nom demeure.","alts":["le corps de l'homme tombe mais le nom demeure","le corps de l'homme tombe mais son nom demeure","le corps de l'homme tombe mais le nom reste","le corps de l'homme tombe mais son nom reste"],"vocab":[{"mot":"corpus, corporis","sens":"le corps"},{"mot":"homo, hominis","sens":"l'homme"},{"mot":"cadere","sens":"tomber"},{"mot":"sed","sens":"mais"},{"mot":"nomen, nominis","sens":"le nom"},{"mot":"manere","sens":"demeurer / rester"}],"tokens":[{"display":"Corpus","role":"Nominatif neutre sg. (Sujet)","type":"nom"},{"display":"hominis","role":"Génitif sg. (C.D.N.)","type":"gen"},{"display":"cadit","role":"Verbe (3e sg.)","type":"verbe"},{"display":"nomen","role":"Nominatif neutre sg. (Sujet)","type":"nom"},{"display":"manet","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"complet","latin":"Miles gladio urbem defendit.","fr":"Le soldat défend la ville avec l'épée.","alts":["le soldat defend la ville avec l'epee","le soldat defend la ville par l'epee","le soldat defend la cite avec l'epee","le soldat defend la cite par l'epee","le soldat protege la ville avec l'epee","le soldat protege la ville par l'epee","le soldat defend la ville avec une epee","le soldat defend la ville a l'epee"],"vocab":[{"mot":"miles, militis","sens":"le soldat"},{"mot":"gladius, gladii","sens":"l'épée"},{"mot":"urbs, urbis","sens":"la ville"},{"mot":"defendere","sens":"défendre"}],"tokens":[{"display":"Miles","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"gladio","role":"Ablatif sg. (C.C. de moyen)","type":"abl"},{"display":"urbem","role":"Accusatif sg. (C.O.D.)","type":"acc"},{"display":"defendit","role":"Verbe (3e sg.)","type":"verbe"}]},{"level":"complet","latin":"Patricius in foro plebem timet, sed tribunus leges scribit.","fr":"Le patricien craint la plèbe sur le forum, mais le tribun écrit les lois.","alts":["le patricien craint la plebe sur le forum mais le tribun ecrit les lois","le patricien craint la plebe sur le forum mais le tribun redige les lois","le patricien redoute la plebe sur le forum mais le tribun ecrit les lois","le patricien redoute la plebe sur le forum mais le tribun redige les lois","le patricien craint la plebe dans le forum mais le tribun ecrit les lois","le patricien craint la plebe dans le forum mais le tribun redige les lois","le patricien craint la plebe au forum mais le tribun ecrit les lois","le patricien craint la plebe au forum mais le tribun redige les lois"],"vocab":[{"mot":"patricius, patricii","sens":"le patricien"},{"mot":"forum, fori","sens":"le forum"},{"mot":"plebs, plebis","sens":"la plèbe"},{"mot":"timere","sens":"craindre"},{"mot":"sed","sens":"mais"},{"mot":"tribunus, tribuni","sens":"le tribun"},{"mot":"lex, legis","sens":"la loi"},{"mot":"scribere","sens":"écrire / rédiger"}],"tokens":[{"display":"Patricius","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"in foro","role":"in + Ablatif sg. (C.C. de lieu)","type":"abl"},{"display":"plebem","role":"Accusatif sg. (C.O.D.)","type":"acc"},{"display":"timet","role":"Verbe (3e sg.)","type":"verbe"},{"display":"tribunus","role":"Nominatif sg. (Sujet)","type":"nom"},{"display":"leges","role":"Accusatif pl. (C.O.D.)","type":"acc"},{"display":"scribit","role":"Verbe (3e sg.)","type":"verbe"}]}]};
+  const NOUNS = DATA.nouns;
+  const VERBS = DATA.verbs;
+  const ATTR_PAIRS = DATA.attrPairs;
+  const CIV_QUESTIONS = DATA.civQuestions;
+  const FIXED_SENTENCES = DATA.fixedSentences;
+
+  const NOUN_MAP = Object.fromEntries(NOUNS.map(n => [n.lemma, n]));
+  const VERB_MAP = Object.fromEntries(VERBS.map(v => [v.lemma, v]));
+
+  const CASES = [
+    { id: "nom_sg", label: "Nominatif singulier", short: "Nom. sg.", num: "sg", caseId: "nom", other: "nom_pl" },
+    { id: "acc_sg", label: "Accusatif singulier", short: "Acc. sg.", num: "sg", caseId: "acc", other: "acc_pl" },
+    { id: "gen_sg", label: "Génitif singulier",   short: "Gén. sg.", num: "sg", caseId: "gen", other: "gen_pl" },
+    { id: "abl_sg", label: "Ablatif singulier",   short: "Abl. sg.", num: "sg", caseId: "abl", other: "abl_pl" },
+    { id: "nom_pl", label: "Nominatif pluriel",   short: "Nom. pl.", num: "pl", caseId: "nom", other: "nom_sg" },
+    { id: "acc_pl", label: "Accusatif pluriel",   short: "Acc. pl.", num: "pl", caseId: "acc", other: "acc_sg" },
+    { id: "gen_pl", label: "Génitif pluriel",     short: "Gén. pl.", num: "pl", caseId: "gen", other: "gen_sg" },
+    { id: "abl_pl", label: "Ablatif pluriel",     short: "Abl. pl.", num: "pl", caseId: "abl", other: "abl_sg" }
+  ];
+  const CASE_BY_ID = Object.fromEntries(CASES.map(c => [c.id, c]));
+
+  const ALL_ROLE_LABELS = [
+    "Sujet (Nominatif)",
+    "C.O.D. (Accusatif)",
+    "Complément du nom (Génitif)",
+    "C.C. de moyen (Ablatif)",
+    "C.C. de lieu (in + Ablatif)",
+    "Attribut du sujet (Nominatif)",
+    "Verbe conjugué"
+  ];
+
+  // =========================================================================
+  // 2. UTILITAIRES, NORMALISATION (j = i) & ANTI-RÉPÉTITION PAR SOUS-TYPE
+  // =========================================================================
+  const state = {
+    qcmMode: "all",
+    saisieMode: "essentiel",
+    versionMode: "mix",
+    currentQcm: null,
+    qcmAnswered: false,
+    currentSaisie: null,
+    saisieAnswered: false,
+    currentVersion: null,
+    versionAnswered: false,
+    defi: null,
+    // Historiques séparés par sous-type + shuffle bags pour pools finis
+    histories: {},
+    bags: {}
+  };
+
+  function randInt(n) { return Math.floor(Math.random() * n); }
+  function pick(arr) { return arr[randInt(arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function pickWeighted(items, weightFn) {
+    const weights = items.map(weightFn);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < items.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+  }
+
+  function pickNounWeighted(pool = NOUNS, d3Weight = 2.4, officialBoost = 1.6) {
+    return pickWeighted(pool, n => {
+      let w = (n.decl === 3) ? d3Weight : 1.0;
+      if (n.official) w *= officialBoost;
+      return w;
+    });
+  }
+
+  function pushHistory(bucket, uid, maxSize) {
+    if (!state.histories[bucket]) state.histories[bucket] = [];
+    const h = state.histories[bucket];
+    h.push(uid);
+    if (h.length > maxSize) h.shift();
+  }
+  function inHistory(bucket, uid) {
+    return (state.histories[bucket] || []).includes(uid);
+  }
+  function drawWithHistory(bucket, maxSize, genFn) {
+    let best = null;
+    for (let i = 0; i < 40; i++) {
+      const item = genFn();
+      if (!item) continue;
+      best = item;
+      if (!inHistory(bucket, item.uid)) {
+        pushHistory(bucket, item.uid, maxSize);
+        return item;
+      }
+    }
+    if (best) pushHistory(bucket, best.uid, maxSize);
+    return best;
+  }
+
+  // Shuffle-bag pour épuiser 100% d'un pool fini avant toute répétition
+  function drawFromBag(bagKey, items, keyFn) {
+    if (!state.bags[bagKey] || state.bags[bagKey].length === 0) {
+      state.bags[bagKey] = shuffle(items.map(keyFn));
+    }
+    const nextKey = state.bags[bagKey].pop();
+    return items.find(it => keyFn(it) === nextKey) || pick(items);
+  }
+
+  function hasAnyTag(noun, tags) {
+    return tags && tags.some(t => noun.tags.includes(t));
+  }
+
+  function getStem(noun) {
+    if (noun.decl === 3) return noun.forms.gen_sg.slice(0, -2);
+    if (noun.decl === 1) return noun.forms.gen_sg.slice(0, -2);
+    return noun.forms.gen_sg.slice(0, -1);
+  }
+
+  function getAcceptedLatinForms(noun, caseId) {
+    const base = noun.forms[caseId];
+    const alts = (noun.altForms && noun.altForms[caseId]) ? noun.altForms[caseId] : [];
+    return [base, ...alts];
+  }
+
+  // Normalisation latine : accents/macrons retirés, j -> i, tiret final retiré (pour radicaux)
+  function normalizeLatin(s) {
+    return (s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/j/g, "i")
+      .replace(/[^a-z]/g, "")
+      .trim();
+  }
+
+  // Normalisation française souple (casse, accents, ponctuation, ligatures, espaces)
+  function normalizeFr(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/œ/g, "oe")
+      .replace(/æ/g, "ae")
+      .replace(/[’‘`]/g, "'")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[.,;:!?()"]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function lowerFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function getNounFr(n, num) { return num === "sg" ? n.frSg : n.frPl; }
+  function getNounAlts(n, num) { return num === "sg" ? n.altsSg : n.altsPl; }
+  function getDeFr(n, num) { return num === "sg" ? n.deFrSg : n.deFrPl; }
+  function getInFr(n, num) { return num === "sg" ? n.inFrSg : n.inFrPl; }
+  function getCumFr(n, num) { return num === "sg" ? n.cumFrSg : n.cumFrPl; }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlightTokenInSentence(sentence, display) {
+    // Highlight exact token (supports multi-word tokens like "in foro")
+    const escaped = display.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("(^|[^A-Za-z])(" + escaped + ")([^A-Za-z]|$)", "i");
+    return sentence.replace(re, '$1<span class="u-word">$2</span>$3');
+  }
+
+  // =========================================================================
+  // 3. GÉNÉRATEUR DE PHRASES MULTI-PATRONS & GARDE ANTI-AMBIGUÏTÉ
+  // =========================================================================
+  function isMorphologicallyAmbiguous(subj, sNum, cod, cNum, verb) {
+    const sNom = subj.forms["nom_" + sNum];
+    const sAcc = subj.forms["acc_" + sNum];
+    const cNom = cod.forms["nom_" + cNum];
+    const cAcc = cod.forms["acc_" + cNum];
+    if (sNom === sAcc && cNom === cAcc) {
+      const codCanSubj = hasAnyTag(cod, verb.subjTags) && !(verb.noHostisSubj && cod.lemma === "hostis");
+      const subjCanCod = hasAnyTag(subj, verb.codTags) && !(verb.noEnemyCod && subj.tags.includes("enemy"));
+      if (codCanSubj && subjCanCod) return true;
+      // Sécurité extra : deux 3e décl. M/F pluriel tous deux animés
+      if (sNum === "pl" && cNum === "pl" && subj.decl === 3 && cod.decl === 3 &&
+          !subj.isNeutre && !cod.isNeutre && subj.tags.includes("person") && cod.tags.includes("person")) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function pickGenitiveOwner(head) {
+    let candidates = [];
+    if (head.tags.includes("law") || head.tags.includes("modifiable") || head.tags.includes("denied") || head.tags.includes("writable")) {
+      candidates = NOUNS.filter(n => (n.tags.includes("owner") || n.tags.includes("owner_place")) && n.lemma !== head.lemma);
+    } else if (head.tags.includes("body") || head.tags.includes("abstract") || head.tags.includes("gen_by_person")) {
+      candidates = NOUNS.filter(n => n.tags.includes("owner") && n.lemma !== head.lemma);
+    } else if (head.tags.includes("gen_by_place")) {
+      candidates = NOUNS.filter(n => (n.tags.includes("owner_place") || ["rex", "dominus", "hostis", "populus"].includes(n.lemma)) && n.lemma !== head.lemma);
+    } else {
+      candidates = NOUNS.filter(n => n.tags.includes("owner") && n.lemma !== head.lemma);
+    }
+    return candidates.length ? pickNounWeighted(candidates, 2.2, 1.3) : null;
+  }
+
+  function pickValidNum(noun) {
+    if (noun.sgOnly) return "sg";
+    return Math.random() < 0.5 ? "sg" : "pl";
+  }
+
+  function pickValidMeans(verb, bannedLemmas) {
+    if (!verb.allowMeans || verb.allowMeans.length === 0) return null;
+    const pool = verb.allowMeans
+      .map(lm => NOUN_MAP[lm])
+      .filter(n => n && !bannedLemmas.has(n.lemma));
+    if (!pool.length) return null;
+    const noun = pick(pool);
+    const num = (noun.lemma === "bellum" || noun.lemma === "jus" || noun.sgOnly) ? "sg" : (Math.random() < 0.7 ? "sg" : "pl");
+    return { noun, num, form: noun.forms["abl_" + num], frAlts: getCumFr(noun, num) };
+  }
+
+  function pickValidLoc(bannedLemmas) {
+    const pool = NOUNS.filter(n => n.tags.includes("loc_in") && n.inFrSg && !bannedLemmas.has(n.lemma));
+    if (!pool.length) return null;
+    const noun = pickNounWeighted(pool, 1.8, 1.3);
+    const num = noun.sgOnly ? "sg" : (Math.random() < 0.75 ? "sg" : "pl");
+    return { noun, num, form: "in " + noun.forms["abl_" + num], frAlts: getInFr(noun, num) };
+  }
+
+  function generateTransitive(options) {
+    // options: allowGen, allowAbl, allowNeg, allowInverted
+    const transVerbs = VERBS.filter(v => v.type === "trans");
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const verb = pick(transVerbs);
+      const isNeg = options.allowNeg && Math.random() < 0.16;
+      const subjPool = NOUNS.filter(n => hasAnyTag(n, verb.subjTags) && !(verb.noHostisSubj && n.lemma === "hostis"));
+      const codPool = NOUNS.filter(n => hasAnyTag(n, verb.codTags) && !(verb.noEnemyCod && n.tags.includes("enemy")));
+      if (!subjPool.length || !codPool.length) continue;
+
+      const subj = pickNounWeighted(subjPool, 2.2, 1.5);
+      const sNum = (subj.sgOnly || !subj.tags.includes("agent")) ? "sg" : (Math.random() < 0.5 ? "sg" : "pl");
+      const codCandidates = codPool.filter(n => n.lemma !== subj.lemma);
+      if (!codCandidates.length) continue;
+      const cod = pickNounWeighted(codCandidates, 2.2, 1.5);
+      const cNum = pickValidNum(cod);
+
+      if (isMorphologicallyAmbiguous(subj, sNum, cod, cNum, verb)) continue;
+
+      // Évite civis en génitif ambigu si civis est aussi sujet, géré par bannedLemmas
+      const banned = new Set([subj.lemma, cod.lemma]);
+      let genObj = null;
+      let genTarget = null; // "cod" ou "subj"
+      let ablObj = null;
+
+      if (options.allowGen && Math.random() < 0.55) {
+        genTarget = (Math.random() < 0.72) ? "cod" : "subj";
+        const head = genTarget === "cod" ? cod : subj;
+        const owner = pickGenitiveOwner(head);
+        if (owner && !banned.has(owner.lemma)) {
+          const gNum = pickValidNum(owner);
+          // Empêche civis gén. sg. juste à côté d'un nom neutre si pas d'autre nominatif clair (géré : subj présent)
+          genObj = { noun: owner, num: gNum, form: owner.forms["gen_" + gNum] };
+          banned.add(owner.lemma);
+        }
+      }
+
+      if (options.allowAbl && (!genObj || Math.random() < 0.35)) {
+        const useMeans = verb.allowMeans.length > 0 && (!verb.allowLoc || Math.random() < 0.5);
+        if (useMeans) {
+          ablObj = pickValidMeans(verb, banned);
+          if (ablObj) ablObj.kind = "means";
+        } else if (verb.allowLoc) {
+          ablObj = pickValidLoc(banned);
+          if (ablObj) ablObj.kind = "loc";
+        }
+        if (ablObj) banned.add(ablObj.noun.lemma);
+      }
+
+      const sForm = subj.forms["nom_" + sNum];
+      const cForm = cod.forms["acc_" + cNum];
+      const vForm = sNum === "sg" ? verb.sg : verb.pl;
+
+      // Construction des tokens et de la phrase latine
+      const tokens = [];
+      const inverted = options.allowInverted && !genObj && !ablObj && !isNeg && Math.random() < 0.25;
+
+      const sTok = { display: sForm, role: `Nominatif ${sNum}. (Sujet)`, roleShort: "Sujet (Nominatif)", type: "nom", caseLabel: "Nominatif " + sNum + "." };
+      const cTok = { display: cForm, role: `Accusatif ${cod.isNeutre ? "neutre " : ""}${cNum}. (C.O.D.)`, roleShort: "C.O.D. (Accusatif)", type: "acc", caseLabel: "Accusatif " + cNum + "." };
+      const gTok = genObj ? { display: genObj.form, role: `Génitif ${genObj.num}. (C.D.N.)`, roleShort: "Complément du nom (Génitif)", type: "gen", caseLabel: "Génitif " + genObj.num + "." } : null;
+      const aTok = ablObj ? {
+        display: ablObj.form,
+        role: ablObj.kind === "means" ? `Ablatif ${ablObj.num}. (C.C. de moyen)` : `in + Ablatif ${ablObj.num}. (C.C. de lieu)`,
+        roleShort: ablObj.kind === "means" ? "C.C. de moyen (Ablatif)" : "C.C. de lieu (in + Ablatif)",
+        type: "abl",
+        caseLabel: "Ablatif " + ablObj.num + "."
+      } : null;
+      const vTok = { display: vForm, role: `Verbe (3e ${sNum}.)`, roleShort: "Verbe conjugué", type: "verbe", caseLabel: "Verbe" };
+
+      if (inverted) {
+        tokens.push(cTok, sTok, vTok);
+      } else {
+        tokens.push(sTok);
+        if (gTok && genTarget === "subj") tokens.push(gTok);
+        if (aTok && Math.random() < 0.6) tokens.push(aTok);
+        tokens.push(cTok);
+        if (gTok && genTarget === "cod") tokens.push(gTok);
+        if (aTok && !tokens.includes(aTok)) tokens.push(aTok);
+        if (isNeg) tokens.push({ display: "non", role: "Négation", roleShort: null, type: "verbe", caseLabel: "Adverbe" });
+        tokens.push(vTok);
+      }
+
+      const latinWords = tokens.map((t, i) => i === 0 ? capFirst(t.display) : t.display);
+      const latin = latinWords.join(" ") + ".";
+
+      // Construction française canonique + variantes acceptées
+      const sRef = getNounFr(subj, sNum);
+      const cRef = getNounFr(cod, cNum);
+      const vRef = isNeg ? verb[sNum === "sg" ? "negFrSg" : "negFrPl"][0] : verb[sNum === "sg" ? "frSg" : "frPl"];
+      const gRef = genObj ? getDeFr(genObj.noun, genObj.num)[0] : "";
+      const aRef = ablObj ? ablObj.frAlts[0] : "";
+
+      const sFrFull = (genObj && genTarget === "subj") ? `${sRef} ${gRef}` : sRef;
+      const cFrFull = (genObj && genTarget === "cod") ? `${cRef} ${gRef}` : cRef;
+      const fr = capFirst(`${sFrFull} ${vRef} ${cFrFull}${aRef ? " " + aRef : ""}.`);
+
+      const sAlts = getNounAlts(subj, sNum);
+      const cAlts = getNounAlts(cod, cNum);
+      const vAlts = isNeg ? verb[sNum === "sg" ? "negFrSg" : "negFrPl"] : verb[sNum === "sg" ? "frAltsSg" : "frAltsPl"];
+      const gAlts = genObj ? getDeFr(genObj.noun, genObj.num) : [""];
+      const aAlts = ablObj ? ablObj.frAlts : [""];
+
+      const alts = new Set();
+      for (const sa of sAlts) {
+        for (const ca of cAlts) {
+          for (const va of vAlts) {
+            for (const ga of gAlts) {
+              for (const aa of aAlts) {
+                const sf = (genObj && genTarget === "subj") ? `${sa} ${ga}` : sa;
+                const cf = (genObj && genTarget === "cod") ? `${ca} ${ga}` : ca;
+                if (!aa) {
+                  alts.add(normalizeFr(`${sf} ${va} ${cf}`));
+                } else {
+                  alts.add(normalizeFr(`${sf} ${va} ${cf} ${aa}`));
+                  alts.add(normalizeFr(`${aa} ${sf} ${va} ${cf}`));
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Formes inversées pour diagnostic pédagogique clair
+      const swappedAlts = new Set();
+      if (!isNeg && !genObj && !ablObj) {
+        for (const sa of sAlts) for (const ca of cAlts) for (const va of vAlts) {
+          swappedAlts.add(normalizeFr(`${ca} ${va} ${sa}`));
+        }
+      }
+
+      // Vocabulaire mélangé
+      const vocab = [
+        { mot: `${subj.lemma}, ${subj.gen}`, sens: subj.frSg },
+        { mot: `${cod.lemma}, ${cod.gen}`, sens: cod.frSg },
+        { mot: verb.lemma, sens: verb.frSg + " / " + verb.frPl }
+      ];
+      if (genObj) vocab.push({ mot: `${genObj.noun.lemma}, ${genObj.noun.gen}`, sens: genObj.noun.frSg });
+      if (ablObj) vocab.push({ mot: `${ablObj.noun.lemma}, ${ablObj.noun.gen}`, sens: (ablObj.kind === "loc" ? "(in + abl.) " : "(abl. moyen) ") + ablObj.noun.frSg });
+      if (isNeg) vocab.push({ mot: "non", sens: "ne ... pas" });
+
+      const patternTag = genObj && ablObj ? "Génitif + Ablatif" : genObj ? "Avec Génitif" : ablObj ? (ablObj.kind === "loc" ? "in + Ablatif (lieu)" : "Ablatif (moyen)") : inverted ? "Ordre inversé (COD-S-V)" : isNeg ? "Négation (non)" : "Phrase simple (S + COD)";
+
+      return {
+        uid: "gen:" + latin,
+        kind: "generated",
+        pattern: patternTag,
+        latin, fr,
+        alts: Array.from(alts),
+        swappedAlts: Array.from(swappedAlts),
+        vocab: shuffle(vocab),
+        tokens: tokens.map(t => ({ display: t.display, role: t.role, roleShort: t.roleShort, type: t.type })),
+        meta: { subj, sNum, cod, cNum, verb, genObj, ablObj, isNeg }
+      };
+    }
+    return null;
+  }
+
+  function generateAttributive(options) {
+    const [aLemma, bLemma, pol] = pick(ATTR_PAIRS);
+    const subj = NOUN_MAP[aLemma];
+    const pred = NOUN_MAP[bLemma];
+    const num = (subj.sgOnly || pred.sgOnly) ? "sg" : (Math.random() < 0.65 ? "sg" : "pl");
+    const isNeg = pol === "neg" ? true : (options.allowNeg && Math.random() < 0.25);
+    const copule = VERB_MAP.esse;
+    const vForm = num === "sg" ? copule.sg : copule.pl;
+    const sForm = subj.forms["nom_" + num];
+    const pForm = pred.forms["nom_" + num];
+
+    const tokens = [
+      { display: sForm, role: `Nominatif ${num}. (Sujet)`, roleShort: "Sujet (Nominatif)", type: "nom" }
+    ];
+    if (isNeg) tokens.push({ display: "non", role: "Négation", roleShort: null, type: "verbe" });
+    tokens.push({ display: vForm, role: `Verbe être (3e ${num}.)`, roleShort: "Verbe conjugué", type: "verbe" });
+    tokens.push({ display: pForm, role: `Attribut du sujet (Nom. ${num}.)`, roleShort: "Attribut du sujet (Nominatif)", type: "attr" });
+
+    const latin = tokens.map((t, i) => i === 0 ? capFirst(t.display) : t.display).join(" ") + ".";
+    const vRef = isNeg ? (num === "sg" ? "n'est pas" : "ne sont pas") : (num === "sg" ? "est" : "sont");
+    const fr = capFirst(`${getNounFr(subj, num)} ${vRef} ${getNounAlts(pred, num)[1] || getNounFr(pred, num)}.`);
+
+    const alts = new Set();
+    for (const sa of getNounAlts(subj, num)) {
+      for (const pa of getNounAlts(pred, num)) {
+        alts.add(normalizeFr(`${sa} ${vRef} ${pa}`));
+      }
+    }
+    const vocab = [
+      { mot: `${subj.lemma}, ${subj.gen}`, sens: subj.frSg },
+      { mot: `${pred.lemma}, ${pred.gen}`, sens: pred.frSg },
+      { mot: `esse (${vForm})`, sens: `être (${num === "sg" ? "est" : "sont"})` }
+    ];
+    if (isNeg) vocab.push({ mot: "non", sens: "ne ... pas" });
+
+    return {
+      uid: "attr:" + latin,
+      kind: "generated",
+      pattern: "Attribut du sujet (est/sunt)",
+      latin, fr,
+      alts: Array.from(alts),
+      swappedAlts: [],
+      vocab: shuffle(vocab),
+      tokens,
+      meta: { subj, num, pred, isNeg }
+    };
+  }
+
+  function generateIntransitive(options) {
+    const intrVerbs = VERBS.filter(v => v.type === "intrans");
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const verb = pick(intrVerbs);
+      const pool = NOUNS.filter(n => hasAnyTag(n, verb.subjTags));
+      const subj = pickNounWeighted(pool, 2.2, 1.5);
+      const sNum = subj.sgOnly ? "sg" : (Math.random() < 0.6 ? "sg" : "pl");
+      const banned = new Set([subj.lemma]);
+      let genObj = null;
+      let ablObj = null;
+      const isNeg = options.allowNeg && Math.random() < 0.2;
+
+      if (options.allowGen && (subj.tags.includes("body") || subj.tags.includes("abstract") || subj.tags.includes("law") || subj.tags.includes("gen_by_place")) && Math.random() < 0.65) {
+        const owner = pickGenitiveOwner(subj);
+        if (owner && !banned.has(owner.lemma)) {
+          const gNum = pickValidNum(owner);
+          genObj = { noun: owner, num: gNum, form: owner.forms["gen_" + gNum] };
+          banned.add(owner.lemma);
+        }
+      }
+      if (options.allowAbl && (!genObj || Math.random() < 0.4)) {
+        if (verb.allowMeans.length > 0 && Math.random() < 0.35) {
+          ablObj = pickValidMeans(verb, banned);
+          if (ablObj) ablObj.kind = "means";
+        } else if (verb.allowLoc && subj.tags.includes("person")) {
+          ablObj = pickValidLoc(banned);
+          if (ablObj) ablObj.kind = "loc";
+        }
+      }
+
+      const sForm = subj.forms["nom_" + sNum];
+      const vForm = sNum === "sg" ? verb.sg : verb.pl;
+      const tokens = [
+        { display: sForm, role: `Nominatif ${subj.isNeutre ? "neutre " : ""}${sNum}. (Sujet)`, roleShort: "Sujet (Nominatif)", type: "nom" }
+      ];
+      if (genObj) tokens.push({ display: genObj.form, role: `Génitif ${genObj.num}. (C.D.N.)`, roleShort: "Complément du nom (Génitif)", type: "gen" });
+      if (ablObj) tokens.push({
+        display: ablObj.form,
+        role: ablObj.kind === "means" ? `Ablatif ${ablObj.num}. (C.C. de moyen)` : `in + Ablatif ${ablObj.num}. (C.C. de lieu)`,
+        roleShort: ablObj.kind === "means" ? "C.C. de moyen (Ablatif)" : "C.C. de lieu (in + Ablatif)",
+        type: "abl"
+      });
+      if (isNeg) tokens.push({ display: "non", role: "Négation", roleShort: null, type: "verbe" });
+      tokens.push({ display: vForm, role: `Verbe (3e ${sNum}.)`, roleShort: "Verbe conjugué", type: "verbe" });
+
+      const latin = tokens.map((t, i) => i === 0 ? capFirst(t.display) : t.display).join(" ") + ".";
+      const vRef = isNeg ? verb[sNum === "sg" ? "negFrSg" : "negFrPl"][0] : verb[sNum === "sg" ? "frSg" : "frPl"];
+      const sRef = getNounFr(subj, sNum) + (genObj ? " " + getDeFr(genObj.noun, genObj.num)[0] : "");
+      const aRef = ablObj ? " " + ablObj.frAlts[0] : "";
+      const fr = capFirst(`${sRef} ${vRef}${aRef}.`);
+
+      const alts = new Set();
+      const sAlts = getNounAlts(subj, sNum);
+      const gAlts = genObj ? getDeFr(genObj.noun, genObj.num) : [""];
+      const vAlts = isNeg ? verb[sNum === "sg" ? "negFrSg" : "negFrPl"] : verb[sNum === "sg" ? "frAltsSg" : "frAltsPl"];
+      const aAlts = ablObj ? ablObj.frAlts : [""];
+      for (const sa of sAlts) for (const ga of gAlts) for (const va of vAlts) for (const aa of aAlts) {
+        const sf = ga ? `${sa} ${ga}` : sa;
+        alts.add(normalizeFr(aa ? `${sf} ${va} ${aa}` : `${sf} ${va}`));
+      }
+
+      const vocab = [
+        { mot: `${subj.lemma}, ${subj.gen}`, sens: subj.frSg },
+        { mot: verb.lemma, sens: verb.frSg + " / " + verb.frPl }
+      ];
+      if (genObj) vocab.push({ mot: `${genObj.noun.lemma}, ${genObj.noun.gen}`, sens: genObj.noun.frSg });
+      if (ablObj) vocab.push({ mot: `${ablObj.noun.lemma}, ${ablObj.noun.gen}`, sens: ablObj.noun.frSg });
+      if (isNeg) vocab.push({ mot: "non", sens: "ne ... pas" });
+
+      return {
+        uid: "intr:" + latin,
+        kind: "generated",
+        pattern: "Intransitif (" + verb.lemma + ")",
+        latin, fr,
+        alts: Array.from(alts),
+        swappedAlts: [],
+        vocab: shuffle(vocab),
+        tokens
+      };
+    }
+    return null;
+  }
+
+  function generateCoordinated() {
+    const p1 = generateTransitive({ allowGen: false, allowAbl: false, allowNeg: false, allowInverted: false });
+    const p2 = Math.random() < 0.5
+      ? generateTransitive({ allowGen: false, allowAbl: false, allowNeg: false, allowInverted: false })
+      : generateIntransitive({ allowGen: false, allowAbl: false, allowNeg: true });
+    if (!p1 || !p2 || p1.latin === p2.latin) return null;
+    const conj = Math.random() < 0.55 ? "sed" : "et";
+    const conjFr = conj === "sed" ? "mais" : "et";
+    const l1 = p1.latin.slice(0, -1);
+    const l2 = lowerFirst(p2.latin.slice(0, -1));
+    const latin = `${l1}, ${conj} ${l2}.`;
+    const fr = `${p1.fr.slice(0, -1)}, ${conjFr} ${lowerFirst(p2.fr)}`;
+
+    const alts = new Set();
+    for (const a1 of p1.alts.slice(0, 8)) {
+      for (const a2 of p2.alts.slice(0, 8)) {
+        alts.add(normalizeFr(`${a1} ${conjFr} ${a2}`));
+      }
+    }
+    const vocabMap = new Map();
+    [...p1.vocab, ...p2.vocab, { mot: conj, sens: conjFr }].forEach(v => vocabMap.set(v.mot, v));
+
+    return {
+      uid: "coord:" + latin,
+      kind: "generated",
+      pattern: `Coordonnée (${conj})`,
+      latin, fr,
+      alts: Array.from(alts),
+      swappedAlts: [],
+      vocab: shuffle(Array.from(vocabMap.values())),
+      tokens: [...p1.tokens, { display: conj, role: "Conjonction de coordination", roleShort: null, type: "verbe" }, ...p2.tokens]
+    };
+  }
+
+  function generateSentence(mode = "mix") {
+    // 12% de phrases modèles filtrées par mode (jamais de génitif en mode simple !)
+    const matchingFixed = FIXED_SENTENCES.filter(f => mode === "mix" || f.level === mode);
+    if (matchingFixed.length && Math.random() < 0.12) {
+      const f = drawFromBag("fixed_" + mode, matchingFixed, x => x.latin);
+      const enrichedTokens = f.tokens.map(t => ({
+        ...t,
+        roleShort: t.type === "nom" ? "Sujet (Nominatif)"
+          : t.type === "acc" ? "C.O.D. (Accusatif)"
+          : t.type === "gen" ? "Complément du nom (Génitif)"
+          : t.type === "abl" ? (t.display.startsWith("in ") ? "C.C. de lieu (in + Ablatif)" : "C.C. de moyen (Ablatif)")
+          : t.type === "attr" ? "Attribut du sujet (Nominatif)"
+          : (t.display === "non" || t.display === "sed" || t.display === "et") ? null
+          : "Verbe conjugué"
+      }));
+      return {
+        uid: "fixed:" + f.latin,
+        kind: "fixed",
+        pattern: "Phrase modèle",
+        latin: f.latin,
+        fr: f.fr,
+        alts: [normalizeFr(f.fr), ...f.alts.map(normalizeFr)],
+        swappedAlts: [],
+        vocab: shuffle(f.vocab),
+        tokens: enrichedTokens
+      };
+    }
+
+    return drawWithHistory("version_gen_" + mode, 50, () => {
+      const r = Math.random();
+      if (mode === "simple") {
+        if (r < 0.62) return generateTransitive({ allowGen: false, allowAbl: false, allowNeg: true, allowInverted: true });
+        if (r < 0.84) return generateAttributive({ allowNeg: true });
+        return generateIntransitive({ allowGen: false, allowAbl: false, allowNeg: true });
+      } else if (mode === "complet") {
+        if (r < 0.56) return generateTransitive({ allowGen: true, allowAbl: true, allowNeg: true, allowInverted: false });
+        if (r < 0.78) return generateIntransitive({ allowGen: true, allowAbl: true, allowNeg: true });
+        return generateCoordinated();
+      } else {
+        if (r < 0.42) return generateTransitive({ allowGen: true, allowAbl: true, allowNeg: true, allowInverted: true });
+        if (r < 0.60) return generateTransitive({ allowGen: false, allowAbl: false, allowNeg: true, allowInverted: true });
+        if (r < 0.74) return generateAttributive({ allowNeg: true });
+        if (r < 0.88) return generateIntransitive({ allowGen: true, allowAbl: true, allowNeg: true });
+        return generateCoordinated();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 4. GÉNÉRATEURS QCM (6 TYPES ÉQUILIBRÉS & SANS RACCOURCIS)
+  // =========================================================================
+  function genQcmForm() {
+    return drawWithHistory("qcm_form", 60, () => {
+      const noun = pickNounWeighted(NOUNS, 2.5, 1.5);
+      const validCases = CASES.filter(c => noun.forms[c.id] !== undefined);
+      const cmpCases = validCases.filter(x => !(x.id === "nom_sg" && noun.forms.nom_sg === noun.forms.gen_sg));
+      const c = pick(cmpCases.length ? cmpCases : validCases);
+      const form = noun.forms[c.id];
+      const validSet = new Set(validCases.filter(x => noun.forms[x.id] === form).map(x => x.id));
+      const distractors = shuffle(validCases.filter(x => !validSet.has(x.id))).slice(0, 3);
+      const options = shuffle([c, ...distractors]).map(x => ({
+        text: x.label,
+        isCorrect: validSet.has(x.id)
+      }));
+      const declNote = noun.decl === 3
+        ? `3<sup>e</sup> décl., ${noun.type3}`
+        : `${noun.decl}<sup>e</sup> déclinaison`;
+      const extraNote = (noun.lemma === "jus" && c.id === "gen_pl")
+        ? "<br><em>Note : génitif pluriel rare, attesté sous les formes <b>jurium</b> et <b>jurum</b>.</em>" : "";
+      const synNote = validSet.size > 1
+        ? `<br><em>Attention : forme ambiguë hors contexte (${Array.from(validSet).map(id => CASE_BY_ID[id].short).join(" = ")}).</em>` : "";
+      return {
+        uid: `form:${noun.lemma}:${c.id}`,
+        subtype: "form",
+        badge: "Cas & Nombre",
+        subbadge: noun.decl === 3 ? "3e décl." : `${noun.decl}e décl. (révision)`,
+        prompt: `Dans <b>${noun.lemma}, ${noun.gen}</b> (${noun.gender}, <em>${noun.frSg}</em>), quel est le cas de&nbsp;:`,
+        latin: form,
+        options,
+        explanation: `<strong>${form}</strong> est le <strong>${c.label}</strong> de <em>${noun.lemma}, ${noun.gen}</em> (${declNote}).${synNote}${extraNote}`
+      };
+    });
+  }
+
+  function genQcmGenPlType() {
+    const binaryD3 = NOUNS.filter(n => n.decl === 3 && (n.genPlEnding === "-ium" || n.genPlEnding === "-um"));
+    const crossPool = NOUNS.filter(n => !n.sgOnly && n.genPlEnding !== "-ium/-um");
+    return drawWithHistory("qcm_genpl", 35, () => {
+      const kind = Math.random();
+      if (kind < 0.42) {
+        // Gén. pl. 3e déclinaison (-ium vs -um équilibré : 11 vs 12 !)
+        const noun = pick(binaryD3);
+        const correct = noun.forms.gen_pl;
+        const stem = getStem(noun);
+        const altEnd = noun.genPlEnding === "-ium" ? "-um" : "-ium";
+        const wrong1 = stem + altEnd.slice(1);
+        const wrong2 = stem + "orum";
+        const wrong3 = stem + (noun.decl === 3 ? "arum" : "ibus");
+        const opts = shuffle([
+          { text: correct, isCorrect: true },
+          { text: wrong1, isCorrect: false },
+          { text: wrong2, isCorrect: false },
+          { text: wrong3, isCorrect: false }
+        ]);
+        return {
+          uid: `genpl:${noun.lemma}`,
+          subtype: "genpl_type",
+          badge: "Génitif pluriel (3e décl.)",
+          prompt: `Quel est le <b>Génitif pluriel</b> de <span class="latin">${noun.lemma}, ${noun.gen}</span> (<em>${noun.frSg}</em>)&nbsp;?`,
+          latin: null,
+          options: opts,
+          explanation: `<strong>${noun.lemma}, ${noun.gen}</strong> est un nom <em>${noun.type3}</em> → génitif pluriel en <strong>${noun.genPlEnding}</strong> (<strong>${correct}</strong>).`
+        };
+      } else if (kind < 0.72) {
+        // Classification de 3e déclinaison (11 -ium / 12 -um : fin du raccourci urbs/civis !)
+        const d3cls = NOUNS.filter(n => n.decl === 3 && !n.sgOnly && n.genPlEnding !== "-ium/-um");
+        const noun = pick(d3cls);
+        const choices = [
+          { id: "parisyllabique", text: "Parisyllabique → gén. pl. en -ium" },
+          { id: "deux_consonnes", text: "Imparisyllabique à 2 consonnes → -ium" },
+          { id: "imparisyllabique", text: "Imparisyllabique M./F. → gén. pl. en -um" },
+          { id: "neutre", text: "Neutre imparisyllabique → pl. en -a / gén. pl. -um" }
+        ];
+        const opts = shuffle(choices.map(ch => ({ text: ch.text, isCorrect: ch.id === noun.clsId })));
+        return {
+          uid: `cls:${noun.lemma}`,
+          subtype: "genpl_type",
+          badge: "Classification (3e décl.)",
+          prompt: `À quelle catégorie de la 3<sup>e</sup> déclinaison appartient <span class="latin">${noun.lemma}, ${noun.gen}</span> (${noun.gender})&nbsp;?`,
+          latin: null,
+          options: opts,
+          explanation: `<strong>${noun.lemma}, ${noun.gen}</strong> (${noun.gender}) est un nom <strong>${noun.type3}</strong> (gén. pl. : <strong>${noun.forms.gen_pl}</strong>).`
+        };
+      } else {
+        // Génitif pluriel inter-déclinaisons (-arum / -orum / -ium / -um) !
+        const noun = pickNounWeighted(crossPool, 1.5, 1.5);
+        const endings = ["-arum", "-orum", "-ium", "-um"];
+        const opts = shuffle(endings.map(e => ({
+          text: `${e}  (ex. : ${getStem(noun) + e.slice(1)})`,
+          isCorrect: e === noun.genPlEnding
+        })));
+        const expText = noun.decl === 3
+          ? `3<sup>e</sup> déclinaison (${noun.type3}) → <strong>${noun.genPlEnding}</strong>.`
+          : `${noun.decl}<sup>e</sup> déclinaison → <strong>${noun.genPlEnding}</strong>.`;
+        return {
+          uid: `genpl_x:${noun.lemma}`,
+          subtype: "genpl_type",
+          badge: "Gén. pl. (1re / 2e / 3e)",
+          prompt: `Quelle terminaison de <b>Génitif pluriel</b> prend <span class="latin">${noun.lemma}, ${noun.gen}</span> (${noun.gender}, <em>${noun.frSg}</em>)&nbsp;?`,
+          latin: null,
+          options: opts,
+          explanation: `<strong>${noun.lemma}, ${noun.gen}</strong> appartient à la ${expText} Forme correcte : <strong>${noun.forms.gen_pl}</strong>.`
+        };
+      }
+    });
+  }
+
+  function genQcmIntrus() {
+    const iumPool = NOUNS.filter(n => n.decl === 3 && n.genPlEnding === "-ium");
+    const umMF = NOUNS.filter(n => n.decl === 3 && n.genPlEnding === "-um" && !n.isNeutre);
+    const umAll = NOUNS.filter(n => n.decl === 3 && n.genPlEnding === "-um");
+    const neut3 = NOUNS.filter(n => n.decl === 3 && n.isNeutre);
+    const pariPool = NOUNS.filter(n => n.clsId === "parisyllabique");
+    const twoConsPool = NOUNS.filter(n => n.clsId === "deux_consonnes");
+    const d3All = NOUNS.filter(n => n.decl === 3);
+    const d12All = NOUNS.filter(n => n.decl === 1 || n.decl === 2);
+    const d2Us = NOUNS.filter(n => n.decl === 2 && !n.isNeutre);
+    const neut3Us = NOUNS.filter(n => n.decl === 3 && n.isNeutre && n.lemma.endsWith("us"));
+
+    const label = n => `${n.lemma}, ${n.gen} (${n.gender})`;
+
+    return drawWithHistory("qcm_intrus", 30, () => {
+      const p = randInt(6);
+      let target, wrongs, prompt, explanation;
+      if (p === 0) {
+        target = pick(iumPool);
+        wrongs = shuffle(umAll).slice(0, 3);
+        prompt = "Parmi ces quatre noms de la 3<sup>e</sup> déclinaison, lequel forme son génitif pluriel en <b>-ium</b> (et non en -um)&nbsp;?";
+        explanation = `<strong>${target.lemma}, ${target.gen}</strong> est <em>${target.type3}</em> → gén. pl. <strong>${target.forms.gen_pl}</strong>. Les trois autres font leur génitif pluriel en <strong>-um</strong>.`;
+      } else if (p === 1) {
+        target = pick(umAll);
+        wrongs = shuffle(iumPool).slice(0, 3);
+        prompt = "Parmi ces quatre noms de la 3<sup>e</sup> déclinaison, lequel forme son génitif pluriel en <b>-um</b> (et non en -ium)&nbsp;?";
+        explanation = `<strong>${target.lemma}, ${target.gen}</strong> est <em>${target.type3}</em> → gén. pl. <strong>${target.forms.gen_pl}</strong>. Les trois autres font leur génitif pluriel en <strong>-ium</strong>.`;
+      } else if (p === 2) {
+        target = pick(neut3);
+        wrongs = shuffle(NOUNS.filter(n => n.decl === 3 && !n.isNeutre)).slice(0, 3);
+        prompt = "Lequel de ces noms de la 3<sup>e</sup> déclinaison est un <b>neutre</b> (nominatif/accusatif pluriel en <b>-a</b>)&nbsp;?";
+        explanation = `<strong>${target.lemma}, ${target.gen}</strong> est neutre (pl. : <strong>${target.forms.nom_pl}</strong>). Les autres sont masculins ou féminins (pl. en -es).`;
+      } else if (p === 3) {
+        target = pick(d12All);
+        wrongs = shuffle(d3All).slice(0, 3);
+        prompt = "Lequel de ces noms <b>n'appartient PAS</b> à la 3<sup>e</sup> déclinaison&nbsp;?";
+        explanation = `<strong>${target.lemma}, ${target.gen}</strong> appartient à la <strong>${target.decl}<sup>e</sup> déclinaison</strong> (gén. sg. en <em>-${target.decl === 1 ? "ae" : "i"}</em>). Les autres ont un génitif singulier en <em>-is</em>.`;
+      } else if (p === 4) {
+        target = pick(pariPool);
+        wrongs = shuffle(twoConsPool).slice(0, 3);
+        prompt = "Lequel est un <b>parisyllabique</b> (et non un imparisyllabique à 2 consonnes au radical)&nbsp;?";
+        explanation = `<strong>${target.lemma}, ${target.gen}</strong> est <strong>${target.type3}</strong> (même nombre de syllabes au nom. et au gén. sg.). Les autres sont des imparisyllabiques à 2 consonnes.`;
+      } else {
+        target = pick(neut3Us);
+        wrongs = shuffle(d2Us).slice(0, 3);
+        prompt = "Piège en <b>-us</b>&nbsp;! Lequel appartient à la <b>3<sup>e</sup> déclinaison neutre</b> (et NON à la 2<sup>e</sup> déclinaison)&nbsp;?";
+        explanation = `Malgré sa terminaison <em>-us</em>, <strong>${target.lemma}, ${target.gen}</strong> est un <strong>neutre de la 3<sup>e</sup> déclinaison</strong> (gén. sg. en <em>-is</em>, pl. <em>${target.forms.nom_pl}</em>).`;
+      }
+      const options = shuffle([
+        { text: label(target), isCorrect: true },
+        ...wrongs.map(w => ({ text: label(w), isCorrect: false }))
+      ]);
+      const uid = `intrus:${p}:${target.lemma}:${wrongs.map(w=>w.lemma).sort().join(",")}`;
+      return {
+        uid, subtype: "intrus", badge: "Chasse à l'intrus",
+        prompt, latin: null, options, explanation
+      };
+    });
+  }
+
+  function genQcmDeclMatch() {
+    return drawWithHistory("qcm_decl", 40, () => {
+      const kind = Math.random();
+      if (kind < 0.40) {
+        // Trouver le radical d'un nom 3e déclinaison !
+        const d3 = NOUNS.filter(n => n.decl === 3 && n.lemma !== getStem(n));
+        const noun = pick(d3);
+        const stem = getStem(noun);
+        const candidates = new Set([
+          noun.lemma + "-",
+          noun.forms.gen_sg.slice(0, -1) + "-",
+          noun.lemma.slice(0, -1) + "-",
+          stem.slice(0, -1) + "-",
+          noun.forms.nom_sg + "i-"
+        ]);
+        const wrongList = Array.from(candidates).filter(x => normalizeLatin(x) !== normalizeLatin(stem) && x.length >= 2);
+        const wrongs = shuffle(wrongList).slice(0, 3);
+        if (wrongs.length < 3) return null;
+        return {
+          uid: `stem:${noun.lemma}`,
+          subtype: "decl_match",
+          badge: "Trouver le radical",
+          prompt: `Quel est le <b>radical</b> de <span class="latin">${noun.lemma}, ${noun.gen}</span> (<em>${noun.frSg}</em>)&nbsp;?`,
+          latin: null,
+          options: shuffle([
+            { text: stem + "-", isCorrect: true },
+            ...wrongs.map(w => ({ text: w, isCorrect: false }))
+          ]),
+          explanation: `Pour trouver le radical de la 3<sup>e</sup> déclinaison, on retire la terminaison <strong>-is</strong> du génitif singulier <em>${noun.forms.gen_sg}</em> → radical <strong>${stem}-</strong>.`
+        };
+      } else if (kind < 0.78) {
+        // Rattacher une forme déclinée à son lemme (en évitant toute collision inter-lemmes !)
+        const noun = pickNounWeighted(NOUNS, 2.5, 1.4);
+        const validCases = CASES.filter(c => noun.forms[c.id] !== undefined && c.id !== "nom_sg");
+        const c = pick(validCases);
+        const form = noun.forms[c.id];
+        const matchingLemmas = new Set(NOUNS.filter(n => Object.values(n.forms).includes(form)).map(n => n.lemma));
+        const sameDecl = shuffle(NOUNS.filter(n => !matchingLemmas.has(n.lemma) && n.decl === noun.decl));
+        const otherDecl = shuffle(NOUNS.filter(n => !matchingLemmas.has(n.lemma) && n.decl !== noun.decl));
+        const wrongs = [...sameDecl, ...otherDecl].slice(0, 3);
+        return {
+          uid: `match:${noun.lemma}:${c.id}`,
+          subtype: "decl_match",
+          badge: "Identifier le mot",
+          prompt: `À quel nom appartient la forme déclinée suivante&nbsp;?`,
+          latin: form,
+          options: shuffle([
+            { text: `${noun.lemma}, ${noun.gen} (${noun.frSg})`, isCorrect: true },
+            ...wrongs.map(w => ({ text: `${w.lemma}, ${w.gen} (${w.frSg})`, isCorrect: false }))
+          ]),
+          explanation: `<strong>${form}</strong> est le <strong>${c.label}</strong> de <strong>${noun.lemma}, ${noun.gen}</strong> (<em>${noun.frSg}</em>).`
+        };
+      } else {
+        // Identifier la déclinaison (pièges patricius 2e vs corpus/tempus/jus 3e !)
+        const trapPool = NOUNS.filter(n => n.official || n.decl !== 3 || n.isNeutre);
+        const noun = pick(trapPool);
+        const correctLabel = noun.decl === 1 ? "1re déclinaison (-a, -ae)"
+          : noun.decl === 2 ? (noun.isNeutre ? "2e déclinaison neutre (-um, -i)" : "2e déclinaison (-us, -i)")
+          : (noun.isNeutre ? "3e déclinaison neutre" : "3e déclinaison (M. / F.)");
+        const allLabels = [
+          "1re déclinaison (-a, -ae)",
+          "2e déclinaison (-us, -i)",
+          "2e déclinaison neutre (-um, -i)",
+          "3e déclinaison (M. / F.)",
+          "3e déclinaison neutre"
+        ];
+        const wrongs = shuffle(allLabels.filter(l => l !== correctLabel)).slice(0, 3);
+        return {
+          uid: `declid:${noun.lemma}`,
+          subtype: "decl_match",
+          badge: "Déclinaison",
+          prompt: `À quelle déclinaison appartient <span class="latin">${noun.lemma}, ${noun.gen}</span> (${noun.gender}, <em>${noun.frSg}</em>)&nbsp;?`,
+          latin: null,
+          options: shuffle([
+            { text: correctLabel, isCorrect: true },
+            ...wrongs.map(w => ({ text: w, isCorrect: false }))
+          ]),
+          explanation: `On reconnaît la déclinaison à son <strong>génitif singulier</strong> : <em>${noun.gen}</em> → <strong>${correctLabel}</strong>.`
+        };
+      }
+    });
+  }
+
+  function genQcmSentenceRole() {
+    return drawWithHistory("qcm_role", 40, () => {
+      const s = generateSentence("mix");
+      const candidates = s.tokens.filter(t => t.roleShort && ALL_ROLE_LABELS.includes(t.roleShort));
+      if (!candidates.length) return null;
+      const target = pick(candidates);
+      const wrongRoles = shuffle(ALL_ROLE_LABELS.filter(r => r !== target.roleShort)).slice(0, 3);
+      const options = shuffle([
+        { text: target.roleShort, isCorrect: true },
+        ...wrongRoles.map(w => ({ text: w, isCorrect: false }))
+      ]);
+      const highlighted = highlightTokenInSentence(s.latin, target.display);
+      return {
+        uid: `role:${s.latin}:${target.display}`,
+        subtype: "sentence_role",
+        badge: "Fonction en phrase",
+        subbadge: s.pattern,
+        prompt: `Quelle est la fonction grammaticale du mot surligné dans cette phrase&nbsp;?`,
+        latinHtml: highlighted,
+        options,
+        explanation: `<strong>${target.display}</strong> = <strong>${target.role}</strong>.<br>Traduction : <em>«&nbsp;${s.fr}&nbsp;»</em>`
+      };
+    });
+  }
+
+  function genQcmCiv() {
+    const q = drawFromBag("civ_bag", CIV_QUESTIONS, x => x.uid);
+    const chosenWrongs = shuffle(q.distractorPool).slice(0, 3);
+    const options = shuffle([
+      { text: q.correct, isCorrect: true },
+      ...chosenWrongs.map(w => ({ text: w, isCorrect: false }))
+    ]);
+    return {
+      uid: q.uid,
+      subtype: "civ",
+      badge: "Civilisation",
+      prompt: q.question,
+      latin: null,
+      options,
+      explanation: q.explanation
+    };
+  }
+
+  function generateQcm(mode = "all") {
+    if (mode === "form") return genQcmForm();
+    if (mode === "genpl_type") return genQcmGenPlType();
+    if (mode === "intrus") return genQcmIntrus();
+    if (mode === "decl_match") return genQcmDeclMatch();
+    if (mode === "sentence_role") return genQcmSentenceRole();
+    if (mode === "civ") return genQcmCiv();
+    // Mode "all" : répartition équilibrée (civilisation <= 14% au lieu de 25% !)
+    const r = Math.random();
+    if (r < 0.25) return genQcmForm();
+    if (r < 0.44) return genQcmGenPlType();
+    if (r < 0.59) return genQcmIntrus();
+    if (r < 0.72) return genQcmDeclMatch();
+    if (r < 0.87) return genQcmSentenceRole();
+    return genQcmCiv();
+  }
+
+  // =========================================================================
+  // 5. GÉNÉRATEUR GYMNASTIQUE (SAISIE) — 0% FUITE DE RÉPONSE !
+  // =========================================================================
+  function generateSaisie(mode = "essentiel") {
+    const bucket = "saisie_" + mode;
+    const maxHist = mode === "essentiel" ? 50 : 75;
+    return drawWithHistory(bucket, maxHist, () => {
+      const noun = pickNounWeighted(NOUNS, 2.5, 1.5);
+      const validCases = CASES.filter(c => noun.forms[c.id] !== undefined);
+
+      if (mode === "switch") {
+        // Exclut les noms singulier uniquement (plebs, forum)
+        if (noun.sgOnly) return null;
+        const c = pick(validCases);
+        const other = CASE_BY_ID[c.other];
+        const sourceForm = noun.forms[c.id];
+        const targetAnswers = getAcceptedLatinForms(noun, other.id);
+        const displayAnswer = targetAnswers[0];
+        const targetNumWord = other.num === "pl" ? "pluriel" : "singulier";
+        const srcNumWord = c.num === "pl" ? "pluriel" : "singulier";
+        const srcMeaning = c.num === "pl" ? noun.frPl : noun.frSg;
+
+        // ZÉRO FUITE : ne jamais afficher "(de <lemma>)" quand la cible est nom_sg ou acc_sg neutre !
+        const leaksLemma = (other.id === "nom_sg" || other.id === "gen_sg" || (noun.isNeutre && other.id === "acc_sg"));
+        const prompt = leaksLemma
+          ? `Passe cette forme (${c.label}, «&nbsp;${srcMeaning}&nbsp;», ${noun.decl===3 ? "3e décl." : noun.decl+"e décl."}) au <b>${targetNumWord}</b> (même cas)&nbsp;:`
+          : `Passe cette forme de <b>${noun.lemma}, ${noun.gen}</b> (${c.label}) au <b>${targetNumWord}</b> (même cas)&nbsp;:`;
+
+        const extra = (noun.lemma === "jus" && other.id === "gen_pl")
+          ? " (variante aussi acceptée : <b>jurum</b>)" : "";
+        return {
+          uid: `sw:${noun.lemma}:${c.id}`,
+          badge: "Singulier ↔ Pluriel",
+          prompt,
+          latin: sourceForm,
+          answer: displayAnswer,
+          accepted: targetAnswers,
+          hint: `Déclinaison : ${noun.type3}. Cas demandé : <b>${other.label}</b>.`,
+          explanation: `<strong>${sourceForm}</strong> (${c.short}) → <strong>${displayAnswer}</strong> (${other.short})${extra} — ${noun.lemma}, ${noun.gen}.`
+        };
+      }
+
+      if (mode === "essentiel") {
+        // Exclut nom_sg / gen_sg / neutre acc_sg de la consigne standard (donc 0 fuite !)
+        const pool = validCases.filter(c =>
+          ["acc_sg", "abl_sg", "nom_pl", "acc_pl", "gen_pl", "abl_pl"].includes(c.id) &&
+          !(noun.isNeutre && c.id === "acc_sg")
+        );
+        if (!pool.length) return null;
+        const c = pick(pool);
+        const accepted = getAcceptedLatinForms(noun, c.id);
+        const displayAnswer = accepted[0];
+        const extra = (noun.lemma === "jus" && c.id === "gen_pl")
+          ? " (gén. pl. rare : <b>jurium</b> ou <b>jurum</b>)" : "";
+        return {
+          uid: `ess:${noun.lemma}:${c.id}`,
+          badge: "Forme à saisir (Essentiel)",
+          prompt: `Donne le <b>${c.label}</b> de <span class="latin">${noun.lemma}, ${noun.gen}</span> (${noun.gender}, <em>${noun.frSg}</em>)&nbsp;:`,
+          latin: null,
+          answer: displayAnswer,
+          accepted,
+          hint: `Radical : <b>${getStem(noun)}-</b> • ${noun.type3}.`,
+          explanation: `<strong>${displayAnswer}</strong> (${c.short} de <em>${noun.lemma}, ${noun.gen}</em>, ${noun.type3})${extra}.`
+        };
+      }
+
+      // Mode "complet" : inclut nom_sg (sans fuite : depuis génitif + sens!), gen_sg (sans fuite!), neutre acc_sg (sans fuite!), radical!
+      const r = Math.random();
+      if (r < 0.16 && noun.decl === 3) {
+        // Radical à extraire
+        const stem = getStem(noun);
+        return {
+          uid: `stem_in:${noun.lemma}`,
+          badge: "Extraction du radical",
+          prompt: `Donne le <b>radical</b> de <span class="latin">${noun.lemma}, ${noun.gen}</span> (sans la terminaison)&nbsp;:`,
+          latin: null,
+          answer: stem + "-",
+          accepted: [stem],
+          hint: `Enlève <b>-is</b> au génitif singulier <em>${noun.gen}</em>.`,
+          explanation: `Génitif singulier : <em>${noun.gen}</em> − <em>-is</em> → radical <strong>${stem}-</strong>.`
+        };
+      }
+      const c = pick(validCases);
+      const accepted = getAcceptedLatinForms(noun, c.id);
+      const displayAnswer = accepted[0];
+
+      let prompt, hint;
+      if (c.id === "nom_sg") {
+        // Cache le nominatif ! On donne le génitif et le sens.
+        prompt = `Retrouve le <b>Nominatif singulier</b> du mot signifiant «&nbsp;<b>${noun.frSg}</b>&nbsp;» (${noun.gender}, génitif : <span class="latin">${noun.gen}</span>, ${noun.decl}<sup>e</sup> décl.)&nbsp;:`;
+        hint = `Enlève la terminaison du génitif <em>${noun.gen}</em> pour trouver le radical, puis retrouve le nominatif de la ${noun.decl}<sup>e</sup> déclinaison.`;
+      } else if (c.id === "gen_sg") {
+        // Cache le génitif ! On donne seulement le nominatif et le sens.
+        prompt = `Donne le <b>Génitif singulier</b> de <span class="latin">${noun.lemma}</span> (${noun.gender}, <em>${noun.frSg}</em> — ${noun.decl}<sup>e</sup> décl.)&nbsp;:`;
+        hint = noun.decl === 3 ? `Déclinaison : ${noun.type3}. Terminaison du gén. sg. : <b>-is</b>.` : `Terminaison du gén. sg. : <b>-${noun.decl === 1 ? "ae" : "i"}</b>.`;
+      } else if (noun.isNeutre && c.id === "acc_sg") {
+        // Cache le nominatif neutre !
+        prompt = `Donne l'<b>Accusatif singulier</b> du mot neutre signifiant «&nbsp;<b>${noun.frSg}</b>&nbsp;» (génitif : <span class="latin">${noun.gen}</span>, ${noun.decl}<sup>e</sup> décl.)&nbsp;:`;
+        hint = `Rappel neutre : l'accusatif singulier est <b>identique</b> au nominatif singulier !`;
+      } else {
+        prompt = `Donne le <b>${c.label}</b> de <span class="latin">${noun.lemma}, ${noun.gen}</span> (${noun.gender}, <em>${noun.frSg}</em>)&nbsp;:`;
+        hint = `Radical : <b>${getStem(noun)}-</b> • ${noun.type3}.`;
+      }
+
+      const extra = (noun.lemma === "jus" && c.id === "gen_pl")
+        ? " (variante acceptée : <b>jurum</b>)" : "";
+      return {
+        uid: `cmp:${noun.lemma}:${c.id}`,
+        badge: "Forme à saisir (Complet)",
+        prompt,
+        latin: null,
+        answer: displayAnswer,
+        accepted,
+        hint,
+        explanation: `<strong>${displayAnswer}</strong> (${c.short} de <em>${noun.lemma}, ${noun.gen}</em>, ${noun.type3})${extra}.`
+      };
+    });
+  }
+
+  // =========================================================================
+  // 6. ÉVALUATION DES TRADUCTIONS (ATELIER VERSION)
+  // =========================================================================
+  function evaluateVersion(userText, sentenceObj) {
+    const u = normalizeFr(userText);
+    if (!u) return { status: "empty", msg: "Saisis d'abord une traduction française." };
+    if (sentenceObj.alts.includes(u)) {
+      return { status: "ok", msg: "Parfait ! Traduction exacte." };
+    }
+    if (sentenceObj.swappedAlts && sentenceObj.swappedAlts.includes(u)) {
+      return {
+        status: "warn",
+        msg: "Attention : tu as inversé le <b>Sujet</b> et le <b>C.O.D.</b> ! Vérifie le nominatif et l'accusatif."
+      };
+    }
+    return { status: "err", msg: "Ce n'est pas tout à fait exact. Observe la décomposition grammaticale ci-dessous." };
+  }
+
+  function renderBreakdown(tokens) {
+    const clsMap = { nom: "nom", acc: "acc", gen: "gen", abl: "abl", attr: "nom", verbe: "verbe" };
+    const pills = tokens.map(t => `
+      <span class="gram-pill ${clsMap[t.type] || "nom"}">
+        <span class="gp-word">${t.display}</span>
+        <span class="gp-role">${t.role}</span>
+      </span>
+    `).join("");
+    return `
+      <div class="decodage-wrap">
+        <div class="decodage-label">Décodage grammatical mot par mot&nbsp;:</div>
+        <div class="decodage-pills">${pills}</div>
+      </div>
+    `;
+  }
+
+  function renderVocab(vocab) {
+    if (!vocab || !vocab.length) return "<em>Aucun lexique supplémentaire.</em>";
+    return `<div class="lexique-list">${vocab.map(v => `<span class="lexique-pill"><span class="latin">${v.mot}</span>&nbsp;: ${v.sens}</span>`).join("")}</div>`;
+  }
+
+  // =========================================================================
+  // 7. BRANCHEMENT DE L'INTERFACE (ÉTALON STRICT)
+  // =========================================================================
+  const $ = id => document.getElementById(id);
+  const sessionStats = { success: 0, streak: 0 };
+  let activeTab = "qcm";
+
+  function recordResult(isCorrect) {
+    if (isCorrect) {
+      sessionStats.success++;
+      sessionStats.streak++;
+    } else {
+      sessionStats.streak = 0;
+    }
+    $("session-count-pill").innerHTML = `✅ Réussis&nbsp;: ${sessionStats.success}`;
+    $("session-streak-pill").innerHTML = `🔥 Série&nbsp;: ${sessionStats.streak}`;
+  }
+
+  // Mémo Express (accordéon + lexique dynamique issu de DATA)
+  function initMemo() {
+    const nounsHTML = NOUNS.map(n =>
+      `<span class="lexique-pill"><span class="latin">${n.lemma}, ${n.gen}</span> (${n.gender})&nbsp;: ${n.frSg}</span>`
+    ).join("");
+    const verbsHTML = VERBS.map(v =>
+      `<span class="lexique-pill"><span class="latin">${v.lemma}</span> (${v.sg} / ${v.pl})&nbsp;: ${v.frSg} / ${v.frPl}</span>`
+    ).join("");
+    $("memo-lexique").innerHTML = `
+      <div class="lexique-group-title">Noms (${NOUNS.length})</div>
+      <div class="lexique-list">${nounsHTML}</div>
+      <div class="lexique-group-title">Verbes (${VERBS.length})</div>
+      <div class="lexique-list">${verbsHTML}</div>
+    `;
+
+    const btn = $("btn-toggle-memo");
+    const panel = $("memo-panel");
+    btn.addEventListener("click", () => {
+      const isOpen = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  // Onglets
+  const panels = { qcm: $("panel-qcm"), saisie: $("panel-saisie"), version: $("panel-version"), defi: $("panel-defi") };
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      const isAct = b === btn;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-selected", String(isAct));
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle("active", k === activeTab));
+    if (activeTab === "defi") {
+      if (!state.defi) startDefi();
+      else if ($("defi-input-row").style.display !== "none" && !$("defi-input").disabled) $("defi-input").focus();
+    } else if (activeTab === "saisie" && !$("saisie-input").disabled) {
+      $("saisie-input").focus();
+    } else if (activeTab === "version" && !$("version-input").disabled) {
+      $("version-input").focus();
+    }
+  }));
+
+  function bindFilter(selector, key, reloadFn) {
+    document.querySelectorAll(selector).forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(selector).forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state[key] = btn.dataset.mode;
+      reloadFn();
+    }));
+  }
+
+  // --- QCM ---
+  bindFilter("#qcm-filter .seg-btn", "qcmMode", loadQcm);
+  function loadQcm() {
+    const q = state.currentQcm = generateQcm(state.qcmMode);
+    state.qcmAnswered = false;
+    $("qcm-badge").textContent = q.badge;
+    $("qcm-prompt").innerHTML = q.prompt;
+    const lat = $("qcm-latin");
+    if (q.latinHtml) { lat.innerHTML = q.latinHtml; lat.style.display = ""; }
+    else if (q.latin) { lat.textContent = q.latin; lat.style.display = ""; }
+    else { lat.style.display = "none"; }
+
+    const wrap = $("qcm-options");
+    wrap.innerHTML = "";
+    wrap.className = "options-grid" + (q.subtype === "civ" || q.subtype === "genpl_type" ? " single-col" : "");
+    q.options.forEach(opt => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option-btn";
+      b.textContent = opt.text;
+      b.addEventListener("click", () => {
+        if (state.qcmAnswered) return;
+        state.qcmAnswered = true;
+        wrap.querySelectorAll(".option-btn").forEach((el, i) => {
+          el.disabled = true;
+          if (q.options[i].isCorrect) el.classList.add("correct");
+          else if (el === b) el.classList.add("wrong");
+        });
+        recordResult(opt.isCorrect);
+        const fb = $("qcm-feedback");
+        fb.className = "feedback-box visible " + (opt.isCorrect ? "ok" : "err");
+        fb.innerHTML = `<div class="feedback-title">${opt.isCorrect ? "Bravo !" : "Incorrect."}</div><div>${q.explanation}</div>`;
+        $("qcm-next").style.display = "inline-block";
+        $("qcm-kbd").style.display = "inline";
+      });
+      wrap.appendChild(b);
+    });
+    $("qcm-next").style.display = "none";
+    $("qcm-kbd").style.display = "none";
+    $("qcm-feedback").className = "feedback-box";
+  }
+  $("qcm-next").addEventListener("click", loadQcm);
+
+  // --- SAISIE ---
+  bindFilter("#saisie-filter .seg-btn", "saisieMode", loadSaisie);
+  function loadSaisie() {
+    const s = state.currentSaisie = generateSaisie(state.saisieMode);
+    state.saisieAnswered = false;
+    $("saisie-badge").textContent = s.badge;
+    $("saisie-prompt").innerHTML = s.prompt;
+    $("saisie-latin").textContent = s.latin || "";
+    $("saisie-latin").style.display = s.latin ? "" : "none";
+    $("saisie-input").value = "";
+    $("saisie-input").disabled = false;
+    $("saisie-check").disabled = false;
+    $("saisie-hint").disabled = false;
+    $("saisie-hint-box").className = "hint-box";
+    $("saisie-hint-box").innerHTML = "";
+    $("saisie-next").style.display = "none";
+    $("saisie-kbd").style.display = "none";
+    $("saisie-feedback").className = "feedback-box";
+  }
+  function checkSaisie() {
+    if (state.saisieAnswered) return;
+    const val = normalizeLatin($("saisie-input").value);
+    if (!val) return;
+    const s = state.currentSaisie;
+    const ok = s.accepted.map(normalizeLatin).includes(val);
+    state.saisieAnswered = true;
+    $("saisie-input").disabled = true;
+    $("saisie-check").disabled = true;
+    $("saisie-hint").disabled = true;
+    $("saisie-next").style.display = "inline-block";
+    $("saisie-kbd").style.display = "inline";
+    recordResult(ok);
+    const fb = $("saisie-feedback");
+    fb.className = "feedback-box visible " + (ok ? "ok" : "err");
+    fb.innerHTML = `<div class="feedback-title">${ok ? "Exact !" : "Attendu : " + s.answer}</div><div>${s.explanation}</div>`;
+  }
+  $("saisie-check").addEventListener("click", checkSaisie);
+  $("saisie-next").addEventListener("click", loadSaisie);
+  $("saisie-hint").addEventListener("click", () => {
+    if (state.saisieAnswered) return;
+    const hb = $("saisie-hint-box");
+    hb.innerHTML = `<b>Indice :</b> ${state.currentSaisie.hint}`;
+    hb.className = "hint-box visible";
+    $("saisie-hint").disabled = true;
+    $("saisie-input").focus();
+  });
+
+  // --- VERSION ---
+  bindFilter("#version-filter .seg-btn", "versionMode", loadVersion);
+  $("version-vocab-toggle").addEventListener("click", () => {
+    const visible = $("version-vocab").classList.toggle("visible");
+    $("version-vocab-toggle").textContent = visible ? "Masquer le vocabulaire" : "Afficher le vocabulaire";
+  });
+  function loadVersion() {
+    const s = state.currentVersion = generateSentence(state.versionMode);
+    state.versionAnswered = false;
+    $("version-badge").textContent = s.pattern;
+    $("version-latin").textContent = s.latin;
+    $("version-vocab").innerHTML = renderVocab(s.vocab);
+    $("version-vocab").className = "hint-box";
+    $("version-vocab-toggle").textContent = "Afficher le vocabulaire";
+    $("version-vocab-toggle").disabled = false;
+    $("version-input").value = "";
+    $("version-input").disabled = false;
+    $("version-check").disabled = false;
+    $("version-next").style.display = "none";
+    $("version-kbd").style.display = "none";
+    $("version-feedback").className = "feedback-box";
+  }
+  function checkVersion() {
+    if (state.versionAnswered) return;
+    const res = evaluateVersion($("version-input").value, state.currentVersion);
+    if (res.status === "empty") return;
+    state.versionAnswered = true;
+    $("version-input").disabled = true;
+    $("version-check").disabled = true;
+    $("version-next").style.display = "inline-block";
+    $("version-kbd").style.display = "inline";
+    recordResult(res.status === "ok");
+    const fb = $("version-feedback");
+    fb.className = "feedback-box visible " + (res.status === "ok" ? "ok" : res.status === "warn" ? "warn" : "err");
+    fb.innerHTML = `<div class="feedback-title">${res.msg}</div><div>Référence : <em>« ${state.currentVersion.fr} »</em></div>${renderBreakdown(state.currentVersion.tokens)}`;
+  }
+  $("version-check").addEventListener("click", checkVersion);
+  $("version-next").addEventListener("click", loadVersion);
+
+  // --- DÉFI 10 QUESTIONS ---
+  function startDefi() {
+    const qcmTypes = shuffle(["form", "genpl_type", "intrus", "decl_match", "sentence_role", "civ"]).slice(0, 4);
+    const deck = shuffle([
+      ...qcmTypes.map(t => ({ kind: "qcm", data: generateQcm(t) })),
+      { kind: "saisie", data: generateSaisie("essentiel") },
+      { kind: "saisie", data: generateSaisie("complet") },
+      { kind: "saisie", data: generateSaisie("switch") },
+      { kind: "version", data: generateSentence("simple") },
+      { kind: "version", data: generateSentence("complet") },
+      { kind: "version", data: generateSentence("mix") }
+    ]);
+    state.defi = { deck, idx: 0, score: 0, results: [], answered: false };
+    $("defi-summary").style.display = "none";
+    $("defi-running").style.display = "";
+    renderDefiStep();
+  }
+
+  function renderDefiStep() {
+    const d = state.defi, item = d.deck[d.idx];
+    d.answered = false;
+    $("defi-progress-label").textContent = `Question ${d.idx + 1} / 10`;
+    $("defi-progress-fill").style.width = `${(d.idx / 10) * 100}%`;
+    $("defi-feedback").className = "feedback-box";
+    $("defi-next").style.display = "none";
+    $("defi-kbd").style.display = "none";
+    $("defi-latin").style.display = "none";
+    $("defi-vocab").className = "hint-box";
+    $("defi-options").style.display = "none";
+    $("defi-input-row").style.display = "none";
+    $("defi-submit").style.display = "";
+    $("defi-input").value = "";
+    $("defi-input").disabled = false;
+
+    if (item.kind === "qcm") {
+      const q = item.data;
+      $("defi-badge").textContent = "QCM • " + q.badge;
+      $("defi-prompt").innerHTML = q.prompt;
+      if (q.latinHtml) { $("defi-latin").innerHTML = q.latinHtml; $("defi-latin").style.display = ""; }
+      else if (q.latin) { $("defi-latin").textContent = q.latin; $("defi-latin").style.display = ""; }
+      const wrap = $("defi-options");
+      wrap.innerHTML = "";
+      wrap.className = "options-grid" + (q.subtype === "civ" || q.subtype === "genpl_type" ? " single-col" : "");
+      wrap.style.display = "";
+      q.options.forEach(opt => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "option-btn";
+        b.textContent = opt.text;
+        b.addEventListener("click", () => {
+          if (d.answered) return;
+          d.answered = true;
+          wrap.querySelectorAll(".option-btn").forEach((el, i) => {
+            el.disabled = true;
+            if (q.options[i].isCorrect) el.classList.add("correct");
+            else if (el === b) el.classList.add("wrong");
+          });
+          if (opt.isCorrect) d.score++;
+          d.results.push({ label: q.badge, ok: opt.isCorrect, expected: q.options.find(o => o.isCorrect).text });
+          const fb = $("defi-feedback");
+          fb.className = "feedback-box visible " + (opt.isCorrect ? "ok" : "err");
+          fb.innerHTML = `<div class="feedback-title">${opt.isCorrect ? "Bravo !" : "Incorrect."}</div><div>${q.explanation}</div>`;
+          finishDefiStep();
+        });
+        wrap.appendChild(b);
+      });
+    } else if (item.kind === "saisie") {
+      const s = item.data;
+      $("defi-badge").textContent = "Saisie • " + s.badge;
+      $("defi-prompt").innerHTML = s.prompt;
+      if (s.latin) { $("defi-latin").textContent = s.latin; $("defi-latin").style.display = ""; }
+      $("defi-input").placeholder = "Forme latine...";
+      $("defi-input-row").style.display = "";
+      if (activeTab === "defi") $("defi-input").focus();
+    } else {
+      const v = item.data;
+      $("defi-badge").textContent = "Version • " + v.pattern;
+      $("defi-prompt").textContent = "Traduis cette phrase latine :";
+      $("defi-latin").textContent = v.latin;
+      $("defi-latin").style.display = "";
+      $("defi-vocab").innerHTML = renderVocab(v.vocab);
+      $("defi-vocab").className = "hint-box visible";
+      $("defi-input").placeholder = "Traduction française...";
+      $("defi-input-row").style.display = "";
+      if (activeTab === "defi") $("defi-input").focus();
+    }
+  }
+
+  function submitDefiInput() {
+    const d = state.defi;
+    if (d.answered || !$("defi-input").value.trim()) return;
+    const item = d.deck[d.idx];
+    d.answered = true;
+    $("defi-input").disabled = true;
+    const fb = $("defi-feedback");
+    if (item.kind === "saisie") {
+      const s = item.data;
+      const ok = s.accepted.map(normalizeLatin).includes(normalizeLatin($("defi-input").value));
+      if (ok) d.score++;
+      d.results.push({ label: s.badge, ok, expected: s.answer });
+      fb.className = "feedback-box visible " + (ok ? "ok" : "err");
+      fb.innerHTML = `<div class="feedback-title">${ok ? "Exact !" : "Attendu : " + s.answer}</div><div>${s.explanation}</div>`;
+    } else {
+      const v = item.data, res = evaluateVersion($("defi-input").value, v), ok = res.status === "ok";
+      if (ok) d.score++;
+      d.results.push({ label: "Version", ok, expected: v.fr });
+      fb.className = "feedback-box visible " + (ok ? "ok" : res.status === "warn" ? "warn" : "err");
+      fb.innerHTML = `<div class="feedback-title">${res.msg}</div><div>Référence : <em>« ${v.fr} »</em></div>${renderBreakdown(v.tokens)}`;
+    }
+    $("defi-submit").style.display = "none";
+    finishDefiStep();
+  }
+
+  function finishDefiStep() {
+    const d = state.defi;
+    $("defi-next").textContent = d.idx === 9 ? "Voir le bilan ➜" : "Question suivante ➜";
+    $("defi-next").style.display = "inline-block";
+    $("defi-kbd").style.display = "inline";
+  }
+
+  function nextDefiStep() {
+    const d = state.defi;
+    if (d.idx < 9) { d.idx++; renderDefiStep(); return; }
+    $("defi-running").style.display = "none";
+    $("defi-summary").style.display = "";
+    $("defi-progress-fill").style.width = "100%";
+    $("defi-progress-label").textContent = "Défi terminé !";
+    $("defi-score-num").textContent = String(d.score);
+    $("defi-final-score").textContent = `Score final : ${d.score} / 10`;
+
+    const total = d.deck.length;
+    const livretStatus = syncLivretProgress(d.score, total);
+    const statusBox = $("defi-unlock-status");
+    if (livretStatus.passed) {
+      statusBox.className = "feedback-box visible ok";
+      statusBox.innerHTML = livretStatus.alreadyPassed
+        ? `<div class="feedback-title">Défi validé (${d.score} / ${total}) !</div><div>Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${LIVRET_NEXT_TITLE}</strong> reste débloqué.</div>`
+        : `<div class="feedback-title">Défi validé (${d.score} / ${total}) !</div><div>Le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${LIVRET_NEXT_TITLE}</strong> est désormais débloqué.</div>`;
+    } else if (livretStatus.alreadyPassed) {
+      statusBox.className = "feedback-box visible ok";
+      statusBox.innerHTML = `<div class="feedback-title">Jalon déjà validé auparavant</div><div>Rassure-toi&nbsp;: le <strong>Jalon ${LIVRET_JALON_ID + 1} — ${LIVRET_NEXT_TITLE}</strong> reste accessible.</div>`;
+    } else {
+      statusBox.className = "feedback-box visible warn";
+      statusBox.innerHTML = `<div class="feedback-title">Jalon suivant encore verrouillé</div><div>Il faut obtenir au moins <strong>${LIVRET_SEUIL} / 10</strong> au défi final pour débloquer le <strong>Jalon ${LIVRET_JALON_ID + 1} (${LIVRET_NEXT_TITLE})</strong>.</div>`;
+    }
+
+    const navActions = $("defi-nav-actions");
+    navActions.querySelectorAll("a.btn").forEach(a => a.remove());
+
+    const homeLink = document.createElement("a");
+    homeLink.href = livretStatus.returnUrl;
+    homeLink.className = "btn btn-gold";
+    homeLink.textContent = "← Retour à l’accueil";
+    navActions.appendChild(homeLink);
+
+    if (LIVRET_NEXT_FILE && (livretStatus.passed || livretStatus.alreadyPassed)) {
+      const nextLink = document.createElement("a");
+      nextLink.href = LIVRET_NEXT_FILE;
+      nextLink.className = "btn btn-primary";
+      nextLink.innerHTML = `Jalon ${LIVRET_JALON_ID + 1}&nbsp;: ${LIVRET_NEXT_TITLE} ➜`;
+      navActions.appendChild(nextLink);
+    }
+
+    $("defi-review").innerHTML = d.results.map(r => `
+      <div class="error-recap-card">
+        <div class="er-q">${r.ok ? "✅" : "❌"} ${escapeHtml(r.label)}</div>
+        <div class="er-sol">Attendu : ${escapeHtml(r.expected)}</div>
+      </div>
+    `).join("");
+  }
+
+  $("defi-restart").addEventListener("click", startDefi);
+  $("defi-submit").addEventListener("click", submitDefiInput);
+  $("defi-next").addEventListener("click", nextDefiStep);
+
+  // Gestion globale de la touche Entrée
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    if (activeTab === "qcm") {
+      if (state.qcmAnswered) { e.preventDefault(); loadQcm(); }
+    } else if (activeTab === "saisie") {
+      e.preventDefault();
+      state.saisieAnswered ? loadSaisie() : checkSaisie();
+    } else if (activeTab === "version") {
+      e.preventDefault();
+      state.versionAnswered ? loadVersion() : checkVersion();
+    } else if (activeTab === "defi" && state.defi && $("defi-running").style.display !== "none") {
+      if (state.defi.answered) {
+        e.preventDefault();
+        nextDefiStep();
+      } else if ($("defi-input-row").style.display !== "none") {
+        e.preventDefault();
+        submitDefiInput();
+      }
+    }
+  });
+
+  // Initialisation
+  markJalonOpened();
+  initMemo();
+  loadQcm();
+  loadSaisie();
+  loadVersion();
+  startDefi();
+})();
+    </script>
+</body>
+</html>
